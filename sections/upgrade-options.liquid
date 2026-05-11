@@ -1,0 +1,829 @@
+{% comment %}
+  Upgrade Options Section
+  Displays personalization options with customizable content and upgrade blocks
+{% endcomment %}
+
+<section class="upgrade-section" 
+         style="background-color: {{ section.settings.background_color }}; 
+                padding: {{ section.settings.padding_top }}px {{ section.settings.padding_right }}px {{ section.settings.padding_bottom }}px {{ section.settings.padding_left }}px;
+                margin: {{ section.settings.margin_top }}px {{ section.settings.margin_right }}px {{ section.settings.margin_bottom }}px {{ section.settings.margin_left }}px;"
+         id="{{ section.id }}">
+  
+  <div class="upgrade-row" style="gap: {{ section.settings.columns_gap }}px;">
+    <div class="upgrade-col upgrade-col--left">
+      {% if section.settings.heading != blank %}
+        <h2 style="color: {{ section.settings.heading_color }}; 
+                   font-size: {{ section.settings.heading_font_size }}px;">
+          {{ section.settings.heading }}
+        </h2>
+      {% endif %}
+      
+      {% if section.settings.description != blank %}
+        <p style="color: {{ section.settings.text_color }}; 
+                  font-size: {{ section.settings.text_font_size }}px;">
+          {{ section.settings.description }}
+        </p>
+      {% endif %}
+      
+      {% if section.settings.button_text != blank %}
+        <a href="{{ section.settings.button_link }}" 
+           class="custom-btn large"
+           style="background-color: {{ section.settings.button_background }}; 
+                  color: {{ section.settings.button_text_color }}; 
+                  border-radius: {{ section.settings.button_border_radius }}px;"
+           aria-label="{{ section.settings.button_text }}">
+          {{ section.settings.button_text }}
+        </a>
+      {% endif %}
+    </div>
+    
+    <div class="upgrade-col upgrade-col--right">
+      <aside class="upgrade-card" 
+             style="background-color: {{ section.settings.card_background }}; 
+                    border-radius: {{ section.settings.card_border_radius }}px;">
+        {% if section.settings.card_heading != blank %}
+          <h4 style="color: {{ section.settings.card_heading_color }}; 
+                     font-size: {{ section.settings.card_heading_size }}px;">
+            {{ section.settings.card_heading }}
+          </h4>
+        {% endif %}
+        
+        {% if section.blocks.size > 0 %}
+          <ul class="options-list">
+            {% for block in section.blocks %}
+              <li {{ block.shopify_attributes }}>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="12" cy="12" r="10" fill="{{ section.settings.icon_color }}"/>
+                  <path d="M7.5 12.5l2.5 2.5 6-7" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span style="color: {{ section.settings.option_text_color }}; 
+                             font-size: {{ section.settings.option_font_size }}px;">
+                  {{ block.settings.option_text }}
+                  {% if block.settings.option_price != blank %}
+                    <strong style="color: {{ section.settings.price_color }};">{{ block.settings.option_price }}</strong>
+                  {% endif %}
+                </span>
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .upgrade-section {
+    max-width: {{ section.settings.max_width }}px;
+    margin: 0 auto;
+    justify-self: {{ section.settings.justify_self }};
+    align-self: {{ section.settings.align_self }};
+    width: 100%;
+  }
+
+  .upgrade-section .upgrade-row {
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
+    padding: 0;
+  }
+
+  .upgrade-section .upgrade-col {
+    flex: 1 1 50%;
+  }
+
+  .upgrade-section .upgrade-col--left h2 {
+    margin: 0 0 {{ section.settings.heading_margin_bottom }}px 0;
+    line-height: 1.05;
+    font-weight: {{ section.settings.heading_font_weight }};
+    font-family: {{ section.settings.heading_font_family }};
+  }
+
+  .upgrade-section .upgrade-col--left p {
+    max-width: {{ section.settings.text_max_width }}px;
+    margin-bottom: {{ section.settings.text_margin_bottom }}px;
+    line-height: 1.5;
+    font-weight: {{ section.settings.text_font_weight }};
+    font-family: {{ section.settings.text_font_family }};
+  }
+
+  .upgrade-section .upgrade-card {
+    padding: {{ section.settings.card_padding }}px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+
+  .upgrade-section .upgrade-card h4 {
+    margin: 0 0 {{ section.settings.card_heading_margin }}px 0;
+    font-weight: {{ section.settings.card_heading_font_weight }};
+    font-family: {{ section.settings.card_heading_font_family }};
+  }
+
+  .upgrade-section .options-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .upgrade-section .options-list li {
+    display: flex;
+    gap: {{ section.settings.option_icon_gap }}px;
+    align-items: center;
+    padding: {{ section.settings.option_padding_vertical }}px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+  }
+
+  .upgrade-section .options-list li:last-child {
+    border-bottom: none;
+  }
+
+  .upgrade-section .options-list li span {
+    font-weight: {{ section.settings.option_font_weight }};
+    font-family: {{ section.settings.option_font_family }};
+  }
+
+  .upgrade-section .custom-btn {
+    display: inline-block;
+    padding: {{ section.settings.button_padding_vertical }}px {{ section.settings.button_padding_horizontal }}px;
+    text-decoration: none;
+    font-weight: {{ section.settings.button_font_weight }};
+    font-size: {{ section.settings.button_font_size }}px;
+    font-family: {{ section.settings.button_font_family }};
+    transition: all 0.3s ease;
+    border: {{ section.settings.button_border_width }}px solid {{ section.settings.button_border_color }};
+    cursor: pointer;
+  }
+
+  .upgrade-section .custom-btn:hover {
+    background-color: {{ section.settings.button_hover_background }} !important;
+    color: {{ section.settings.button_hover_text_color }} !important;
+    border-color: {{ section.settings.button_hover_border_color }} !important;
+    transform: translateY(-1px);
+  }
+
+  /* Responsive design */
+  @media (max-width: 900px) {
+    .upgrade-section .upgrade-row { 
+      flex-direction: column; 
+      gap: 30px !important;
+    }
+    
+    .upgrade-section .upgrade-col { 
+      width: 100%; 
+    }
+    
+    .upgrade-section .upgrade-col--left h2 { 
+      font-size: {{ section.settings.heading_font_size | divided_by: 1.125 }}px;
+      text-align: center; 
+    }
+    
+    .upgrade-section .upgrade-col--left p { 
+      text-align: center; 
+      max-width: 100% !important;
+    }
+    
+    .upgrade-section .upgrade-card { 
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .upgrade-section {
+      padding: {{ section.settings.mobile_padding_vertical }}px {{ section.settings.mobile_padding_horizontal }}px !important;
+      margin: {{ section.settings.margin_top | divided_by: 2 }}px {{ section.settings.margin_right | divided_by: 2 }}px {{ section.settings.margin_bottom | divided_by: 2 }}px {{ section.settings.margin_left | divided_by: 2 }}px !important;
+    }
+
+    .upgrade-section .upgrade-col--left h2 {
+      font-size: {{ section.settings.heading_font_size | divided_by: 1.3 }}px;
+    }
+
+    .upgrade-section .upgrade-col--left p {
+      font-size: {{ section.settings.text_font_size | divided_by: 1.125 }}px;
+    }
+
+    .upgrade-section .upgrade-card {
+      padding: {{ section.settings.mobile_card_padding }}px;
+    }
+
+    .upgrade-section .upgrade-card h4 {
+      font-size: {{ section.settings.card_heading_size | divided_by: 1.1 }}px;
+    }
+
+    .upgrade-section .options-list li span {
+      font-size: {{ section.settings.option_font_size | divided_by: 1.125 }}px;
+    }
+
+    .upgrade-section .custom-btn {
+      padding: {{ section.settings.button_padding_vertical | divided_by: 1.14 }}px {{ section.settings.button_padding_horizontal | divided_by: 1.33 }}px;
+      font-size: {{ section.settings.button_font_size | divided_by: 1.125 }}px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Upgrade Options",
+  "tag": "section",
+  "class": "upgrade-options-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Settings"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#fcf9f4"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "min": 1200,
+      "max": 2000,
+      "step": 10,
+      "unit": "px",
+      "label": "Maximum Width",
+      "default": 1800
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 120
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "columns_gap",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Gap Between Columns",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_vertical",
+      "min": 20,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile Vertical Padding",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_horizontal",
+      "min": 15,
+      "max": 40,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile Horizontal Padding",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_left",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Left Padding",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_right",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Right Padding",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Top Margin",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom Margin",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_left",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Left Margin",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_right",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Right Margin",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "justify_self",
+      "label": "Container Horizontal Alignment",
+      "options": [
+        {"value": "auto", "label": "Auto"},
+        {"value": "start", "label": "Start"},
+        {"value": "center", "label": "Center"},
+        {"value": "end", "label": "End"},
+        {"value": "stretch", "label": "Stretch"}
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "align_self",
+      "label": "Container Vertical Alignment",
+      "options": [
+        {"value": "auto", "label": "Auto"},
+        {"value": "start", "label": "Start"},
+        {"value": "center", "label": "Center"},
+        {"value": "end", "label": "End"},
+        {"value": "stretch", "label": "Stretch"}
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Main Heading",
+      "default": "Personalize Your Loowit With Thoughtful Upgrades"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "The Loowit is already versatile, but upgrades let you shape it even more to your lifestyle. From smart controls to cold therapy connections, you can refine the space to reflect how you like to unwind."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Personalize My Sauna"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "text",
+      "id": "card_heading",
+      "label": "Card Heading",
+      "default": "Available Options"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Main Heading Color",
+      "default": "#111111"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size",
+      "min": 24,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading Font Size",
+      "default": 36
+    },
+    {
+      "type": "select",
+      "id": "heading_font_weight",
+      "label": "Heading Font Weight",
+      "options": [
+        {"value": "400", "label": "Normal"},
+        {"value": "500", "label": "Medium"},
+        {"value": "600", "label": "Semi-bold"},
+        {"value": "700", "label": "Bold"}
+      ],
+      "default": "600"
+    },
+    {
+      "type": "text",
+      "id": "heading_font_family",
+      "label": "Heading Font Family",
+      "default": "articulatcf-bold, sans-serif"
+    },
+    {
+      "type": "range",
+      "id": "heading_margin_bottom",
+      "min": 10,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading Bottom Margin",
+      "default": 18
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#5B3023"
+    },
+    {
+      "type": "range",
+      "id": "text_font_size",
+      "min": 14,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "label": "Text Font Size",
+      "default": 18
+    },
+    {
+      "type": "select",
+      "id": "text_font_weight",
+      "label": "Text Font Weight",
+      "options": [
+        {"value": "300", "label": "Light"},
+        {"value": "400", "label": "Normal"},
+        {"value": "500", "label": "Medium"}
+      ],
+      "default": "400"
+    },
+    {
+      "type": "text",
+      "id": "text_font_family",
+      "label": "Text Font Family",
+      "default": "Quando, serif"
+    },
+    {
+      "type": "range",
+      "id": "text_max_width",
+      "min": 400,
+      "max": 800,
+      "step": 20,
+      "unit": "px",
+      "label": "Text Maximum Width",
+      "default": 680
+    },
+    {
+      "type": "range",
+      "id": "text_margin_bottom",
+      "min": 16,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Text Bottom Margin",
+      "default": 22
+    },
+    {
+      "type": "header",
+      "content": "Button Styling"
+    },
+    {
+      "type": "color",
+      "id": "button_background",
+      "label": "Button Background",
+      "default": "#5C6F61"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_background",
+      "label": "Button Hover Background",
+      "default": "#4a5a52"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_text_color",
+      "label": "Button Hover Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "button_font_size",
+      "min": 10,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "label": "Button Font Size",
+      "default": 14
+    },
+    {
+      "type": "select",
+      "id": "button_font_weight",
+      "label": "Button Font Weight",
+      "options": [
+        {"value": "400", "label": "Normal"},
+        {"value": "500", "label": "Medium"},
+        {"value": "600", "label": "Semi-bold"},
+        {"value": "700", "label": "Bold"}
+      ],
+      "default": "700"
+    },
+    {
+      "type": "text",
+      "id": "button_font_family",
+      "label": "Button Font Family",
+      "default": "articulatcf-bold, sans-serif"
+    },
+    {
+      "type": "range",
+      "id": "button_padding_vertical",
+      "min": 10,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "label": "Button Vertical Padding",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "button_padding_horizontal",
+      "min": 20,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "Button Horizontal Padding",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Button Border Radius",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "button_border_width",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "unit": "px",
+      "label": "Button Border Width",
+      "default": 0
+    },
+    {
+      "type": "color",
+      "id": "button_border_color",
+      "label": "Button Border Color",
+      "default": "#5C6F61"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_border_color",
+      "label": "Button Hover Border Color",
+      "default": "#4a5a52"
+    },
+    {
+      "type": "header",
+      "content": "Options Card"
+    },
+    {
+      "type": "color",
+      "id": "card_background",
+      "label": "Card Background Color",
+      "default": "#FBEFDB"
+    },
+    {
+      "type": "range",
+      "id": "card_padding",
+      "min": 20,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Card Padding",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "mobile_card_padding",
+      "min": 15,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Mobile Card Padding",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "min": 5,
+      "max": 25,
+      "step": 1,
+      "unit": "px",
+      "label": "Card Border Radius",
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "card_heading_color",
+      "label": "Card Heading Color",
+      "default": "#111111"
+    },
+    {
+      "type": "range",
+      "id": "card_heading_size",
+      "min": 16,
+      "max": 26,
+      "step": 1,
+      "unit": "px",
+      "label": "Card Heading Size",
+      "default": 20
+    },
+    {
+      "type": "select",
+      "id": "card_heading_font_weight",
+      "label": "Card Heading Font Weight",
+      "options": [
+        {"value": "400", "label": "Normal"},
+        {"value": "500", "label": "Medium"},
+        {"value": "600", "label": "Semi-bold"},
+        {"value": "700", "label": "Bold"}
+      ],
+      "default": "600"
+    },
+    {
+      "type": "text",
+      "id": "card_heading_font_family",
+      "label": "Card Heading Font Family",
+      "default": "articulatcf-bold, sans-serif"
+    },
+    {
+      "type": "range",
+      "id": "card_heading_margin",
+      "min": 10,
+      "max": 25,
+      "step": 1,
+      "unit": "px",
+      "label": "Card Heading Bottom Margin",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Options List"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Check Icon Color",
+      "default": "#546659"
+    },
+    {
+      "type": "color",
+      "id": "option_text_color",
+      "label": "Option Text Color",
+      "default": "#5B3023"
+    },
+    {
+      "type": "color",
+      "id": "price_color",
+      "label": "Price Text Color",
+      "default": "#5B3023"
+    },
+    {
+      "type": "range",
+      "id": "option_font_size",
+      "min": 14,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "label": "Option Font Size",
+      "default": 18
+    },
+    {
+      "type": "select",
+      "id": "option_font_weight",
+      "label": "Option Font Weight",
+      "options": [
+        {"value": "300", "label": "Light"},
+        {"value": "400", "label": "Normal"},
+        {"value": "500", "label": "Medium"}
+      ],
+      "default": "400"
+    },
+    {
+      "type": "text",
+      "id": "option_font_family",
+      "label": "Option Font Family",
+      "default": "Quando, serif"
+    },
+    {
+      "type": "range",
+      "id": "option_icon_gap",
+      "min": 10,
+      "max": 25,
+      "step": 1,
+      "unit": "px",
+      "label": "Icon to Text Gap",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "option_padding_vertical",
+      "min": 8,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Option Vertical Padding",
+      "default": 14
+    }
+  ],
+  "blocks": [
+    {
+      "type": "option",
+      "name": "Upgrade Option",
+      "settings": [
+        {
+          "type": "text",
+          "id": "option_text",
+          "label": "Option Description",
+          "default": "Custom upgrade option"
+        },
+        {
+          "type": "text",
+          "id": "option_price",
+          "label": "Price (e.g., +$500)",
+          "default": "+$500"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Upgrade Options",
+      "blocks": [
+        {
+          "type": "option",
+          "settings": {
+            "option_text": "Custom exterior paint color ",
+            "option_price": "+$500"
+          }
+        },
+        {
+          "type": "option",
+          "settings": {
+            "option_text": "HUUM WiFi control panel ",
+            "option_price": "(+$500)"
+          }
+        },
+        {
+          "type": "option",
+          "settings": {
+            "option_text": "Cold tub outlet on exterior ",
+            "option_price": "(+$500)"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

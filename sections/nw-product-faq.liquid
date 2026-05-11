@@ -1,0 +1,525 @@
+{%- comment -%}
+  NW Product FAQ
+  ──────────────
+  Data sources (priority order):
+    1. Product metafields → nw.faq_items (list of nw_faq_item metaobjects)
+    2. Section blocks (theme editor fallback)
+  Whole section hides if nw.hide_faq_system is true or no items exist.
+{%- endcomment -%}
+<style>
+
+      .faq-wrapper {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 80px 100px;
+      }
+
+      .faq-intro {
+        display: flex;
+        align-items: start;
+        justify-content: start;
+        width: 50%;
+      }
+
+      .faq-heading {
+        font-family: var(--nw-font-head);
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.2;
+        text-align: center;
+        margin: 0 0 48px;
+        position: sticky;
+        top: 100px;
+      }
+
+      .faq-list {
+        display: flex;
+        gap: 20px;
+      }
+
+      .faq-list-right,
+      .faq-list-left {
+        width: 50%;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .faq-item {
+        border: 1px solid #e5e5e5;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      .faq-question {
+        width: 100%;
+        text-align: left;
+        padding: 16px 20px;
+        background: #fbefdb;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        transition: all 0.2s ease;
+      }
+      .faq-question h3{
+        font-size: 18px;
+        margin: 0;
+        FONT-WEIGHT: 600;
+      }
+
+      .faq-question:hover {
+        background: #f9e3be;
+      }
+
+      .faq-icon {
+        min-width: 25px;
+        height: 25px;
+        text-align: center;
+        font-weight: bold;
+        background-color: #546659;
+        color: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.2s ease;
+      }
+
+      .faq-answer {
+        border-top: 1px solid #e5e5e5;
+        max-height: 0;
+        overflow: hidden;
+        padding: 0 20px;
+        background: #fbefdb;
+        transition: max-height 0.3s ease;
+      }
+
+      .faq-answer.open {
+        max-height: 500px;
+        padding: 16px 20px;
+      }
+
+      /* Large Desktop - 1440px */
+      @media (max-width: 1440px) {
+        .faq-wrapper {
+          padding: 70px 60px;
+        }
+        .faq-heading {
+          font-size: 28px;
+          margin-bottom: 40px;
+        }
+      }
+
+      /* Desktop - 1200px */
+      @media (max-width: 1200px) {
+        .faq-wrapper {
+          padding: 60px 40px;
+        }
+        .faq-heading {
+          font-size: 28px;
+          margin-bottom: 36px;
+        }
+        .faq-question {
+          padding: 15px 18px;
+        }
+        .faq-question h3{
+          font-size: 16px;
+        }
+      }
+
+      /* Tablet - 992px */
+      @media (max-width: 992px) {
+        .faq-wrapper {
+          padding: 50px 30px;
+        }
+        .faq-intro {
+          width: 100%;
+          margin-bottom: 30px;
+        }
+        .faq-heading {
+          font-size: 28px;
+          margin-bottom: 0;
+          position: static;
+          text-align: center;
+        }
+        .faq-list {
+          flex-direction: column;
+          gap: 15px;
+        }
+        .faq-list-right,
+        .faq-list-left {
+          width: 100%;
+          gap: 15px;
+        }
+        .faq-question {
+          padding: 14px 16px;
+        }
+        .faq-question h3{
+          font-size: 16px;
+       }
+        .faq-icon {
+          min-width: 22px;
+          height: 22px;
+        }
+      }
+
+      /* Mobile Large - 768px */
+      @media (max-width: 768px) {
+        .faq-wrapper {
+          padding: 40px 20px;
+        }
+        .faq-heading {
+          margin-bottom: 24px;
+        }
+        .faq-question {
+          padding: 12px 14px;
+          gap: 8px;
+        }
+        .faq-icon {
+          min-width: 20px;
+          height: 20px;
+          font-size: 14px;
+        }
+        .faq-answer.open {
+          padding: 12px 14px;
+        }
+        .faq-item {
+          border-radius: 6px;
+        }
+        .faq-intro{
+          justify-content: start;
+        }
+      }
+
+      /* Mobile Medium - 576px */
+      @media (max-width: 576px) {
+        .faq-wrapper {
+          padding: 35px 20px;
+        }
+        .faq-heading {
+          margin-bottom: 20px;
+        }
+        .faq-question {
+          padding: 12px;
+          gap: 6px;
+        }
+        .faq-icon {
+          min-width: 18px;
+          height: 18px;
+          font-size: 12px;
+        }
+        .faq-answer.open {
+          padding: 12px;
+        }
+      }
+
+      /* Mobile Small - 425px */
+      @media (max-width: 425px) {
+        .faq-wrapper {
+          padding: 30px 20px;
+        }
+        .faq-heading {
+          margin-bottom: 18px;
+        }
+        .faq-question {
+          padding: 10px;
+        }
+        .faq-icon {
+          min-width: 16px;
+          height: 16px;
+          font-size: 11px;
+        }
+        .faq-answer.open {
+          padding: 10px;
+        }
+      }
+
+      /* Mobile Extra Small - 375px */
+      @media (max-width: 375px) {
+        .faq-heading {
+          margin-bottom: 18px;
+        }
+        .faq-question {
+          padding: 8px;
+        }
+        .faq-answer.open {
+          padding: 8px;
+        }
+      }
+</style>
+{%- liquid
+  assign faqquestion1        = product.metafields.custom.faq_question1.value
+  assign faqanswer1          = product.metafields.custom.faq_answer1 | metafield_tag
+
+  assign faqquestion2        = product.metafields.custom.faq_question2.value
+  assign faqanswer2          = product.metafields.custom.faq_answer2 | metafield_tag
+
+  assign faqquestion3        = product.metafields.custom.faq_question3.value
+  assign faqanswer3          = product.metafields.custom.faq_answer3 | metafield_tag
+
+  assign faqquestion4        = product.metafields.custom.faq_question4.value
+  assign faqanswer4          = product.metafields.custom.faq_answer4 | metafield_tag
+
+  assign faqquestion5        = product.metafields.custom.faq_question5.value
+  assign faqanswer5          = product.metafields.custom.faq_answer5 | metafield_tag
+
+  assign faqquestion6        = product.metafields.custom.faq_question6.value
+  assign faqanswer6          = product.metafields.custom.faq_answer6 | metafield_tag
+
+  assign faqquestion7        = product.metafields.custom.faq_question7.value
+  assign faqanswer7          = product.metafields.custom.faq_answer7 | metafield_tag
+
+  assign faqquestion8        = product.metafields.custom.faq_question8.value
+  assign faqanswer8          = product.metafields.custom.faq_answer8 | metafield_tag
+
+  assign faqquestion9        = product.metafields.custom.faq_question9.value
+  assign faqanswer9          = product.metafields.custom.faq_answer9 | metafield_tag
+
+  assign faqquestion10        = product.metafields.custom.faq_question10.value
+  assign faqanswer10          = product.metafields.custom.faq_answer10 | metafield_tag
+  
+
+  assign faq_heading = section.settings.heading | default: 'Frequently Asked Questions'
+-%}
+{% if faqquestion1 != blank %}
+   <section class="faq-section" id="nw-product-faq-{{ section.id }}">
+      <div class="faq-wrapper">
+      
+
+        <div class="faq-list">
+            <div class="faq-intro">
+          <h2 class="faq-heading"> {{ faq_heading }}</h2>
+        </div>
+      <div class="faq-list-right">
+
+          {%- if faqquestion1 != blank and faqanswer1 != blank -%}
+             <div class="faq-item">
+              <button class="faq-question">
+                <h3>{{ faqquestion1 }}</h3>
+                <div class="faq-icon"><span>+</span></div>
+              </button>
+              <div class="faq-answer">
+                {{ faqanswer1 }}
+              </div>
+            </div>
+          {%- endif -%}
+          {%- if faqquestion2 != blank and faqanswer2 != blank -%}
+             <div class="faq-item">
+              <button class="faq-question">
+                <h3>{{ faqquestion2 }}</h3>
+                <div class="faq-icon"><span>+</span></div>
+              </button>
+              <div class="faq-answer">
+                {{ faqanswer2 }}
+              </div>
+            </div>
+          {%- endif -%}
+          {%- if faqquestion3 != blank and faqanswer3 != blank -%}
+             <div class="faq-item">
+              <button class="faq-question">
+                <h3>{{ faqquestion3 }}</h3>
+                <div class="faq-icon"><span>+</span></div>
+              </button>
+              <div class="faq-answer">
+                {{ faqanswer3 }}
+              </div>
+            </div>
+          {%- endif -%}
+          {%- if faqquestion4 != blank and faqanswer4 != blank -%}
+             <div class="faq-item">
+              <button class="faq-question">
+                <h3>{{ faqquestion4 }}</h3>
+                <div class="faq-icon"><span>+</span></div>
+              </button>
+              <div class="faq-answer">
+                {{ faqanswer4 }}
+              </div>
+            </div>
+          {%- endif -%}
+          {%- if faqquestion5 != blank and faqanswer5 != blank -%}
+             <div class="faq-item">
+              <button class="faq-question">
+                <h3>{{ faqquestion5 }}</h3>
+                <div class="faq-icon"><span>+</span></div>
+              </button>
+              <div class="faq-answer">
+                {{ faqanswer5 }}
+              </div>
+            </div>
+          {%- endif -%}
+          {%- if faqquestion6 != blank and faqanswer6 != blank -%}
+             <div class="faq-item">
+              <button class="faq-question">
+                <h3>{{ faqquestion6 }}</h3>
+                <div class="faq-icon"><span>+</span></div>
+              </button>
+              <div class="faq-answer">
+                {{ faqanswer6 }}
+              </div>
+            </div>
+          {%- endif -%}
+          {%- if faqquestion7 != blank and faqanswer7 != blank -%}
+             <div class="faq-item">
+              <button class="faq-question">
+                <h3>{{ faqquestion7 }}</h3>
+                <div class="faq-icon"><span>+</span></div>
+              </button>
+              <div class="faq-answer">
+                {{ faqanswer7 }}
+              </div>
+            </div>
+          {%- endif -%}
+          {%- if faqquestion8 != blank and faqanswer8 != blank -%}
+             <div class="faq-item">
+              <button class="faq-question">
+                <h3>{{ faqquestion8 }}</h3>
+                <div class="faq-icon"><span>+</span></div>
+              </button>
+              <div class="faq-answer">
+                {{ faqanswer8 }}
+              </div>
+            </div>
+          {%- endif -%}
+          {%- if faqquestion9 != blank and faqanswer9 != blank -%}
+             <div class="faq-item">
+              <button class="faq-question">
+                <h3>{{ faqquestion9 }}</h3>
+                <div class="faq-icon"><span>+</span></div>
+              </button>
+              <div class="faq-answer">
+                {{ faqanswer9 }}
+              </div>
+            </div>
+          {%- endif -%}
+          {%- if faqquestion10 != blank and faqanswer10 != blank -%}
+             <div class="faq-item">
+              <button class="faq-question">
+                <h3>{{ faqquestion10 }}</h3>
+                <div class="faq-icon"><span>+</span></div>
+              </button>
+              <div class="faq-answer">
+                {{ faqanswer10 }}
+              </div>
+            </div>
+          {%- endif -%}
+            
+          </div>
+        </div>
+      </div>
+    </section>
+  {% endif %}
+  <script>
+      const faqItems = document.querySelectorAll(".faq-item");
+
+      faqItems.forEach((item) => {
+        const question = item.querySelector(".faq-question");
+        const answer = item.querySelector(".faq-answer");
+        const icon = item.querySelector(".faq-icon");
+
+        question.addEventListener("click", () => {
+          faqItems.forEach((other) => {
+            if (other !== item) {
+              const otherAnswer = other.querySelector(".faq-answer");
+              const otherIcon = other.querySelector(".faq-icon");
+              if (otherAnswer.classList.contains("open")) {
+                otherAnswer.classList.remove("open");
+                otherIcon.textContent = "+";
+              }
+            }
+          });
+
+          const open = answer.classList.toggle("open");
+          icon.textContent = open ? "−" : "+";
+        });
+      });
+    </script>
+
+
+
+{% schema %}
+{
+  "name": "NW Product FAQ",
+  "tag": "div",
+  "class": "nw-pdp-section-wrapper",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section heading",
+      "default": "Frequently Asked Questions"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "FAQ Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "How long does assembly take?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Most customers complete assembly in 4–6 hours with 2 people and basic tools.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "NW Product FAQ",
+      "blocks": [
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "What size electrical connection does the sauna need?",
+            "answer": "<p>The sauna requires a dedicated 240V / 60A circuit with a GFCI breaker. We recommend having a licensed electrician handle the wiring.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can the sauna be used in cold winter climates?",
+            "answer": "<p>Yes! The 2×6 tongue-and-groove Canadian Hemlock construction provides excellent insulation, and the Harvia heater is powerful enough to warm the sauna even in sub-zero temperatures.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "How long does shipping take?",
+            "answer": "<p>Most orders ship within 2–4 weeks. You will receive a tracking number and the freight carrier will contact you to schedule your delivery appointment.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do I need a foundation or concrete pad?",
+            "answer": "<p>A level surface is required. Options include a concrete pad, pavers, compacted gravel, or a deck — as long as it is flat and well-drained.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "What is the warranty on this sauna?",
+            "answer": "<p>We offer a 5-year structural warranty on the wood frame, 2-year warranty on the Harvia heater, and 1-year parts warranty. As an authorized dealer, we fully support all warranty claims.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I use HSA or FSA funds to purchase?",
+            "answer": "<p>Yes! Saunas qualify as a medical expense in many cases. We accept HSA/FSA payments — contact us and we can assist with documentation if needed.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

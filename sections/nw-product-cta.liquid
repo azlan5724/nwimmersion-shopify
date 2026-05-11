@@ -1,0 +1,98 @@
+{%- comment -%}
+  NW Product CTA (Call-to-Action) Banner
+  ───────────────────────────────────────
+  A full-width CTA block typically placed at the very bottom of the PDP,
+  above the footer. Supports background image, heading, sub-text, and button.
+  Data can come from section settings or product metafields.
+{%- endcomment -%}
+
+{%- liquid
+  assign cta_heading = product.metafields.nwp.cta_heading.value | default: section.settings.heading
+  assign cta_text    = product.metafields.nwp.cta_text.value | default: section.settings.text
+  assign cta_btn_txt = product.metafields.nwp.cta_button_text.value | default: section.settings.button_text
+  assign cta_btn_url = product.metafields.nwp.cta_button_url.value | default: section.settings.button_url
+  assign cta_image   = section.settings.background_image
+-%}
+
+{%- if cta_heading != blank or cta_text != blank -%}
+<section class="nw-pdp-section nw-pdp-cta" id="nw-product-cta-{{ section.id }}">
+  <div class="nw-pdp-cta-box">
+
+    {%- if cta_image != blank -%}
+    <div class="nw-pdp-cta-box__bg">
+      {{ cta_image | image_url: width: 1920 | image_tag:
+        class: 'nw-pdp-cta-box__bg-img',
+        loading: 'lazy',
+        widths: '600, 900, 1200, 1600, 1920',
+        sizes: '100vw'
+      }}
+      <div class="nw-pdp-cta-box__overlay"></div>
+    </div>
+    {%- endif -%}
+
+    <div class="nw-pdp-cta-box__content">
+      {%- if cta_heading != blank -%}
+        <h2 class="nw-pdp-cta-box__heading nw-fade-up">{{ cta_heading }}</h2>
+      {%- endif -%}
+
+      {%- if cta_text != blank -%}
+        <p class="nw-pdp-cta-box__text nw-fade-up">{{ cta_text }}</p>
+      {%- endif -%}
+
+      {%- if cta_btn_txt != blank -%}
+        <a
+          class="nw-pdp-cta-box__btn nw-fade-up"
+          href="{{ cta_btn_url | default: '#' }}"
+        >
+          {{ cta_btn_txt }}
+        </a>
+      {%- endif -%}
+    </div>
+
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "NW Product CTA",
+  "tag": "div",
+  "class": "nw-pdp-section-wrapper",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Ready to Transform Your Backyard?"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Supporting text",
+      "default": "Explore our full collection or speak with a wellness expert today."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Shop All Saunas"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button URL"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "NW Product CTA"
+    }
+  ]
+}
+{% endschema %}

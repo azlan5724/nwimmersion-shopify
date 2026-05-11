@@ -1,0 +1,54 @@
+{%- comment -%}
+  NW Addon Swatches
+  Renders addon option groups from product metafield: nwp.addon_groups (JSON)
+
+  Expected JSON shape:
+  {
+    "groups": [
+      {
+        "title": "Choose Your Heater",
+        "description": "All options include installation kit",
+        "required": true,
+        "options": [
+          {
+            "title": "Huum Drop 9kw",
+            "description": "Perfect for 4-person saunas",
+            "price": 295300,
+            "image": "https://cdn.shopify.com/...",
+            "sku": "HEATER-DROP-9KW"
+          }
+        ]
+      }
+    ]
+  }
+
+  Usage: {% render 'nw-addon-swatches', product: product %}
+{%- endcomment -%}
+
+{%- liquid
+  assign addon_meta = product.metafields.nwp.addon_groups
+  assign addon_val  = addon_meta.value
+  if addon_val == blank
+    assign addon_val = addon_meta
+  endif
+-%}
+
+{%- if addon_val != blank -%}
+  {%- comment -%}
+    Output JSON for JS to parse.
+    .value gives the deserialized object; | json re-serializes cleanly.
+    Fall back to raw metafield | json if .value is blank.
+  {%- endcomment -%}
+  <script type="application/json" id="nw-addon-groups-json">
+    {%- if addon_meta.value != blank -%}
+      {{ addon_meta.value | json }}
+    {%- else -%}
+      {{ addon_meta | json }}
+    {%- endif -%}
+  </script>
+
+  <div class="nw-addon-picker" id="nw-addon-picker">
+    {%- comment -%} JS hydrates the cards from the JSON above {%- endcomment -%}
+    <div class="nw-addon-picker__groups" data-addon-groups></div>
+  </div>
+{%- endif -%}

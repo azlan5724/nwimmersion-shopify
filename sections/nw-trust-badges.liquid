@@ -1,0 +1,542 @@
+{% comment %}
+  NW Trust Badges — 4 trust badges row
+  Extracted from nw-landing-page.html design
+{% endcomment %}
+
+{%- style -%}
+  /* ========== TRUST BADGES ========== */
+  .nw-trust {
+    padding-left: 50px;
+    padding-right: 50px;
+    margin-top: 100px;
+    max-width: 1670px;
+    margin-inline: auto;
+    font-family: var(--font-heading--family);
+  }
+
+  .nw-trust__title {
+    font-size: 60px;
+    font-weight: 700;
+    color: {{ section.settings.title_color }};
+    text-align: center;
+    margin-bottom: 40px;
+    line-height: 1.1;
+  }
+
+  .nw-trust__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 33px;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .nw-trust-badge {
+    height: 99px;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+  }
+
+  /* Badge type: simple (BBB, Top Rated) */
+  .nw-trust-badge--simple {
+    border: 1px solid {{ section.settings.badge_border_color }};
+    background: #fff;
+    justify-content: center;
+  }
+
+  .nw-trust-badge--simple img {
+    object-fit: contain;
+  }
+
+  /* Badge type: split (accredited) */
+  .nw-trust-badge--split {
+    border: 1px solid var(--nw-badge-accent, #005a79);
+    background: #fff;
+    position: relative;
+  }
+
+  .nw-trust-badge--split__logo-wrapper {
+    position: absolute;
+    
+    width: 30%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+  }
+
+  .nw-trust-badge--split__logo {
+    
+    object-fit: cover;
+  }
+
+  .nw-trust-badge--split__text-area {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width:70%;
+    height: 100%;
+    background: var(--nw-badge-accent, #005a79);
+    border-radius: 0 8px 8px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items:center;
+  }
+
+  .nw-trust-badge--split__text-area span {
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.15;
+  }
+
+  /* Badge type: flag (Made in USA) */
+  .nw-trust-badge--flag {
+    background: var(--nw-badge-accent, #002356);
+    border-radius: 8px 8px 8px 31px;
+  }
+
+  .nw-trust-badge--flag__img {
+    width: 116px;
+    height: 99px;
+    object-fit: cover;
+    border-radius: 8px 0 0 31px;
+  }
+
+  .nw-trust-badge--flag__text {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .nw-trust-badge--flag__text .label {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .nw-trust-badge--flag__text .big {
+    font-size: 40px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+  }
+
+  /* Badge type: highlight (Top Rated) */
+  .nw-trust-badge--highlight {
+    background: #fff;
+    border: 1px solid #dadce0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    position: relative;
+  }
+
+  .nw-trust-badge--highlight__logo {
+    width: 62px;
+    height: 64px;
+    object-fit: contain;
+    flex-shrink: 0;
+    justify-self:center;
+  }
+
+  .nw-trust-badge--highlight__content {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    justify-content: space-between;
+    gap:15px;
+  }
+
+  .nw-trust-badge--highlight__logo-wrap{
+    width:30%;
+  }
+
+  .nw-trust-badge--highlight__info{width:70%}
+  
+  .nw-trust-badge--highlight__text {
+    font-size: 24px;
+    font-weight: 700;
+    color: #252220;
+    line-height:28px;
+    flex-grow: 1;
+  }
+
+  .nw-trust-badge--highlight__stars {
+    display: flex;
+    gap: 3px;
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+
+  .nw-trust-badge--highlight__star {
+    width: 16px;
+    height: 16px;
+    color: #FEB903;
+  }
+
+  /* 1024px breakpoint - improve flag badge proportions */
+  @media (max-width: 1024px) {
+    .nw-trust-badge--flag__img {
+      width: 100px;
+      height: 99px;
+    }
+    
+    
+    
+    .nw-trust-badge--flag__text .label {
+      font-size: 14px;
+    }
+    
+    .nw-trust-badge--flag__text .big {
+      font-size: 34px;
+    }
+  }
+
+  /* Tablet: 2x2 grid (2 badges per row, 2 rows for 4 badges) */
+  @media (max-width: 768px) {
+    .nw-trust {
+      padding-left: 20px;
+      padding-right: 20px;
+      margin-top: 0px;
+    }
+    
+    .nw-trust__title {
+      font-size: 36px;
+      margin-bottom: 24px;
+    }
+    
+    .nw-trust__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 15px;
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+      animation: none !important;
+    }
+    
+    .nw-trust-badge {
+      min-width: 0;
+      width: 100%;
+      flex: none;
+      height: 80px;
+    }
+
+    /* Split badge - tablet */
+    
+    
+    .nw-trust-badge--split__text-area span {
+      font-size: 16px;
+      line-height: 1.2;
+    }
+
+    /* Flag badge - tablet */
+    .nw-trust-badge--flag__img {
+      width: 90px;
+      height: 80px;
+      border-radius: 6px 0 0 24px;
+    }
+    
+    .nw-trust-badge--flag {
+      border-radius: 6px 6px 6px 24px;
+    }
+    
+   
+    
+    .nw-trust-badge--flag__text .label {
+      font-size: 12px;
+    }
+    
+    .nw-trust-badge--flag__text .big {
+      font-size: 28px;
+    }
+
+    /* Highlight badge - tablet */
+    .nw-trust-badge--highlight {
+      padding: 8px 16px;
+    }
+    
+    .nw-trust-badge--highlight__logo {
+      width: 50px;
+      height: 52px;
+    }
+    
+    .nw-trust-badge--highlight__text {
+      font-size: 18px;
+      line-height: 20px;
+    }
+    
+    .nw-trust-badge--highlight__star {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .nw-trust {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+    
+    .nw-trust__title {
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+    
+    .nw-trust__grid {
+      gap: 8px;
+    }
+    
+    .nw-trust-badge {
+      height: 64px;
+    }
+
+    /* Simple badge - mobile */
+    
+
+    /* Split badge - mobile */
+    .nw-trust-badge--split__logo-wrapper {
+      height: 64px;
+    }
+    
+   
+    
+    .nw-trust-badge--split__text-area {
+      height: 64px;
+    }
+    
+    .nw-trust-badge--split__text-area span {
+      font-size: 12px;
+      line-height: 1.1;
+    }
+
+    /* Flag badge - mobile */
+    .nw-trust-badge--flag__img {
+      width: 70px;
+      height: 64px;
+      border-radius: 4px 0 0 20px;
+    }
+    
+    .nw-trust-badge--flag {
+      border-radius: 4px 4px 4px 20px;
+    }
+    
+    
+    
+    .nw-trust-badge--flag__text .label {
+      font-size: 9px;
+    }
+    
+    .nw-trust-badge--flag__text .big {
+      font-size: 20px;
+    }
+
+    /* Highlight badge - mobile */
+    .nw-trust-badge--highlight {
+      padding: 6px 12px;
+    }
+    
+    .nw-trust-badge--highlight__logo {
+      width: 40px;
+      height: 42px;
+    }
+    
+    .nw-trust-badge--highlight__text {
+      font-size: 12px;
+      line-height: 14px;
+    }
+    
+    .nw-trust-badge--highlight__star {
+      width: 12px;
+      height: 12px;
+    }
+    
+    .nw-trust-badge--highlight__stars {
+      gap: 2px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="nw-trust">
+  <h2 class="nw-trust__title">{{ section.settings.heading }}</h2>
+  <div class="nw-trust__grid">
+    {%- for block in section.blocks -%}
+      {%- case block.settings.badge_type -%}
+
+        {%- when 'simple' -%}
+          <div class="nw-trust-badge nw-trust-badge--simple" {{ block.shopify_attributes }}>
+            {%- if block.settings.image != blank -%}
+              <img src="{{ block.settings.image | image_url: width: 400 }}" alt="{{ block.settings.alt_text }}" loading="lazy">
+            {%- else -%}
+              <img src="{{ block.settings.image_url }}" alt="{{ block.settings.alt_text }}" loading="lazy">
+            {%- endif -%}
+          </div>
+
+        {%- when 'split' -%}
+          <div class="nw-trust-badge nw-trust-badge--split" style="--nw-badge-accent: {{ block.settings.accent_color }}; border-color: {{ block.settings.accent_color }};" {{ block.shopify_attributes }}>
+            <div class="nw-trust-badge--split__logo-wrapper">
+              {%- if block.settings.image != blank -%}
+                <img class="nw-trust-badge--split__logo" src="{{ block.settings.image | image_url: width: 200 }}" alt="{{ block.settings.alt_text }}" loading="lazy">
+              {%- else -%}
+                <img class="nw-trust-badge--split__logo" src="{{ block.settings.image_url }}" alt="{{ block.settings.alt_text }}" loading="lazy">
+              {%- endif -%}
+            </div>
+            <div class="nw-trust-badge--split__text-area">
+              <span>{{ block.settings.line_1 }}</span>
+              <span>{{ block.settings.line_2 }}</span>
+            </div>
+          </div>
+
+        {%- when 'flag' -%}
+          <div class="nw-trust-badge nw-trust-badge--flag" style="--nw-badge-accent: {{ block.settings.accent_color }};" {{ block.shopify_attributes }}>
+            {%- if block.settings.image != blank -%}
+              <img class="nw-trust-badge--flag__img" src="{{ block.settings.image | image_url: width: 200 }}" alt="{{ block.settings.alt_text }}" loading="lazy">
+            {%- else -%}
+              <img class="nw-trust-badge--flag__img" src="{{ block.settings.image_url }}" alt="{{ block.settings.alt_text }}" loading="lazy">
+            {%- endif -%}
+            <div class="nw-trust-badge--flag__text">
+              <div class="label">{{ block.settings.line_1 }}</div>
+              <div class="big">{{ block.settings.line_2 }}</div>
+            </div>
+          </div>
+
+        {%- when 'highlight' -%}
+          <div class="nw-trust-badge nw-trust-badge--highlight" style="--nw-badge-accent: {{ block.settings.accent_color }};" {{ block.shopify_attributes }}>
+            <div class="nw-trust-badge--highlight__content">
+              <div class="nw-trust-badge--highlight__logo-wrap">
+                {%- if block.settings.image != blank -%}
+                  <img class="nw-trust-badge--highlight__logo" src="{{ block.settings.image | image_url: width: 100 }}" alt="{{ block.settings.alt_text }}" loading="lazy">
+                {%- else -%}
+                  <img class="nw-trust-badge--highlight__logo" src="{{ block.settings.image_url }}" alt="{{ block.settings.alt_text }}" loading="lazy">
+                {%- endif -%}
+              </div>
+              <div class="nw-trust-badge--highlight__info">
+                <span class="nw-trust-badge--highlight__text">{{ block.settings.line_1 }}</span>
+                <div class="nw-trust-badge--highlight__stars">
+                  <svg class="nw-trust-badge--highlight__star" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                  <svg class="nw-trust-badge--highlight__star" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                  <svg class="nw-trust-badge--highlight__star" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                  <svg class="nw-trust-badge--highlight__star" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                  <svg class="nw-trust-badge--highlight__star" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+      {%- endcase -%}
+    {%- endfor -%}
+  </div>
+</div>
+
+
+
+
+
+
+
+{% schema %}
+{
+  "name": "NW Trust Badges",
+  "tag": "section",
+  "class": "nw-trust-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "We can have your trust"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "badge_border_color",
+      "label": "Default badge border",
+      "default": "#000000"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Trust Badge",
+      "limit": 8,
+      "settings": [
+        {
+          "type": "select",
+          "id": "badge_type",
+          "label": "Badge layout",
+          "options": [
+            { "value": "simple", "label": "Simple (centered image)" },
+            { "value": "split", "label": "Split (logo + colored text area)" },
+            { "value": "flag", "label": "Flag (image left + big text right)" },
+            { "value": "highlight", "label": "Highlight (colored bg + icon + label)" }
+          ],
+          "default": "simple"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Badge image"
+        },
+        {
+          "type": "text",
+          "id": "image_url",
+          "label": "Image URL (fallback)"
+        },
+        {
+          "type": "text",
+          "id": "alt_text",
+          "label": "Alt text",
+          "default": "Trust badge"
+        },
+        {
+          "type": "text",
+          "id": "line_1",
+          "label": "Text line 1"
+        },
+        {
+          "type": "text",
+          "id": "line_2",
+          "label": "Text line 2"
+        },
+        {
+          "type": "color",
+          "id": "accent_color",
+          "label": "Accent / background color",
+          "default": "#005a79"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "NW Trust Badges",
+      "blocks": [
+        { "type": "badge", "settings": { "badge_type": "simple", "image_url": "https://www.figma.com/api/mcp/asset/89dc5993-37f5-4137-8cfb-75d6247dfb44", "alt_text": "BBB Accredited" } },
+        { "type": "badge", "settings": { "badge_type": "split", "image_url": "https://www.figma.com/api/mcp/asset/ca0dc499-0aed-4944-aa8d-d4f9744b2553", "alt_text": "Accredited Business", "line_1": "ACCREDITED", "line_2": "BUSINESS", "accent_color": "#005a79" } },
+        { "type": "badge", "settings": { "badge_type": "flag", "image_url": "https://www.figma.com/api/mcp/asset/7909fc17-d183-4839-b99a-58a9ff1db9f9", "alt_text": "Made in USA", "line_1": "MADE IN", "line_2": "USA", "accent_color": "#002356" } },
+        { "type": "badge", "settings": { "badge_type": "highlight", "image_url": "https://www.figma.com/api/mcp/asset/db99b6fc-49e1-48fe-8846-7b2d17d88f79", "alt_text": "Top Rated", "line_1": "TOP RATED", "accent_color": "#edb41c" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

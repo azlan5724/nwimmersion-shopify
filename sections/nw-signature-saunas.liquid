@@ -1,0 +1,433 @@
+{% stylesheet %}
+  /* ========== SIGNATURE SAUNAS ========== */
+/* ========== SIGNATURE SAUNAS ========== */
+@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap');
+:root {
+    --nw-type-family: var(--font-body--family);
+    --nw-card-title-size: 20px;
+    --nw-card-body-size: 16px;
+    --nw-card-cta-size: 16px;
+}
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+body {
+    font-family: var(--nw-type-family);
+    margin: 0;
+    padding: 0;
+    background-color: #fffffff;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+html,
+body {
+    height: 100%;
+}
+.nw-saunas {
+    padding-left: 50px;
+    padding-right: 50px;
+    max-width: 1670px;
+    margin-top: 100px;
+    margin-left: auto;
+    margin-right: auto;
+    min-height: 100dvh;
+}
+.nw-saunas__heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+.nw-saunas__eyebrow {
+    margin: 0;
+    color: #111;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.2;
+    font-family: var(--font-h2--family);
+}
+.nw-saunas__title {
+    margin: clamp(8px, 1.4vw, 20px) 0 0;
+    font-size: clamp(24px, 4.5vw, 48px);
+    font-weight: 800;
+    color: #000;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    text-align: center;
+}
+.nw-saunas__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    width: 100%;
+}
+.nw-sauna-card {
+    --overlay-panel-width: min(calc(100% - 28px), 980px);
+    --overlay-panel-height: clamp(210px, 52%, 360px);
+    --overlay-font: var(--nw-type-family);
+    position: relative;
+    aspect-ratio: 4 / 3;
+    height: auto;
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    display: block;
+    transition: transform 0.4s ease;
+}
+.nw-sauna-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+.nw-sauna-card:hover img {
+    transform: scale(1.05);
+}
+.nw-sauna-card__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: transparent;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    pointer-events: none;
+    opacity: 1;
+    transform: none;
+    transition: transform 0.75s ease, opacity 0.45s ease, background 0.45s ease;
+    padding: clamp(12px, 2vw, 26px);
+    border-radius: 12px;
+    text-align: center;
+    font-family: var(--overlay-font);
+}
+.nw-sauna-card:hover .nw-sauna-card__overlay,
+.nw-sauna-card:focus-within .nw-sauna-card__overlay {
+    pointer-events: auto;
+    opacity: 1;
+    transform: none;
+    background: transparent;
+}
+.nw-sauna-card__label {
+    position: absolute;
+    left: 50%;
+    font-size: var(--nw-card-title-size);
+    font-weight: 700;
+    margin: 0;
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    letter-spacing: 0;
+    line-height: 1.2;
+    filter: blur(0);
+    transition: opacity 0.65s ease, transform 0.65s ease, letter-spacing 0.65s ease, filter 0.65s ease;
+}
+.nw-sauna-card:hover .nw-sauna-card__label,
+.nw-sauna-card:focus-within .nw-sauna-card__label {
+    opacity: 1;
+    transform: translate(-50%, -1000%) scale(1);
+    letter-spacing: 0;
+    filter: blur(0);
+}
+.nw-sauna-card__description {
+    width: min(100%, 58ch);
+    min-height: 3.1em;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.45;
+    margin: 0 auto clamp(12px, 1.7vw, 20px);
+    text-align: center;
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(2px);
+    transition: opacity 0.45s ease 0.08s, transform 0.45s ease 0.08s, filter 0.45s ease 0.08s;
+
+}
+.nw-sauna-card__panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: var(--overlay-panel-width);
+    min-height: var(--overlay-panel-height);
+    padding: clamp(15px, 1.6vw, 24px) clamp(16px, 1.8vw, 28px) clamp(16px, 1.8vw, 24px);
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: linear-gradient(130deg, rgba(39, 26, 16, 0.5) 0%, rgba(17, 18, 18, 0.56) 100%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    opacity: 0;
+    transform: translateY(100%);
+    margin-bottom: 40px;
+    transition: opacity 0.65s ease 0.12s, transform 0.65s ease 0.12s;
+}
+.nw-sauna-card:hover .nw-sauna-card__panel,
+.nw-sauna-card:focus-within .nw-sauna-card__panel {
+    opacity: 1;
+    transform: translateY(18px);
+}
+.nw-sauna-card:hover .nw-sauna-card__description,
+.nw-sauna-card:focus-within .nw-sauna-card__description {
+    opacity: 1;
+    transform: translateY(-4px);
+    filter: blur(0);
+}
+.nw-sauna-card__btn {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+    min-width: 140px;
+    padding: clamp(8px, 1vw, 10px) clamp(12px, 1.4vw, 16px);
+    background-color: #667b6b;
+    color: white;
+    text-decoration: none;
+    border-radius: clamp(6px, 0.8vw, 8px);
+    font-size: var(--nw-card-cta-size);
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    line-height: 1.2;
+    opacity: 0;
+    transform: translateY(18px) scale(0.94);
+    transition: opacity 0.35s ease 0.16s, transform 0.35s ease 0.16s, background-color 0.3s ease;
+    font-family: var(--overlay-font);
+}
+.nw-sauna-card:hover .nw-sauna-card__btn,
+.nw-sauna-card:focus-within .nw-sauna-card__btn {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+.nw-sauna-card__btn:hover {
+   
+    transform: translateY(-2px) scale(1.03);
+}
+.nw-sauna-card__btn::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -130%;
+    width: 120%;
+    height: 100%;
+    background: linear-gradient(110deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.35) 45%, rgba(255, 255, 255, 0) 100%);
+    transition: left 0.45s ease;
+}
+.nw-sauna-card:hover .nw-sauna-card__btn::after,
+.nw-sauna-card:focus-within .nw-sauna-card__btn::after,
+.nw-sauna-card__btn:hover::after {
+    left: 120%;
+}
+/* ===== Responsive ===== */
+@media (max-width: 1200px) {
+    .nw-saunas__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 1024px) {
+   
+    .nw-sauna-card { height: clamp(220px, 34vw, 360px); }
+    .nw-sauna-card {
+        --overlay-panel-width: min(calc(100% - 44px), 760px);
+        --overlay-panel-height: clamp(155px, 44%, 260px);
+    }
+}
+@media (max-width: 768px) {
+    .nw-sauna-card:focus-within .nw-sauna-card__label {
+    opacity: 1;
+    transform: translate(-50%, -800%) scale(1);
+    letter-spacing: 0;
+    filter: blur(0);
+}
+
+  .nw-sauna-card:focus-within .nw-sauna-card__panel {
+    opacity: 1;
+    transform: translateY(35px);
+}
+  .nw-saunas {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .nw-saunas__title{
+    font-size: 32px;
+  }
+  .nw-saunas__eyebrow{
+    font-size:16px;
+  }
+
+  }
+
+@media (max-width: 468px) {
+.nw-saunas__grid { grid-template-columns: 1fr; gap: 14px; }
+    .nw-sauna-card { height: clamp(240px, 62vw, 340px); }
+    .nw-sauna-card {
+        --overlay-panel-width: calc(100% - 26px);
+        --overlay-panel-height: clamp(140px, 42%, 230px);
+    }
+    .nw-sauna-card__description { min-height: 2.6em; }
+    .nw-sauna-card__btn { font-size: 16px; padding: 6px 12px; }
+
+
+    .nw-sauna-card { height: clamp(220px, 64vw, 280px); }
+    .nw-sauna-card {
+        --overlay-panel-width: calc(100% - 20px);
+        --overlay-panel-height: clamp(130px, 40%, 210px);
+    }
+    .nw-sauna-card__btn { font-size: 16px; padding: 5px 10px; }
+   .nw-sauna-card__label{ transform: translate(-50%, -750%) scale(1);}
+  }
+
+@media (max-width: 375px) {
+    .nw-saunas { padding-inline: 6px; }
+}
+@media (hover: none) {
+    .nw-sauna-card__overlay,
+    .nw-sauna-card__label,
+    .nw-sauna-card__description,
+    .nw-sauna-card__panel,
+    .nw-sauna-card__btn {
+        opacity: 1;
+        transform: none;
+        filter: none;
+        pointer-events: auto;
+    }
+    .nw-sauna-card__overlay {
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2) 18%, rgba(0, 0, 0, 0.32) 72%, rgba(0, 0, 0, 0.4) 100%);
+    }
+}
+@media (min-width: 1180px) {
+    .nw-sauna-card {
+        --overlay-panel-width: calc(100% - 42px);
+    }
+    .nw-sauna-card__label {
+        font-size: 28px;
+        line-height: 1.15;
+    }
+    .nw-sauna-card__description {
+        font-size: 15px;
+        line-height: 1.5;
+        max-width: 74ch;
+    }
+    .nw-sauna-card__btn {
+        font-size: 16px;
+        padding: 8px 20px;
+    }
+}
+{% endstylesheet %}
+<div class="nw-saunas">
+  <div class="nw-saunas__heading">
+    <p class="nw-saunas__eyebrow">{{ section.settings.heading_eyebrow }}</p>
+    <h2 class="nw-saunas__title">{{ section.settings.heading_title }}</h2>
+  </div>
+  <div class="nw-saunas__grid">
+    {% for block in section.blocks %}
+      <article class="nw-sauna-card">
+        <img src="{{ block.settings.image | image_url: width: 800 }}" alt="{{ block.settings.label }}">
+        <div class="nw-sauna-card__overlay">
+          <span class="nw-sauna-card__label">{{ block.settings.label }}</span>
+          <div class="nw-sauna-card__panel">
+            <p class="nw-sauna-card__description">{{ block.settings.description }}</p>
+            <a href="{{ block.settings.link }}" class="nw-sauna-card__btn">{{ block.settings.button_text }}</a>
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Signature Saunas Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading_eyebrow",
+      "label": "Eyebrow Text",
+      "default": "Sauna and Cold Plunge"
+    },
+    {
+      "type": "text",
+      "id": "heading_title",
+      "label": "Section Title",
+      "default": "Rituals, Refined"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "sauna_card",
+      "name": "Sauna Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text",
+          "default": "SHOP NOW"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Default",
+      "blocks": [
+        {
+          "type": "sauna_card",
+          "settings": {
+            "label": "Outdoor Saunas",
+            "description": "Architectural-grade builds designed to transform your landscape into a private sanctuary of heat.",
+            "image": "",  
+            "link": "#",
+            "button_text": "SHOP OUTDOOR"
+          }
+        },
+        {
+          "type": "sauna_card",
+          "settings": {
+            "label": "Indoor Saunas",
+            "description": "Seamlessly integrated wellness. Sophisticated, low profile designs that bring world-class thermal therapy inside your walls.",
+            "image": "",  
+            "link": "#",
+            "button_text": "SHOP INDOOR"
+          }
+        },
+        {
+          "type": "sauna_card",
+          "settings": {
+            "label": "Tubs & Plunges",
+            "description": "The ultimate physiological reset. Precision-engineered for consistent, elite-level cold immersion.",
+            "image": "",  
+            "link": "#",
+            "button_text": "SHOP PLUNGES"
+          }
+        },
+        {
+          "type": "sauna_card",
+          "settings": {
+            "label": "Steam & Ice Suite",
+            "description": "The pinnacle of contrast therapy. A synchronized pairing of deep heat and sub-zero chill for total systemic renewal",
+            "image": "",  
+            "link": "#",
+            "button_text": "SHOP STEAM"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

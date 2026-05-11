@@ -1,0 +1,303 @@
+{%- comment -%}
+Apex Card Section
+- Fully dynamic Shopify section
+- Cards are managed as blocks
+- All content, images, and button links are customizable
+- Responsive and production-ready
+{%- endcomment -%}
+
+<section class="apex-card-section" style="background: {{ section.settings.bg_color }};">
+  <div class="apex-card-container">
+    <div class="apex-card-above-heading">{{ section.settings.subheading }}</div>
+    <div class="apex-card-heading">{{ section.settings.heading }}</div>
+    <div class="apex-card-list">
+      {% for block in section.blocks %}
+        <div class="apex-card-card">
+          <div class="apex-card-image-wrapper">
+            {% if block.settings.image != blank %}
+              <img class="apex-card-image" src="{{ block.settings.image | image_url }}" alt="{{ block.settings.title | escape }}">
+            {% else %}
+              <div style="width:100%;height:100%;background:#eee;"></div>
+            {% endif %}
+          </div>
+          <div class="apex-card-info">
+            <div class="apex-card-product-name">{{ block.settings.title }}</div>
+            <div class="apex-card-price">{{ block.settings.price }}</div>
+            {% if block.settings.button_label != blank %}
+              {% if block.settings.button_link != blank %}
+                <a class="apex-card-btn" href="{{ block.settings.button_link }}">{{ block.settings.button_label }}</a>
+              {% else %}
+                <span class="apex-card-btn">{{ block.settings.button_label }}</span>
+              {% endif %}
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+  .apex-card-container {
+    max-width: 1670px;
+    margin: 100px auto 0 auto;
+    padding-left: 50px;
+    padding-right: 50px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .apex-card-above-heading {
+  font-family: var(--font-heading--family);
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 100%;
+    text-align: center;
+    color: #000;
+    margin-bottom: 12px;
+  }
+  .apex-card-heading {
+  font-family: var(--font-heading--family);
+    font-weight: 700;
+    font-size: 48px;
+    line-height: 60px;
+    text-align: center;
+    color: #000;
+    margin-bottom: 40px;
+    letter-spacing: -1px;
+  }
+  .apex-card-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    justify-content: center;
+  }
+  .apex-card-card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    width: calc((100% - 96px) / 4); /* 4 cards, 3 gaps of 32px = 96px */
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.3s cubic-bezier(.4,0,.2,1);
+    position: relative;
+    box-sizing: border-box;
+  }
+  .apex-card-card:hover {
+    box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  }
+  .apex-card-image-wrapper {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f5f5f5;
+  }
+  .apex-card-card:hover .apex-card-image {
+    transform: scale(1.15);
+  }
+  .apex-card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s cubic-bezier(.4,0,.2,1);
+  }
+  .apex-card-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px;
+  }
+  .apex-card-product-name {
+  font-family: var(--font-heading--family);
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 100%;
+    color: #000;
+    margin: 0px 0 10px 0;
+    letter-spacing: 1px;
+  }
+  .apex-card-price {
+  font-family: var(--font-heading--family);
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 100%;
+    color: #000;
+    margin-bottom: 20px;
+  }
+  .apex-card-btn {
+    width: 74px;
+    height: 30px;
+    border-radius: 4px;
+    padding: 3px 18px;
+    background: rgba(84, 102, 89, 0.95);
+    color: #fff;
+  font-family: var(--font-heading--family);
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 100%;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    margin-bottom: 24px;
+    filter: blur(0px);
+    backdrop-filter: blur(20px);
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 0;
+    text-decoration: none;
+    box-sizing: border-box;
+  }
+  .apex-card-btn:active {
+    background: #3d4e3d;
+  }
+  @media (max-width: 1290px) {
+    .apex-card-container {
+      padding-inline: clamp(12px, 4vw, 24px);
+    }
+
+    .apex-card-list {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 16px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
+      scroll-padding-inline: clamp(12px, 4vw, 24px);
+      justify-content: flex-start;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .apex-card-list::-webkit-scrollbar {
+      display: none;
+    }
+
+    .apex-card-card {
+      flex: 0 0 auto;
+      width: clamp(260px, 70vw, 360px);
+      scroll-snap-align: start;
+      scroll-snap-stop: normal;
+      box-sizing: border-box;
+      min-width: 260px;
+    }
+
+    .apex-card-card:last-child {
+      margin-right: clamp(12px, 4vw, 24px);
+    }
+
+    .apex-card-image-wrapper {
+      height: clamp(160px, 28vw, 220px);
+    }
+  }
+  @media (max-width: 768px) {
+    .apex-card-heading {font-size:32px;}
+    .apex-card-above-heading {font-size:16px;}
+    .apex-card-product-name {font-size:18px; font-weight: 500; }
+
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Apex Card Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Our Signature Sauna Collection"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Apex of the Craft"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Card image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Product name",
+          "default": "The Silver Star"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Price",
+          "default": "Starting at $9,995"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label",
+          "default": "SHOP"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Apex Card Section",
+      "category": "Custom",
+      "blocks": [
+        {
+          "type": "card",
+          "settings": {
+            "title": "The Silver Star",
+            "price": "Starting at $9,995"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "title": "The Cold Creek",
+            "price": "Starting at $9,995"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "title": "The Loowit",
+            "price": "Starting at $9,995"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "title": "The Garage Series",
+            "price": "Starting at $9,995"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

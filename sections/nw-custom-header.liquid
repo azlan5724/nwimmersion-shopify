@@ -1,0 +1,3398 @@
+{% comment %}
+  NW Custom Header — Full-width mega menu with per-primary-link columns.
+  Architecture: mega_menu (parent) + mega_link (children with own columns) + nav_item
+  Design reference: Figma NW Immersion Redesign by Couve Creative
+  ─────────────────────────────────────────────────────────────────────
+  Each primary link (mega_link) has its OWN independent sub-columns (A-D).
+  ─────────────────────────────────────────────────────────────────────
+  No global CSS dependency — all styles are self-contained.
+{% endcomment %}
+
+{%- style -%}
+/* ==================================================================
+   NW CUSTOM HEADER — SELF-CONTAINED CSS (OVERRIDES ALL GLOBAL STYLES)
+   ================================================================== */
+
+/* ---------- RESET SCOPE ---------- */
+.nw-hdr *,
+.nw-hdr *::before,
+.nw-hdr *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  text-decoration: none;
+  list-style: none;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.nw-hdr { font-family: var(--font-heading--family); }
+
+/* ========================= ANNOUNCEMENT BAR ========================= */
+.nw-hdr__announce {
+  background: {{ section.settings.announcement_bg_color | default: "#546659" }};
+  height: {{ section.settings.announcement_height | default: 30 }}px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1001;
+  width: 100%;
+}
+.nw-hdr__announce-text {
+  font-size: {{ section.settings.announcement_font_size | default: 16 }}px;
+  font-weight: 700;
+  color: {{ section.settings.announcement_text_color | default: "#ffffff" }};
+}
+
+/* ========================= NAV BAR ========================= */
+.nw-hdr__bar {
+  position: relative;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  height: {{ section.settings.nav_height | default: 60 }}px;
+  padding: 0 40px;
+  transition: background 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Transparent mode (over hero) */
+.nw-hdr__bar--transparent {
+  position: absolute;
+  top: {{ section.settings.announcement_height | default: 30 }}px;
+  left: 0; right: 0;
+  background: rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+.nw-hdr__bar--transparent .nw-hdr__link,
+.nw-hdr__bar--transparent .nw-hdr__shop-btn,
+.nw-hdr__bar--transparent .nw-hdr__cart-icon,
+.nw-hdr__bar--transparent .nw-hdr__hamburger span {
+  color: #fff;
+}
+.nw-hdr__bar--transparent .nw-hdr__cart-icon svg { stroke: #fff; }
+/* Underline is white in transparent mode */
+.nw-hdr__bar--transparent .nw-hdr__link--active::before,
+.nw-hdr__bar--transparent .nw-hdr__link:hover::before {
+  background: #fff;
+}
+
+/* Solid mode */
+.nw-hdr__bar--solid {
+  background: {{ section.settings.nav_bg_color | default: "#ffffff" }};
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+.nw-hdr__bar--solid .nw-hdr__link,
+.nw-hdr__bar--solid .nw-hdr__shop-btn,
+.nw-hdr__bar--solid .nw-hdr__cart-icon,
+.nw-hdr__bar--solid .nw-hdr__hamburger span {
+  color: {{ section.settings.nav_text_color_solid | default: "#000" }};
+}
+.nw-hdr__bar--solid .nw-hdr__cart-icon svg {
+  stroke: {{ section.settings.nav_text_color_solid | default: "#000" }};
+}
+
+/* Sticky behavior */
+.nw-hdr__bar--sticky {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  background: {{ section.settings.nav_bg_color | default: "#ffffff" }};
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  z-index: 1100;
+  animation: nw-slideDown 0.35s ease;
+}
+.nw-hdr__bar--sticky .nw-hdr__link,
+.nw-hdr__bar--sticky .nw-hdr__shop-btn,
+.nw-hdr__bar--sticky .nw-hdr__cart-icon,
+.nw-hdr__bar--sticky .nw-hdr__hamburger span {
+  color: {{ section.settings.nav_text_color_solid | default: "#000" }};
+}
+.nw-hdr__bar--sticky .nw-hdr__cart-icon svg {
+  stroke: {{ section.settings.nav_text_color_solid | default: "#000" }};
+}
+.nw-hdr_phone-btn{
+display: inline-block;
+    width: 23px;
+    stroke: #fff;
+    fill: transparent;
+    margin-left: 15px;
+}
+.nw-hdr__bar--sticky .nw-hdr_phone-btn{
+  stroke:#000;
+}
+@keyframes nw-slideDown { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+
+/* ========================= LOGO ========================= */
+.nw-hdr__logo {
+  position: relative;
+  width: 180px;
+  height: 40px;
+  margin-right: 20px;
+  flex-shrink: 0;
+}
+.nw-hdr__logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+/* Logo toggling for transparent mode vs solid/sticky mode */
+.nw-hdr__bar--transparent .nw-hdr__logo-solid {
+  display: none;
+}
+.nw-hdr__bar--transparent .nw-hdr__logo-transparent {
+  display: block;
+}
+.nw-hdr__bar--solid .nw-hdr__logo-transparent,
+.nw-hdr__bar--sticky .nw-hdr__logo-transparent {
+  display: none;
+}
+.nw-hdr__bar--solid .nw-hdr__logo-solid,
+.nw-hdr__bar--sticky .nw-hdr__logo-solid {
+  display: block;
+}
+/* ========================= NAV LINKS ========================= */
+.nw-hdr__links {
+  display: flex;
+  align-items: center;
+      justify-content: center;
+  gap: {{ section.settings.nav_link_gap | default: 12 }}px;
+  flex-grow: 1;
+}
+.nw-hdr__link {
+  font-weight: 700;
+  font-size: {{ section.settings.nav_link_font_size | default: 14 }}px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+  position: relative;
+  padding: 20px 15px;
+}
+.nw-hdr__link:hover,
+.nw-hdr__link--active {
+  color: {{ section.settings.accent_color | default: "#546659" }} !important;
+}
+/* Active underline indicator */
+.nw-hdr__link--active::before {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 10px;
+  right: 10px;
+  height: 3px;
+  background: {{ section.settings.accent_color | default: "#546659" }};
+  border-radius: 1.5px;
+}
+/* Hover underline (shows on non-active mega links too) */
+.nw-hdr__link:hover::before {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 10px;
+  right: 10px;
+  height: 3px;
+  background: {{ section.settings.accent_color | default: "#546659" }};
+  border-radius: 1.5px;
+}
+/* No dropdown arrows on top-level nav links — matches Figma design */
+
+/* ========================= SHOP BUTTON ========================= */
+.nw-hdr__shop-btn {
+  font-weight: 700;
+  font-size: {{ section.settings.shop_btn_font_size | default: 18 }}px;
+  padding: 6px 25px;
+  background: {{ section.settings.accent_color | default: "#546659" }};
+  color: #fff !important;
+  border: none;
+  border-radius: {{ section.settings.shop_btn_radius | default: 8 }}px;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+  margin-left: auto;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+.nw-hdr__shop-btn:hover {
+  opacity: 0.85;
+}
+
+/* ========================= CART ICON ========================= */
+.nw-hdr__cart-icon {
+  position: relative;
+  margin-left: 20px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.nw-hdr__cart-icon svg {
+  width: 22px; height: 22px;
+  stroke-width: 1.5;
+  fill: none;
+  transition: stroke 0.2s ease;
+}
+.nw-hdr__cart-icon:hover svg { stroke: {{ section.settings.accent_color | default: "#546659" }}; }
+.nw-hdr__cart-icon[data-nw-mini-cart-toggle] { cursor: pointer; }
+.nw-hdr__cart-count {
+  position: absolute;
+  top: -6px; right: -8px;
+  background: {{ section.settings.accent_color | default: "#546659" }};
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ========================= MINI CART ========================= */
+.nw-mini-cart {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  pointer-events: none;
+}
+
+.nw-mini-cart__backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgba(0, 0, 0, 0.32);
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  cursor: pointer;
+}
+
+.nw-mini-cart__panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(430px, 100vw);
+  height: 100dvh;
+  background: #f2f2f2;
+  color: #171717;
+  transform: translateX(100%);
+  transition: transform 0.32s ease;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.14);
+}
+
+.nw-mini-cart--open {
+  pointer-events: auto;
+}
+
+.nw-mini-cart--open .nw-mini-cart__backdrop {
+  opacity: 1;
+}
+
+.nw-mini-cart--open .nw-mini-cart__panel {
+  transform: translateX(0);
+}
+
+.nw-mini-cart__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 178px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.nw-mini-cart__close svg {
+  width: 30px;
+  height: 30px;
+  stroke: #5f6f61;
+  stroke-width: 2;
+  fill: none;
+}
+
+.nw-mini-cart__top {
+  padding: 78px 26px 0;
+}
+
+.nw-mini-cart__shipping-text {
+  margin: 0;
+  text-align: center;
+  color: #111;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+.nw-mini-cart__progress-track {
+  height: 16px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(54, 79, 40, 0.18);
+  margin-top: 16px;
+}
+
+.nw-mini-cart__progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: #21450b;
+}
+
+.nw-mini-cart__items {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 26px 14px;
+}
+
+.nw-mini-cart__item {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr) 44px;
+  gap: 14px;
+  padding: 18px 0;
+  border-bottom: 1px solid #c8cccf;
+  align-items: center;
+}
+
+.nw-mini-cart__thumb {
+  width: 76px;
+  height: 76px;
+  object-fit: cover;
+  border-radius: 2px;
+  background: #fff;
+}
+
+.nw-mini-cart__item-content {
+  min-width: 0;
+}
+
+.nw-mini-cart__item-title {
+  margin: 0;
+  color: #111;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.nw-mini-cart__meta {
+  margin-top: 8px;
+  color: #79b88d;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.nw-mini-cart__remove {
+  width: 44px;
+  height: 44px;
+  
+  background: transparent;
+  color: #c2c7cb;
+  font-size: 26px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.nw-mini-cart__remove[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.nw-mini-cart__footer {
+  padding: 10px 26px 24px;
+  border-top: 1px solid #d4d8db;
+  background: #f2f2f2;
+}
+
+.nw-mini-cart__subtotal-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.nw-mini-cart__subtotal-row [data-nw-mini-cart-subtotal] {
+  color: #79b88d;
+}
+
+.nw-mini-cart__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 56px;
+  margin-top: 12px;
+  background: #737b86;
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  border: 0;
+  transition: opacity 0.2s ease;
+}
+
+.nw-mini-cart__button:hover {
+  opacity: 0.92;
+}
+
+.nw-mini-cart__empty {
+  margin: 22px 0;
+  text-align: center;
+  color: #4a4f56;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+
+.nw-mini-cart__addon-lines {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 8px 0 0;
+  border-top: 1px dashed #dde1e4;
+}
+
+.nw-mini-cart__addon-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 12px;
+  color: #4a4f56;
+  line-height: 1.35;
+}
+
+.nw-mini-cart__addon-title {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nw-mini-cart__addon-price {
+  flex-shrink: 0;
+  font-weight: 600;
+  color: #79b88d;
+}
+
+.nw-mini-cart__addon-badge {
+  display: inline-block;
+  background: #21450b;
+  color: #fff;
+  font-size: 10px;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-weight: 600;
+  margin-right: 2px;
+}
+
+
+@media (max-width: 768px) {
+  .nw-mini-cart__top {
+    padding: 70px 16px 0;
+  }
+
+  .nw-mini-cart__items {
+    padding-inline: 16px;
+  }
+
+  .nw-mini-cart__footer {
+    padding-inline: 16px;
+  }
+}
+/* ========================= SEARCH ICON ========================= */
+.nw-hdr__search-toggle {
+  position: relative;
+  margin-left: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+}
+.nw-hdr__search-toggle svg {
+  width: 20px; height: 20px;
+  stroke-width: 1.8;
+  fill: none;
+  transition: stroke 0.2s ease;
+}
+.nw-hdr__search-toggle:hover svg { stroke: {{ section.settings.accent_color | default: "#546659" }}; }
+
+/* Inherit colors from bar mode */
+.nw-hdr__bar--transparent .nw-hdr__search-toggle svg { stroke: #fff; }
+.nw-hdr__bar--solid .nw-hdr__search-toggle svg { stroke: {{ section.settings.nav_text_color_solid | default: "#000" }}; }
+.nw-hdr__bar--sticky .nw-hdr__search-toggle svg { stroke: {{ section.settings.nav_text_color_solid | default: "#000" }}; }
+
+/* ========================= SEARCH OVERLAY ========================= */
+.nw-hdr__search-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 99999;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s;
+}
+.nw-hdr__search-overlay--open {
+  opacity: 1;
+  visibility: visible;
+}
+.nw-hdr__search-modal {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  background: #fff;
+  max-height: 85vh;
+  overflow-y: auto;
+  transform: translateY(-20px);
+  transition: transform 0.35s ease;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+}
+.nw-hdr__search-overlay--open .nw-hdr__search-modal {
+  transform: translateY(0);
+}
+.nw-hdr__search-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 40px;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+.nw-hdr__search-bar svg {
+  width: 22px; height: 22px;
+  stroke: #999;
+  stroke-width: 1.8;
+  fill: none;
+  flex-shrink: 0;
+}
+.nw-hdr__search-input {
+  flex: 1;
+  font-size: 18px;
+  font-weight: 400;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #000;
+  font-family: inherit;
+}
+.nw-hdr__search-input::placeholder { color: #aaa; }
+.nw-hdr__search-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  flex-shrink: 0;
+}
+.nw-hdr__search-close svg {
+  width: 24px; height: 24px;
+  stroke: #666;
+  stroke-width: 1.8;
+  fill: none;
+  transition: stroke 0.2s;
+}
+.nw-hdr__search-close:hover svg { stroke: #000; }
+
+/* Search Results */
+.nw-hdr__search-results {
+  padding: 20px 40px 30px;
+  display: none;
+}
+.nw-hdr__search-results--visible {
+  display: block;
+}
+.nw-hdr__search-results-heading {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #999;
+  margin-bottom: 12px;
+}
+.nw-hdr__search-product-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.nw-hdr__search-product {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 8px;
+  transition: background 0.2s;
+  text-decoration: none;
+  color: inherit;
+}
+.nw-hdr__search-product:hover {
+  background: rgba(0,0,0,0.04);
+}
+.nw-hdr__search-product-img {
+  width: 56px; height: 56px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #f5f5f5;
+}
+.nw-hdr__search-product-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.nw-hdr__search-product-title {
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nw-hdr__search-product-price {
+  font-size: 13px;
+  color: #666;
+}
+.nw-hdr__search-collection-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.nw-hdr__search-collection {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border: 1px solid rgba(0,0,0,0.15);
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #333;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.nw-hdr__search-collection:hover {
+  background: {{ section.settings.accent_color | default: "#546659" }};
+  color: #fff;
+  border-color: {{ section.settings.accent_color | default: "#546659" }};
+}
+.nw-hdr__search-no-results {
+  padding: 24px 0;
+  text-align: center;
+  color: #999;
+  font-size: 15px;
+}
+.nw-hdr__search-view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: {{ section.settings.accent_color | default: "#546659" }};
+  text-decoration: none;
+  margin-top: 8px;
+}
+.nw-hdr__search-view-all:hover { text-decoration: underline; }
+.nw-hdr__search-spinner {
+  display: none;
+  width: 20px; height: 20px;
+  border: 2px solid #eee;
+  border-top-color: {{ section.settings.accent_color | default: "#546659" }};
+  border-radius: 50%;
+  animation: nw-spin 0.6s linear infinite;
+}
+.nw-hdr__search-spinner--visible { display: block; }
+@keyframes nw-spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 768px) {
+  .nw-hdr__search-bar { padding: 16px 20px; }
+  .nw-hdr__search-results { padding: 16px 20px 24px; }
+  .nw-hdr__search-product-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ========================= MEGA PANEL ========================= */
+.nw-hdr__mega {
+  position: fixed;
+  top: {{ section.settings.mega_top | default: 90 }}px;
+  left: 0; right: 0;
+  background: #fff;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+  z-index: 1050;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+  overflow: visible;
+  max-height: {{ section.settings.mega_max_height | default: 600 }}px;
+}
+/* Invisible bridge: extends upward from mega panel to cover the gap between nav bar and panel */
+.nw-hdr__mega::before {
+  content: '';
+  position: absolute;
+  top: -30px;
+  left: 0;
+  right: 0;
+  height: 30px;
+  background: transparent;
+}
+.nw-hdr__mega--open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.nw-hdr__bar--sticky ~ .nw-hdr__mega {
+  top: {{ section.settings.nav_height | default: 60 }}px;
+}
+
+/* ---------- MEGA INNER GRID ---------- */
+.nw-hdr__mega-inner {
+  display: grid;
+  gap: 0;
+  padding: 32px 48px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+/* Grid columns: image | primary links | dynamic columns area */
+.nw-hdr__mega-inner--cols-0 {
+  grid-template-columns: {{ section.settings.mega_image_width | default: 340 }}px {{ section.settings.mega_primary_width | default: 260 }}px;
+  justify-content: left;
+}
+.nw-hdr__mega-inner--cols-1 {
+  grid-template-columns: {{ section.settings.mega_image_width | default: 340 }}px {{ section.settings.mega_primary_width | default: 260 }}px 1fr;
+  justify-content: left;
+}
+.nw-hdr__mega-inner--cols-2 {
+  grid-template-columns: {{ section.settings.mega_image_width | default: 340 }}px {{ section.settings.mega_primary_width | default: 260 }}px 1fr 1fr;
+  justify-content: left;
+}
+.nw-hdr__mega-inner--cols-3 {
+  grid-template-columns: {{ section.settings.mega_image_width | default: 340 }}px {{ section.settings.mega_primary_width | default: 260 }}px 1fr 1fr 1fr;
+  justify-content: left;
+}
+.nw-hdr__mega-inner--cols-4 {
+  grid-template-columns: {{ section.settings.mega_image_width | default: 340 }}px {{ section.settings.mega_primary_width | default: 260 }}px 1fr 1fr 1fr 1fr;
+  justify-content: left;
+}
+
+/* ---------- MEGA IMAGE ---------- */
+.nw-hdr__mega-image-col {
+  position: relative;
+}
+.nw-hdr__mega-image {
+  width: 100%;
+  border-radius: {{ section.settings.mega_image_radius | default: 12 }}px;
+  overflow: hidden;
+  background: #f5f0eb;
+  min-height: 260px;
+}
+/* Per-link images: stacked absolutely so they crossfade */
+.nw-hdr__mega-link-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.nw-hdr__mega-link-image--active {
+  position: relative;
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 1;
+}
+.nw-hdr__mega-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: {{ section.settings.mega_image_radius | default: 12 }}px;
+}
+.nw-hdr__mega-image--placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #bbb;
+  font-size: 13px;
+  font-style: italic;
+}
+.nw-hdr__mega-heading {
+  font-size: 14px;
+  font-weight: 700;
+}
+/* ---------- PRIMARY LINKS COLUMN ---------- */
+.nw-hdr__mega-primary {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 24px;
+}
+.nw-hdr__mega-primary-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #333;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+  text-decoration: none;
+}
+.nw-hdr__mega-primary-item:hover,
+.nw-hdr__mega-primary-item--active {
+  background: #f1f1f1;
+  color: {{ section.settings.accent_color | default: "#546659" }};
+}
+.nw-hdr__mega-primary-item--active {
+  font-weight: 700;
+}
+.nw-hdr__mega-primary-arrow {
+  width: 7px; height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  opacity: 0.5;
+  transition: opacity 0.15s;
+  flex-shrink: 0;
+}
+.nw-hdr__mega-primary-item:hover .nw-hdr__mega-primary-arrow,
+.nw-hdr__mega-primary-item--active .nw-hdr__mega-primary-arrow {
+  opacity: 1;
+}
+
+/* ---------- COLUMN GROUPS (per-primary-link) ---------- */
+.nw-hdr__mega-cols-group {
+  display: none;
+  grid-column: 3 / -1;
+  grid-row: 1;
+}
+.nw-hdr__mega-cols-group--active {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 24px;
+}
+
+/* ---------- SUB-COLUMNS ---------- */
+.nw-hdr__mega-sub {
+  padding: 0 16px;
+}
+.nw-hdr__mega-sub:first-child {
+  border-left: 1px solid #D9D9D9;
+  padding-left: 24px;
+}
+.nw-hdr__mega-sub-heading {
+  font-size: 14px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+}
+.nw-hdr__mega-sub-link {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  color: #333;
+  padding: 6px 0;
+  transition: color 0.15s ease;
+  text-decoration: none;
+}
+.nw-hdr__mega-sub-link:hover {
+  color: {{ section.settings.accent_color | default: "#546659" }};
+}
+
+/* ========================= OVERLAY ========================= */
+.nw-hdr__overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,{{ section.settings.overlay_opacity | default: 50 | divided_by: 100.0 }});
+  z-index: 1040;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s;
+  pointer-events: none;
+}
+.nw-hdr__overlay--visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* ========================= HAMBURGER ========================= */
+.nw-hdr__hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  width: 28px;
+  height: 28px;
+  background: none;
+  z-index: 1101;
+  margin-left: 16px;
+  flex-shrink: 0;
+}
+.nw-hdr__hamburger span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  border-radius: 1px;
+  transition: transform 0.3s ease, opacity 0.2s ease;
+}
+
+/* ========================= MOBILE DRAWER (3-Level) ========================= */
+.nw-hdr__drawer {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  width: 100%;
+  height: 100dvh;
+  background: #fff;
+  z-index: 9999999;
+  transform: translateX(-100%);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.nw-hdr__drawer--open {
+  transform: translateX(0);
+}
+
+/* -- Drawer header (dark bar with logo) -- */
+.nw-hdr__drawer-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  background: #1a1a1a;
+  flex-shrink: 0;
+  min-height: 60px;
+}
+.nw-hdr__drawer-logo {
+  height: 35px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+.nw-hdr__drawer-logo img {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+}
+.nw-hdr__drawer-store-name {
+  display: none;
+}
+.nw-hdr__drawer-close {
+  background: none;
+  cursor: pointer;
+  padding: 4px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nw-hdr__drawer-close svg {
+  width: 24px;
+  height: 24px;
+  stroke: #fff;
+  stroke-width: 2;
+  fill: none;
+}
+
+/* -- Drawer content area (sliding panels) -- */
+.nw-hdr__drawer-body {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Each level is a full-size panel */
+.nw-hdr__drawer-level {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  background: #fff;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s;
+  padding-bottom: 80px; /* space for bottom bar */
+}
+
+/* Level positions */
+.nw-hdr__drawer-level--active {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 2;
+}
+.nw-hdr__drawer-level--left {
+  transform: translateX(-30%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.nw-hdr__drawer-level--right {
+  transform: translateX(100%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* -- Back button -- */
+.nw-hdr__drawer-back {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 20px;
+  font-size: 18px;
+  font-weight: 700;
+  color: {{ section.settings.accent_color | default: "#546659" }};
+  background: none;
+  cursor: pointer;
+  border-bottom: 1px solid #eee;
+  width: 100%;
+  text-align: left;
+}
+.nw-hdr__drawer-back svg {
+  width: 8px;
+  height: 14px;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  fill: none;
+  flex-shrink: 0;
+}
+
+/* -- Menu items (Level 1 & Level 2) -- */
+.nw-hdr__drawer-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #222;
+  cursor: pointer;
+  text-decoration: none;
+  border-bottom: 1px solid #f0f0f0;
+  transition: background 0.15s ease;
+  -webkit-tap-highlight-color: rgba(0,0,0,0.04);
+  width: 100%;
+  font-size:24px;
+  font-weight: 700;
+}
+.nw-hdr__drawer-item:active {
+  background: #f8f8f8;
+}
+.nw-hdr__drawer-item-text {
+  flex: 1;
+  text-align: left;
+}
+.nw-hdr__drawer-item-chevron {
+  width: 12px;
+  height: 12px;
+  border-right: 3px solid #222;
+  border-bottom: 3px solid #222;
+  transform: rotate(-45deg);
+  flex-shrink: 0;
+  margin-left: auto;
+  transition: border-color 0.15s;
+}
+.nw-hdr__drawer-item:active .nw-hdr__drawer-item-chevron {
+  border-color: {{ section.settings.accent_color | default: "#546659" }};
+}
+
+/* -- Level 3: Column sections -- */
+.nw-hdr__drawer-section {
+  padding: 0 20px;
+  border-bottom: 1px solid #eee;
+}
+.nw-hdr__drawer-section:last-child {
+  border-bottom: none;
+}
+.nw-hdr__drawer-section-heading {
+  font-size: 15px;
+  font-weight: 700;
+  color: #222;
+  padding: 20px 0 10px;
+}
+.nw-hdr__drawer-section-link {
+  display: block;
+  font-size: 15px;
+  font-weight: 400;
+  color: #444;
+  padding: 10px 0;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.nw-hdr__drawer-section-link:active {
+  color: {{ section.settings.accent_color | default: "#546659" }};
+}
+
+/* -- Bottom action bar -- */
+.nw-hdr__drawer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 20px;
+  background:#546659;
+  border-top: 1px solid #eee;
+  flex-shrink: 0;
+}
+.nw-hdr__drawer-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  position: relative;
+  text-decoration: none;
+  color: #333;
+  transition: background 0.15s;
+}
+.nw-hdr__drawer-action:active {
+  background: #f0f0f0;
+}
+.nw-hdr__drawer-action svg {
+  width: 22px;
+  height: 22px;
+  stroke: #fff;
+  stroke-width: 1.8;
+  fill: none;
+}
+.nw-hdr__drawer-action-badge {
+  position: absolute;
+  top: 4px;
+  right: 2px;
+  background: {{ section.settings.accent_color | default: "#546659" }};
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nw-hdr__drawer-shop-btn {
+  font-size: 15px;
+  font-weight: 700;
+  padding: 12px 32px;
+  {----------background: {{ section.settings.accent_color | default: "#546659" }};-----------}
+  background: #fff;
+  color: #546659;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: opacity 0.15s;
+}
+.nw-hdr__drawer-shop-btn:active {
+  opacity: 0.8;
+}
+
+/* -- Drawer overlay (keep for closing) -- */
+.nw-hdr__drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 1190;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s;
+}
+.nw-hdr__drawer-overlay--visible {
+  opacity: 1;
+  visibility: visible;
+}
+/* ========================= RESPONSIVE ========================= */
+@media (max-width: 1200px) {
+  .nw-hdr__links { gap: 18px; }
+  .nw-hdr__link { font-size: 12px; }
+  .nw-hdr__mega-inner { padding: 32px 32px; }
+}
+@media (max-width: 768px) {
+  .nw-hdr__links { display: none; }
+  .nw-hdr__shop-btn { display: none; }
+  .nw-hdr__hamburger { display: flex; }
+  .nw-hdr__mega { display: none !important; }
+  .nw-hdr__overlay { display: none !important; }
+  
+  /* Mobile layout: logo + hamburger on left, icons on right */
+  .nw-hdr__bar { 
+    padding: 0 16px; 
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nw-hdr__logo { 
+    margin-right: 12px;
+  }
+  .nw-hdr__hamburger { 
+    margin-left: 0;
+    order:-1;
+    margin-right: 10px;
+
+  }
+  
+  /* Group right-side icons */
+  .nw-hdr__search-toggle {
+    margin-left: auto;
+    margin-right: 10px;
+  }
+  button.nw-hdr__search-toggle {
+    margin-left:0px;
+    margin-right: 15px;
+  }
+  .nw-hdr__cart-icon { 
+    margin-left: 0;
+  }
+}
+{%- endstyle -%}
+
+{%- liquid
+  # Determine nav mode
+  assign transparent = false
+  assign transparent_mode = section.settings.enable_transparent_nav | default: 'never'
+
+  if transparent_mode == 'homepage' and template.name == 'index'
+    assign transparent = true
+  elsif transparent_mode == 'always'
+    assign transparent = true
+  endif
+
+  # Separate blocks by type
+  assign mega_blocks = section.blocks | where: 'type', 'mega_menu'
+  assign link_blocks = section.blocks | where: 'type', 'mega_link'
+  assign nav_blocks  = section.blocks | where: 'type', 'nav_item'
+-%}
+
+<div class="nw-hdr" data-nw-header>
+  <!-- ============ ANNOUNCEMENT BAR ============ -->
+  {%- if section.settings.show_announcement_bar -%}
+    <div class="nw-hdr__announce">
+      <span class="nw-hdr__announce-text">{{ section.settings.announcement_text | default: 'Free Shipping on all saunas' }}</span>
+    </div>
+  {%- endif -%}
+
+  <!-- ============ NAV BAR ============ -->
+  <nav
+    class="nw-hdr__bar {% if transparent %}nw-hdr__bar--transparent{% else %}nw-hdr__bar--solid{% endif %}"
+    role="navigation"
+    aria-label="Main navigation"
+    data-nw-nav
+    data-transparent="{{ transparent }}"
+  >
+     <!-- Logo -->
+    
+    <a href="{{ section.settings.logo_link | default: '/' }}" class="nw-hdr__logo" aria-label="{{ shop.name }} home">
+      {%- if section.settings.logo_image != blank -%}
+        {% if transparent and section.settings.logo_image_transparent != blank %}
+          <img class="nw-hdr__logo-transparent" src="{{ section.settings.logo_image_transparent | image_url: master }}" alt="{{ shop.name }}" loading="eager" >
+          <img class="nw-hdr__logo-solid" src="{{ section.settings.logo_image | image_url: master}}" alt="{{ shop.name }}" loading="eager" >
+        {% elsif transparent %}
+          <img class="nw-hdr__logo-transparent" src="{{ section.settings.logo_image | image_url: master }}" alt="{{ shop.name }}" loading="eager" >
+          <img class="nw-hdr__logo-solid" src="{{ section.settings.logo_image | image_url: master }}" alt="{{ shop.name }}" loading="eager" >
+        {% else %}  
+          <img src="{{ section.settings.logo_image | image_url: master }}" alt="{{ shop.name }}" loading="eager" class="nw-hdr__logo-solid">
+        {% endif %}
+      {%- else -%}
+        <span style="font-size:16px;font-weight:700;letter-spacing:0.05em;">{{ shop.name | truncate: 12 }}</span>
+      {%- endif -%}
+    </a>
+
+    <!-- Hamburger (mobile) -->
+    <button class="nw-hdr__hamburger" aria-label="Menu" aria-expanded="false" data-nw-hamburger>
+      <span></span><span></span><span></span>
+    </button>
+
+    <!-- Desktop Links -->
+    <ul class="nw-hdr__links">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'mega_menu' -%}
+            <li>
+              <a
+                href="{{ block.settings.link | default: '#' }}"
+                class="nw-hdr__link nw-hdr__link--has-mega"
+                data-nw-mega-trigger="{{ block.id }}"
+                aria-expanded="false"
+                aria-controls="nw-mega-{{ block.id }}"
+                {{ block.shopify_attributes }}
+              >
+                {{ block.settings.label }}
+              </a>
+            </li>
+          {%- when 'nav_item' -%}
+            <li>
+              <a
+                href="{{ block.settings.link | default: '#' }}"
+                class="nw-hdr__link"
+                {{ block.shopify_attributes }}
+              >
+                {{ block.settings.label }}
+              </a>
+            </li>
+        {%- endcase -%}
+      {%- endfor -%}
+    </ul>
+
+    <!-- Shop Button -->
+    <a href="{{ section.settings.shop_button_link | default: '/pages/shop' }}" class="nw-hdr__shop-btn" >
+      {{ section.settings.shop_button_text | default: 'SHOP' }}
+    </a>
+    <a href="tel:{{ section.settings.phone_number }}" class="nw-hdr__search-toggle" aria-label="Call us">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+    </a>
+    <!-- Search Toggle -->
+    {%- if section.settings.show_search -%}
+      <button class="nw-hdr__search-toggle" aria-label="Search" data-nw-search-toggle>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+    {%- endif -%}
+
+    <!-- Cart Icon -->
+    <cart-icon style="display: contents;">
+      <script src="{{ 'cart-icon.js' | asset_url }}" type="module" defer></script>
+      <a href="/cart" class="nw-hdr__cart-icon" aria-label="Cart" data-nw-mini-cart-toggle>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
+        <span class="nw-hdr__cart-count{% if cart.item_count == 0 %} visually-hidden{% endif %}" ref="cartBubble" data-cart-count data-nw-cart-count style="margin: 0; display: flex; align-items: center; justify-content: center; position: absolute; padding: 0;">
+          <span ref="cartBubbleText" style="display: flex; align-items: center; justify-content: center;">
+            <span ref="cartBubbleCount" class="{% if cart.item_count == 0 %} hidden{% endif %}">{{ cart.item_count }}</span>
+          </span>
+        </span>
+      </a>
+    </cart-icon>
+  </nav>
+<!-- ============ MINI CART ============ -->
+  <div class="nw-mini-cart" data-nw-mini-cart aria-hidden="true">
+    <button class="nw-mini-cart__backdrop" type="button" aria-label="Close cart" data-nw-mini-cart-close></button>
+
+    <aside class="nw-mini-cart__panel" role="dialog" aria-modal="true" aria-label="Mini cart" data-nw-mini-cart-panel>
+      <button class="nw-mini-cart__close" type="button" aria-label="Close cart" data-nw-mini-cart-close>
+        Continue Shopping
+      </button>
+
+      <div class="nw-mini-cart__top">
+        <p class="nw-mini-cart__shipping-text" data-nw-mini-cart-shipping-text>🎉 Congratulations! You have qualified for FREE SHIPPING!</p>
+        <div class="nw-mini-cart__progress-track" aria-hidden="true">
+          <span class="nw-mini-cart__progress-fill" data-nw-mini-cart-progress></span>
+        </div>
+      </div>
+
+      <div class="nw-mini-cart__items" data-nw-mini-cart-items>
+        <p class="nw-mini-cart__empty">Loading cart…</p>
+      </div>
+
+      <div class="nw-mini-cart__footer">
+        <div class="nw-mini-cart__subtotal-row">
+          <span>Subtotal:</span>
+          <span data-nw-mini-cart-subtotal>{{ cart.total_price | money }}</span>
+        </div>
+
+        <a href="{{ routes.cart_url }}" class="nw-mini-cart__button">View cart</a>
+        <a href="/checkout" class="nw-mini-cart__button">Checkout</a>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ============ SEARCH OVERLAY ============ -->
+  {%- if section.settings.show_search -%}
+    <div class="nw-hdr__search-overlay" data-nw-search-overlay>
+      <div class="nw-hdr__search-modal">
+        <div class="nw-hdr__search-bar">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input
+            type="text"
+            class="nw-hdr__search-input"
+            placeholder="{{ section.settings.search_placeholder | default: 'Search products…' }}"
+            autocomplete="off"
+            data-nw-search-input
+          >
+          <div class="nw-hdr__search-spinner" data-nw-search-spinner></div>
+          <button class="nw-hdr__search-close" aria-label="Close search" data-nw-search-close>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="nw-hdr__search-results" data-nw-search-results></div>
+      </div>
+    </div>
+  {%- endif -%}
+
+  <!-- ============ MEGA PANELS ============ -->
+  {%- for mega in mega_blocks -%}
+    {%- comment -%} Collect mega_link blocks that belong to this mega_menu {%- endcomment -%}
+    {%- assign mega_index_str = forloop.index | append: '' -%}
+    {%- assign my_links = '' -%}
+    {%- assign my_link_count = 0 -%}
+    {%- assign max_cols = 0 -%}
+
+    {%- comment -%} Count max visible columns across all child links {%- endcomment -%}
+    {%- for lnk in link_blocks -%}
+      {%- if lnk.settings.parent_menu == mega_index_str -%}
+        {%- assign my_link_count = my_link_count | plus: 1 -%}
+        {%- assign this_cols = 0 -%}
+        {%- if lnk.settings.show_col_a -%}{%- assign this_cols = this_cols | plus: 1 -%}{%- endif -%}
+        {%- if lnk.settings.show_col_b -%}{%- assign this_cols = this_cols | plus: 1 -%}{%- endif -%}
+        {%- if lnk.settings.show_col_c -%}{%- assign this_cols = this_cols | plus: 1 -%}{%- endif -%}
+        {%- if lnk.settings.show_col_d -%}{%- assign this_cols = this_cols | plus: 1 -%}{%- endif -%}
+        {%- if this_cols > max_cols -%}{%- assign max_cols = this_cols -%}{%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+    <div
+      class="nw-hdr__mega"
+      id="nw-mega-{{ mega.id }}"
+      data-nw-mega-panel="{{ mega.id }}"
+      role="region"
+      aria-label="{{ mega.settings.label }} menu"
+    >
+      <div class="nw-hdr__mega-inner nw-hdr__mega-inner--cols-{{ max_cols }}">
+        <!-- Image Column -->
+        <div class="nw-hdr__mega-image-col" data-nw-image-col="{{ mega.id }}">
+          {%- comment -%} Per-primary-link images: each mega_link can have its own image {%- endcomment -%}
+          {%- assign has_any_link_image = false -%}
+          {%- assign img_child_index = 0 -%}
+          {%- for lnk in link_blocks -%}
+            {%- if lnk.settings.parent_menu == mega_index_str -%}
+              {%- assign img_child_index = img_child_index | plus: 1 -%}
+              {%- if lnk.settings.mega_link_image != blank -%}
+                {%- assign has_any_link_image = true -%}
+                <div
+                  class="nw-hdr__mega-image nw-hdr__mega-link-image{% if img_child_index == 1 %} nw-hdr__mega-link-image--active{% endif %}"
+                  data-nw-link-image="{{ lnk.id }}"
+                  data-nw-panel="{{ mega.id }}"
+                >
+                  {%- if lnk.settings.mega_link_image_url != blank -%}
+                    <a href="{{ lnk.settings.mega_link_image_url }}">
+                      <img src="{{ lnk.settings.mega_link_image | image_url: width: 500 }}" alt="{{ lnk.settings.label }}" loading="lazy">
+                    </a>
+                  {%- else -%}
+                    <img src="{{ lnk.settings.mega_link_image | image_url: width: 500 }}" alt="{{ lnk.settings.label }}" loading="lazy">
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+
+          {%- comment -%} Fallback: show the parent mega_menu image if no child link images are set {%- endcomment -%}
+          {%- unless has_any_link_image -%}
+            {%- if mega.settings.mega_image != blank -%}
+              <div class="nw-hdr__mega-image nw-hdr__mega-link-image nw-hdr__mega-link-image--active" data-nw-link-image="fallback">
+                {%- if mega.settings.mega_image_url != blank -%}
+                  <a href="{{ mega.settings.mega_image_url }}">
+                    <img src="{{ mega.settings.mega_image | image_url: width: 500 }}" alt="{{ mega.settings.label }}" loading="lazy">
+                  </a>
+                {%- else -%}
+                  <img src="{{ mega.settings.mega_image | image_url: width: 500 }}" alt="{{ mega.settings.label }}" loading="lazy">
+                {%- endif -%}
+              </div>
+            {%- else -%}
+              <div class="nw-hdr__mega-image nw-hdr__mega-image--placeholder">
+                <span>{{ mega.settings.label }}</span>
+              </div>
+            {%- endif -%}
+          {%- endunless -%}
+
+          {%- if mega.settings.mega_heading != blank -%}
+            <p class="nw-hdr__mega-heading">{{ mega.settings.mega_heading }}</p>
+          {%- endif -%}
+        </div>
+
+        <!-- Primary Links Column -->
+        <div class="nw-hdr__mega-primary">
+          {%- assign child_index = 0 -%}
+          {%- for lnk in link_blocks -%}
+            {%- if lnk.settings.parent_menu == mega_index_str -%}
+              {%- assign child_index = child_index | plus: 1 -%}
+              {%- assign has_sub_cols = false -%}
+              {%- if lnk.settings.show_col_a or lnk.settings.show_col_b or lnk.settings.show_col_c or lnk.settings.show_col_d -%}
+                {%- assign has_sub_cols = true -%}
+              {%- endif -%}
+              <a
+                href="{{ lnk.settings.url | default: '#' }}"
+                class="nw-hdr__mega-primary-item{% if child_index == 1 %} nw-hdr__mega-primary-item--active{% endif %}"
+                data-nw-primary-link="{{ lnk.id }}"
+                data-nw-panel="{{ mega.id }}"
+              >
+                <span>{{ lnk.settings.label }}</span>
+                {%- if has_sub_cols -%}<span class="nw-hdr__mega-primary-arrow"></span>{%- endif -%}
+              </a>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+
+        <!-- Per-Primary-Link Column Groups -->
+        {%- assign child_index = 0 -%}
+        {%- for lnk in link_blocks -%}
+          {%- if lnk.settings.parent_menu == mega_index_str -%}
+            {%- assign child_index = child_index | plus: 1 -%}
+            <div
+              class="nw-hdr__mega-cols-group{% if child_index == 1 %} nw-hdr__mega-cols-group--active{% endif %}"
+              data-nw-cols-group="{{ lnk.id }}"
+              data-nw-panel="{{ mega.id }}"
+            >
+              {%- if lnk.settings.show_col_a and lnk.settings.col_a_heading != blank -%}
+                <div class="nw-hdr__mega-sub">
+                  <h4 class="nw-hdr__mega-sub-heading">{{ lnk.settings.col_a_heading }}</h4>
+                  {%- if lnk.settings.col_a_link_1_label != blank -%}<a href="{{ lnk.settings.col_a_link_1_url }}" class="nw-hdr__mega-sub-link">{{ lnk.settings.col_a_link_1_label }}</a>{%- endif -%}
+                  {%- if lnk.settings.col_a_link_2_label != blank -%}<a href="{{ lnk.settings.col_a_link_2_url }}" class="nw-hdr__mega-sub-link">{{ lnk.settings.col_a_link_2_label }}</a>{%- endif -%}
+                  {%- if lnk.settings.col_a_link_3_label != blank -%}<a href="{{ lnk.settings.col_a_link_3_url }}" class="nw-hdr__mega-sub-link">{{ lnk.settings.col_a_link_3_label }}</a>{%- endif -%}
+                  {%- if lnk.settings.col_a_link_4_label != blank -%}<a href="{{ lnk.settings.col_a_link_4_url }}" class="nw-hdr__mega-sub-link">{{ lnk.settings.col_a_link_4_label }}</a>{%- endif -%}
+                  {%- if lnk.settings.col_a_link_5_label != blank -%}<a href="{{ lnk.settings.col_a_link_5_url }}" class="nw-hdr__mega-sub-link">{{ lnk.settings.col_a_link_5_label }}</a>{%- endif -%}
+                  {%- if lnk.settings.col_a_link_6_label != blank -%}<a href="{{ lnk.settings.col_a_link_6_url }}" class="nw-hdr__mega-sub-link">{{ lnk.settings.col_a_link_6_label }}</a>{%- endif -%}
+                </div>
+              {%- endif -%}
+
+              {%- if lnk.settings.show_col_b and lnk.settings.col_b_heading != blank -%}
+                <div class="nw-hdr__mega-sub">
+                  <h4 class="nw-hdr__mega-sub-heading">{{ lnk.settings.col_b_heading }}</h4>
+                  {%- if lnk.settings.col_b_link_1_label != blank -%}<a href="{{ lnk.settings.col_b_link_1_url }}" class="nw-hdr__mega-sub-link">{{ lnk.settings.col_b_link_1_label }}</a>{%- endif -%}
+                  {%- if lnk.settings.col_b_link_2_label != blank -%}<a href="{{ lnk.settings.col_b_link_2_url }}" class="nw-hdr__mega-sub-link">{{ lnk.settings.col_b_link_2_label }}</a>{%- endif -%}
+                  {%- if lnk.settings.col_b_link_3_label != blank -%}<a href="{{ lnk.settings.col_b_link_3_url }}" class="nw-hdr__mega-sub-link">{{ lnk.settings.col_b_link_3_label }}</a>{%- endif -%}
+                  {%- if lnk.settings.col_b_link_4_label != blank -%}<a href="{{ lnk.settings.col_b_link_4_url }}" class="nw-hdr__mega-sub-link">{{ lnk.settings.col_b_link_4_label }}</a>{%- endif -%}
+                  {%- if lnk.settings.col_b_link_5_label != blank -%}<a href="{{ lnk.settings.col_b_link_5_url }}" class="nw-hdr__mega-sub-link">{{ lnk.settings.col_b_link_5_label }}</a>{%- endif -%}
+                  {%- if lnk.settings.col_b_link_6_label != blank -%}<a href="{{ lnk.settings.col_b_link_6_url }}" class="nw-hdr__mega-sub-link">{{ lnk.settings.col_b_link_6_label }}</a>{%- endif -%}
+                </div>
+              {%- endif -%}
+
+              {%- if lnk.settings.show_col_c and lnk.settings.col_c_heading != blank -%}
+                <div class="nw-hdr__mega-sub">
+                  <h4 class="nw-hdr__mega-sub-heading">{{ lnk.settings.col_c_heading }}</h4>
+                  {%- if lnk.settings.col_c_link_1_label != blank -%}<a href="{{ lnk.settings.col_c_link_1_url }}" class="nw-hdr__mega-sub-link">{{ lnk.settings.col_c_link_1_label }}</a>{%- endif -%}
+                  {%- if lnk.settings.col_c_link_2_label != blank -%}<a href="{{ lnk.settings.col_c_link_2_url }}" class="nw-hdr__mega-sub-link">{{ lnk.settings.col_c_link_2_label }}</a>{%- endif -%}
+                  {%- if lnk.settings.col_c_link_3_label != blank -%}<a href="{{ lnk.settings.col_c_link_3_url }}" class="nw-hdr__mega-sub-link">{{ lnk.settings.col_c_link_3_label }}</a>{%- endif -%}
+                  {%- if lnk.settings.col_c_link_4_label != blank -%}<a href="{{ lnk.settings.col_c_link_4_url }}" class="nw-hdr__mega-sub-link">{{ lnk.settings.col_c_link_4_label }}</a>{%- endif -%}
+                  {%- if lnk.settings.col_c_link_5_label != blank -%}<a href="{{ lnk.settings.col_c_link_5_url }}" class="nw-hdr__mega-sub-link">{{ lnk.settings.col_c_link_5_label }}</a>{%- endif -%}
+                  {%- if lnk.settings.col_c_link_6_label != blank -%}<a href="{{ lnk.settings.col_c_link_6_url }}" class="nw-hdr__mega-sub-link">{{ lnk.settings.col_c_link_6_label }}</a>{%- endif -%}
+                </div>
+              {%- endif -%}
+
+              {%- if lnk.settings.show_col_d and lnk.settings.col_d_heading != blank -%}
+                <div class="nw-hdr__mega-sub">
+                  <h4 class="nw-hdr__mega-sub-heading">{{ lnk.settings.col_d_heading }}</h4>
+                  {%- if lnk.settings.col_d_link_1_label != blank -%}<a href="{{ lnk.settings.col_d_link_1_url }}" class="nw-hdr__mega-sub-link">{{ lnk.settings.col_d_link_1_label }}</a>{%- endif -%}
+                  {%- if lnk.settings.col_d_link_2_label != blank -%}<a href="{{ lnk.settings.col_d_link_2_url }}" class="nw-hdr__mega-sub-link">{{ lnk.settings.col_d_link_2_label }}</a>{%- endif -%}
+                  {%- if lnk.settings.col_d_link_3_label != blank -%}<a href="{{ lnk.settings.col_d_link_3_url }}" class="nw-hdr__mega-sub-link">{{ lnk.settings.col_d_link_3_label }}</a>{%- endif -%}
+                  {%- if lnk.settings.col_d_link_4_label != blank -%}<a href="{{ lnk.settings.col_d_link_4_url }}" class="nw-hdr__mega-sub-link">{{ lnk.settings.col_d_link_4_label }}</a>{%- endif -%}
+                  {%- if lnk.settings.col_d_link_5_label != blank -%}<a href="{{ lnk.settings.col_d_link_5_url }}" class="nw-hdr__mega-sub-link">{{ lnk.settings.col_d_link_5_label }}</a>{%- endif -%}
+                  {%- if lnk.settings.col_d_link_6_label != blank -%}<a href="{{ lnk.settings.col_d_link_6_url }}" class="nw-hdr__mega-sub-link">{{ lnk.settings.col_d_link_6_label }}</a>{%- endif -%}
+                </div>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endfor -%}
+
+  <!-- ============ OVERLAY ============ -->
+  <div class="nw-hdr__overlay" data-nw-overlay></div>
+
+  <!-- ============ MOBILE DRAWER (3-Level Slide Nav) ============ -->
+  <div class="nw-hdr__drawer" aria-hidden="true" data-nw-drawer>
+    <!-- Drawer Header: dark bar with logo + close -->
+    <div class="nw-hdr__drawer-header">
+      {%- if section.settings.logo_image != blank -%}
+         <div class="nw-hdr__drawer-logo">
+          <img src="{{ section.settings.logo_image_transparent | default: section.settings.logo_image | image_url: master }}" alt="{{ shop.name }}" loading="lazy">
+        </div>
+      {%- endif -%}
+      <div style="flex-grow: 1;"></div>
+      <button class="nw-hdr__drawer-close" data-nw-drawer-close aria-label="Close menu">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <!-- Drawer Body: sliding levels -->
+    <div class="nw-hdr__drawer-body" data-nw-drawer-body>
+
+      <!-- ===== LEVEL 1: Main Nav ===== -->
+      <div class="nw-hdr__drawer-level nw-hdr__drawer-level--active" data-nw-drawer-level="1">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'mega_menu' -%}
+              <button
+                class="nw-hdr__drawer-item"
+                data-nw-drawer-open-mega="{{ block.id }}"
+                type="button"
+              >
+                <span>{{ block.settings.label }}</span>
+                <span class="nw-hdr__drawer-item-chevron"></span>
+              </button>
+            {%- when 'nav_item' -%}
+              <a href="{{ block.settings.link | default: '#' }}" class="nw-hdr__drawer-item">
+                <span>{{ block.settings.label }}</span>
+                
+              </a>
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+
+      <!-- ===== LEVEL 2: Primary links per mega_menu ===== -->
+      {%- for mega in mega_blocks -%}
+        {%- assign mega_index_str = forloop.index | append: '' -%}
+        <div class="nw-hdr__drawer-level nw-hdr__drawer-level--right" data-nw-drawer-level="2" data-nw-drawer-mega-id="{{ mega.id }}">
+          <button class="nw-hdr__drawer-back" data-nw-drawer-back="1" type="button">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 14"><polyline points="7 1 1 7 7 13"/></svg>
+            {{ mega.settings.label }}
+          </button>
+          {%- for lnk in link_blocks -%}
+            {%- if lnk.settings.parent_menu == mega_index_str -%}
+              {%- assign has_sub_cols = false -%}
+              {%- if lnk.settings.show_col_a or lnk.settings.show_col_b or lnk.settings.show_col_c or lnk.settings.show_col_d -%}
+                {%- assign has_sub_cols = true -%}
+              {%- endif -%}
+              {%- if has_sub_cols -%}
+                <button
+                  class="nw-hdr__drawer-item"
+                  data-nw-drawer-open-link="{{ lnk.id }}"
+                  type="button"
+                >
+                  <span>{{ lnk.settings.label }}</span>
+                  <span class="nw-hdr__drawer-item-chevron"></span>
+                </button>
+              {%- else -%}
+                <a href="{{ lnk.settings.url | default: '#' }}" class="nw-hdr__drawer-item">
+                  <span>{{ lnk.settings.label }}</span>
+                  
+                </a>
+              {%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endfor -%}
+
+      <!-- ===== LEVEL 3: Column content per mega_link ===== -->
+      {%- for mega in mega_blocks -%}
+        {%- assign mega_index_str = forloop.index | append: '' -%}
+        {%- for lnk in link_blocks -%}
+          {%- if lnk.settings.parent_menu == mega_index_str -%}
+            {%- assign has_sub_cols = false -%}
+            {%- if lnk.settings.show_col_a or lnk.settings.show_col_b or lnk.settings.show_col_c or lnk.settings.show_col_d -%}
+              {%- assign has_sub_cols = true -%}
+            {%- endif -%}
+            {%- if has_sub_cols -%}
+              <div class="nw-hdr__drawer-level nw-hdr__drawer-level--right" data-nw-drawer-level="3" data-nw-drawer-link-id="{{ lnk.id }}" data-nw-drawer-parent-mega="{{ mega.id }}">
+                <button class="nw-hdr__drawer-back" data-nw-drawer-back="2" data-nw-drawer-back-mega="{{ mega.id }}" type="button">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 14"><polyline points="7 1 1 7 7 13"/></svg>
+                  {{ lnk.settings.label }}
+                </button>
+
+                {%- if lnk.settings.show_col_a and lnk.settings.col_a_heading != blank -%}
+                  <div class="nw-hdr__drawer-section">
+                    <div class="nw-hdr__drawer-section-heading">{{ lnk.settings.col_a_heading }}</div>
+                    {%- if lnk.settings.col_a_link_1_label != blank -%}<a href="{{ lnk.settings.col_a_link_1_url }}" class="nw-hdr__drawer-section-link">{{ lnk.settings.col_a_link_1_label }}</a>{%- endif -%}
+                    {%- if lnk.settings.col_a_link_2_label != blank -%}<a href="{{ lnk.settings.col_a_link_2_url }}" class="nw-hdr__drawer-section-link">{{ lnk.settings.col_a_link_2_label }}</a>{%- endif -%}
+                    {%- if lnk.settings.col_a_link_3_label != blank -%}<a href="{{ lnk.settings.col_a_link_3_url }}" class="nw-hdr__drawer-section-link">{{ lnk.settings.col_a_link_3_label }}</a>{%- endif -%}
+                    {%- if lnk.settings.col_a_link_4_label != blank -%}<a href="{{ lnk.settings.col_a_link_4_url }}" class="nw-hdr__drawer-section-link">{{ lnk.settings.col_a_link_4_label }}</a>{%- endif -%}
+                    {%- if lnk.settings.col_a_link_5_label != blank -%}<a href="{{ lnk.settings.col_a_link_5_url }}" class="nw-hdr__drawer-section-link">{{ lnk.settings.col_a_link_5_label }}</a>{%- endif -%}
+                    {%- if lnk.settings.col_a_link_6_label != blank -%}<a href="{{ lnk.settings.col_a_link_6_url }}" class="nw-hdr__drawer-section-link">{{ lnk.settings.col_a_link_6_label }}</a>{%- endif -%}
+                  </div>
+                {%- endif -%}
+
+                {%- if lnk.settings.show_col_b and lnk.settings.col_b_heading != blank -%}
+                  <div class="nw-hdr__drawer-section">
+                    <div class="nw-hdr__drawer-section-heading">{{ lnk.settings.col_b_heading }}</div>
+                    {%- if lnk.settings.col_b_link_1_label != blank -%}<a href="{{ lnk.settings.col_b_link_1_url }}" class="nw-hdr__drawer-section-link">{{ lnk.settings.col_b_link_1_label }}</a>{%- endif -%}
+                    {%- if lnk.settings.col_b_link_2_label != blank -%}<a href="{{ lnk.settings.col_b_link_2_url }}" class="nw-hdr__drawer-section-link">{{ lnk.settings.col_b_link_2_label }}</a>{%- endif -%}
+                    {%- if lnk.settings.col_b_link_3_label != blank -%}<a href="{{ lnk.settings.col_b_link_3_url }}" class="nw-hdr__drawer-section-link">{{ lnk.settings.col_b_link_3_label }}</a>{%- endif -%}
+                    {%- if lnk.settings.col_b_link_4_label != blank -%}<a href="{{ lnk.settings.col_b_link_4_url }}" class="nw-hdr__drawer-section-link">{{ lnk.settings.col_b_link_4_label }}</a>{%- endif -%}
+                    {%- if lnk.settings.col_b_link_5_label != blank -%}<a href="{{ lnk.settings.col_b_link_5_url }}" class="nw-hdr__drawer-section-link">{{ lnk.settings.col_b_link_5_label }}</a>{%- endif -%}
+                    {%- if lnk.settings.col_b_link_6_label != blank -%}<a href="{{ lnk.settings.col_b_link_6_url }}" class="nw-hdr__drawer-section-link">{{ lnk.settings.col_b_link_6_label }}</a>{%- endif -%}
+                  </div>
+                {%- endif -%}
+
+                {%- if lnk.settings.show_col_c and lnk.settings.col_c_heading != blank -%}
+                  <div class="nw-hdr__drawer-section">
+                    <div class="nw-hdr__drawer-section-heading">{{ lnk.settings.col_c_heading }}</div>
+                    {%- if lnk.settings.col_c_link_1_label != blank -%}<a href="{{ lnk.settings.col_c_link_1_url }}" class="nw-hdr__drawer-section-link">{{ lnk.settings.col_c_link_1_label }}</a>{%- endif -%}
+                    {%- if lnk.settings.col_c_link_2_label != blank -%}<a href="{{ lnk.settings.col_c_link_2_url }}" class="nw-hdr__drawer-section-link">{{ lnk.settings.col_c_link_2_label }}</a>{%- endif -%}
+                    {%- if lnk.settings.col_c_link_3_label != blank -%}<a href="{{ lnk.settings.col_c_link_3_url }}" class="nw-hdr__drawer-section-link">{{ lnk.settings.col_c_link_3_label }}</a>{%- endif -%}
+                    {%- if lnk.settings.col_c_link_4_label != blank -%}<a href="{{ lnk.settings.col_c_link_4_url }}" class="nw-hdr__drawer-section-link">{{ lnk.settings.col_c_link_4_label }}</a>{%- endif -%}
+                    {%- if lnk.settings.col_c_link_5_label != blank -%}<a href="{{ lnk.settings.col_c_link_5_url }}" class="nw-hdr__drawer-section-link">{{ lnk.settings.col_c_link_5_label }}</a>{%- endif -%}
+                    {%- if lnk.settings.col_c_link_6_label != blank -%}<a href="{{ lnk.settings.col_c_link_6_url }}" class="nw-hdr__drawer-section-link">{{ lnk.settings.col_c_link_6_label }}</a>{%- endif -%}
+                  </div>
+                {%- endif -%}
+
+                {%- if lnk.settings.show_col_d and lnk.settings.col_d_heading != blank -%}
+                  <div class="nw-hdr__drawer-section">
+                    <div class="nw-hdr__drawer-section-heading">{{ lnk.settings.col_d_heading }}</div>
+                    {%- if lnk.settings.col_d_link_1_label != blank -%}<a href="{{ lnk.settings.col_d_link_1_url }}" class="nw-hdr__drawer-section-link">{{ lnk.settings.col_d_link_1_label }}</a>{%- endif -%}
+                    {%- if lnk.settings.col_d_link_2_label != blank -%}<a href="{{ lnk.settings.col_d_link_2_url }}" class="nw-hdr__drawer-section-link">{{ lnk.settings.col_d_link_2_label }}</a>{%- endif -%}
+                    {%- if lnk.settings.col_d_link_3_label != blank -%}<a href="{{ lnk.settings.col_d_link_3_url }}" class="nw-hdr__drawer-section-link">{{ lnk.settings.col_d_link_3_label }}</a>{%- endif -%}
+                    {%- if lnk.settings.col_d_link_4_label != blank -%}<a href="{{ lnk.settings.col_d_link_4_url }}" class="nw-hdr__drawer-section-link">{{ lnk.settings.col_d_link_4_label }}</a>{%- endif -%}
+                    {%- if lnk.settings.col_d_link_5_label != blank -%}<a href="{{ lnk.settings.col_d_link_5_url }}" class="nw-hdr__drawer-section-link">{{ lnk.settings.col_d_link_5_label }}</a>{%- endif -%}
+                    {%- if lnk.settings.col_d_link_6_label != blank -%}<a href="{{ lnk.settings.col_d_link_6_url }}" class="nw-hdr__drawer-section-link">{{ lnk.settings.col_d_link_6_label }}</a>{%- endif -%}
+                  </div>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endfor -%}
+    </div>
+
+    <!-- Bottom Action Bar -->
+    <div class="nw-hdr__drawer-bottom">
+      <!-- Search -->
+      <button class="nw-hdr__drawer-action" aria-label="Search" data-nw-drawer-search>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <!-- Cart -->
+      <button type="button" class="nw-hdr__drawer-action" aria-label="Cart" data-nw-mini-cart-toggle>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
+        <span class="nw-hdr__drawer-action-badge" {% if cart.item_count == 0 %}style="display:none;"{% endif %} data-nw-drawer-cart-count>{{ cart.item_count }}</span>
+      </button>
+      <!-- Phone -->
+      <a href="tel:{{ section.settings.phone_number }}" class="nw-hdr__drawer-action" aria-label="Call us">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      </a>
+      <!-- Shop Button -->
+      <a href="{{ section.settings.shop_button_link | default: '/pages/shop' }}" class="nw-hdr__drawer-shop-btn">
+        {{ section.settings.shop_button_text | default: 'SHOP' }}
+      </a>
+    </div>
+  </div>
+  <div class="nw-hdr__drawer-overlay" data-nw-drawer-overlay></div>
+</div>
+
+<!-- ============ JAVASCRIPT ============ -->
+<script>
+(function() {
+  const ROOT = document.querySelector('[data-nw-header]');
+  if (!ROOT) return;
+
+  const NAV        = ROOT.querySelector('[data-nw-nav]');
+  const OVERLAY    = ROOT.querySelector('[data-nw-overlay]');
+  const HAMBURGER  = ROOT.querySelector('[data-nw-hamburger]');
+  const DRAWER     = ROOT.querySelector('[data-nw-drawer]');
+  const DRAWER_OVL = ROOT.querySelector('[data-nw-drawer-overlay]');
+  const MINI_CART  = ROOT.querySelector('[data-nw-mini-cart]');
+  const MINI_CART_ITEMS = ROOT.querySelector('[data-nw-mini-cart-items]');
+  const MINI_CART_SUBTOTAL = ROOT.querySelector('[data-nw-mini-cart-subtotal]');
+  const MINI_CART_PROGRESS = ROOT.querySelector('[data-nw-mini-cart-progress]');
+  const MINI_CART_SHIPPING_TEXT = ROOT.querySelector('[data-nw-mini-cart-shipping-text]');
+  const MINI_CART_TOGGLES = ROOT.querySelectorAll('[data-nw-mini-cart-toggle]');
+  const MINI_CART_CLOSES = ROOT.querySelectorAll('[data-nw-mini-cart-close]');
+  const MINI_CART_FREE_SHIPPING_CENTS = 15000;
+  // !== false means: true when setting is true OR when setting is nil (not yet saved)
+  const MINI_CART_OPEN_ON_ADD = {{ settings.open_mini_cart_on_add | json }} !== false;
+
+  let activeMega  = null;
+  let lastScroll  = 0;
+  const isTransparent = NAV && NAV.dataset.transparent === 'true';
+  const triggerPoint  = 100;
+
+  
+  /* ---------- SCROLL LOCK ---------- */
+  function updateBodyScrollLock() {
+    const isDrawerOpen = DRAWER && DRAWER.classList.contains('nw-hdr__drawer--open');
+    const isSearchOpen = ROOT.querySelector('[data-nw-search-overlay]')?.classList.contains('nw-hdr__search-overlay--open');
+    const isMiniCartOpen = MINI_CART && MINI_CART.classList.contains('nw-mini-cart--open');
+    document.body.style.overflow = isDrawerOpen || isSearchOpen || isMiniCartOpen ? 'hidden' : '';
+  }
+
+  /* ---------- MEGA MENU: OPEN / CLOSE ---------- */
+  function openMega(panelId, trigger) {
+    closeAllMega();
+    const panel = ROOT.querySelector(`[data-nw-mega-panel="${panelId}"]`);
+    if (!panel) return;
+
+    panel.classList.add('nw-hdr__mega--open');
+    if (trigger) {
+      trigger.classList.add('nw-hdr__link--active');
+      trigger.setAttribute('aria-expanded', 'true');
+    }
+    OVERLAY.classList.add('nw-hdr__overlay--visible');
+    activeMega = panelId;
+
+    /* Switch to solid white header while mega is open */
+    if (isTransparent && !NAV.classList.contains('nw-hdr__bar--sticky')) {
+      NAV.classList.remove('nw-hdr__bar--transparent');
+      NAV.classList.add('nw-hdr__bar--solid');
+      NAV.dataset.megaForcedSolid = 'true';
+    }
+  }
+
+  function closeAllMega() {
+    ROOT.querySelectorAll('.nw-hdr__mega--open').forEach(p => p.classList.remove('nw-hdr__mega--open'));
+    ROOT.querySelectorAll('.nw-hdr__link--active').forEach(l => {
+      l.classList.remove('nw-hdr__link--active');
+      l.setAttribute('aria-expanded', 'false');
+    });
+    if (OVERLAY) OVERLAY.classList.remove('nw-hdr__overlay--visible');
+    activeMega = null;
+
+    /* Restore transparent header if applicable */
+    if (NAV.dataset.megaForcedSolid === 'true') {
+      NAV.dataset.megaForcedSolid = '';
+      if (isTransparent && window.scrollY <= triggerPoint) {
+        NAV.classList.remove('nw-hdr__bar--solid');
+        NAV.classList.add('nw-hdr__bar--transparent');
+      }
+    }
+  }
+
+  /* Trigger hover — open mega on mouseenter, close on mouseleave with delay */
+  let hoverTimeout = null;
+
+  ROOT.querySelectorAll('[data-nw-mega-trigger]').forEach(trigger => {
+    trigger.addEventListener('mouseenter', function() {
+      clearTimeout(hoverTimeout);
+      const panelId = this.dataset.nwMegaTrigger;
+      openMega(panelId, this);
+    });
+
+    trigger.addEventListener('mouseleave', function() {
+      hoverTimeout = setTimeout(() => {
+        closeAllMega();
+      }, 350);
+    });
+
+    /* Allow click to navigate to the link URL */
+    trigger.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if (href && href !== '#') {
+        /* Allow default navigation */
+        return;
+      }
+      e.preventDefault();
+    });
+  });
+
+  /* Keep mega open when hovering the panel itself (includes the ::before bridge) */
+  ROOT.querySelectorAll('[data-nw-mega-panel]').forEach(panel => {
+    panel.addEventListener('mouseenter', function() {
+      clearTimeout(hoverTimeout);
+    });
+    panel.addEventListener('mouseleave', function() {
+      hoverTimeout = setTimeout(() => {
+        closeAllMega();
+      }, 350);
+    });
+  });
+
+  /* Close on overlay click */
+  if (OVERLAY) OVERLAY.addEventListener('click', closeAllMega);
+
+  /* Close on Escape */
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      closeAllMega();
+      closeMobileDrawer();
+      closeMiniCart();
+    }
+  });
+
+  /* ---------- PRIMARY LINK HOVER → SWITCH COLUMNS + IMAGE ---------- */
+  ROOT.querySelectorAll('[data-nw-primary-link]').forEach(primaryLink => {
+    primaryLink.addEventListener('mouseenter', function() {
+      const linkId  = this.dataset.nwPrimaryLink;
+      const panelId = this.dataset.nwPanel;
+
+      /* Highlight this primary link */
+      const panel = ROOT.querySelector(`[data-nw-mega-panel="${panelId}"]`);
+      if (!panel) return;
+
+      panel.querySelectorAll('.nw-hdr__mega-primary-item').forEach(item => {
+        item.classList.remove('nw-hdr__mega-primary-item--active');
+      });
+      this.classList.add('nw-hdr__mega-primary-item--active');
+
+      /* Switch column groups */
+      panel.querySelectorAll('[data-nw-cols-group]').forEach(group => {
+        group.classList.remove('nw-hdr__mega-cols-group--active');
+      });
+      const targetGroup = panel.querySelector(`[data-nw-cols-group="${linkId}"]`);
+      if (targetGroup) {
+        targetGroup.classList.add('nw-hdr__mega-cols-group--active');
+      }
+
+      /* Switch per-link images */
+      const imageCol = panel.querySelector(`[data-nw-image-col="${panelId}"]`);
+      if (imageCol) {
+        imageCol.querySelectorAll('.nw-hdr__mega-link-image').forEach(img => {
+          img.classList.remove('nw-hdr__mega-link-image--active');
+        });
+        const targetImg = imageCol.querySelector(`[data-nw-link-image="${linkId}"]`);
+        if (targetImg) {
+          targetImg.classList.add('nw-hdr__mega-link-image--active');
+        }
+      }
+    });
+  });
+
+  /* ---------- STICKY NAV ---------- */
+  function handleScroll() {
+    const scrollY = window.scrollY;
+
+    if (scrollY > triggerPoint) {
+      NAV.classList.add('nw-hdr__bar--sticky');
+      NAV.classList.remove('nw-hdr__bar--transparent');
+    } else {
+      NAV.classList.remove('nw-hdr__bar--sticky');
+      if (isTransparent) {
+        NAV.classList.add('nw-hdr__bar--transparent');
+      }
+    }
+
+    if (activeMega && Math.abs(scrollY - lastScroll) > 80) {
+      closeAllMega();
+    }
+    lastScroll = scrollY;
+  }
+
+  window.addEventListener('scroll', handleScroll, { passive: true });
+
+  /* ---------- MOBILE DRAWER (3-Level Slide Nav) ---------- */
+  let drawerCurrentLevel = 1;
+
+  function openMobileDrawer() {
+    DRAWER.classList.add('nw-hdr__drawer--open');
+    DRAWER.setAttribute('aria-hidden', 'false');
+    DRAWER_OVL.classList.add('nw-hdr__drawer-overlay--visible');
+    HAMBURGER.setAttribute('aria-expanded', 'true');
+    updateBodyScrollLock();
+    /* Always reset to Level 1 when opening */
+    drawerShowLevel1();
+  }
+
+  function closeMobileDrawer() {
+    if (!DRAWER) return;
+    DRAWER.classList.remove('nw-hdr__drawer--open');
+    DRAWER.setAttribute('aria-hidden', 'true');
+    if (DRAWER_OVL) DRAWER_OVL.classList.remove('nw-hdr__drawer-overlay--visible');
+    if (HAMBURGER) HAMBURGER.setAttribute('aria-expanded', 'false');
+    updateBodyScrollLock();
+  }
+
+  /* -- Level navigation helpers -- */
+  function drawerHideAllLevels() {
+    DRAWER.querySelectorAll('[data-nw-drawer-level]').forEach(level => {
+      level.classList.remove('nw-hdr__drawer-level--active', 'nw-hdr__drawer-level--left');
+      level.classList.add('nw-hdr__drawer-level--right');
+      level.scrollTop = 0;
+    });
+  }
+
+  function drawerShowLevel1() {
+    drawerHideAllLevels();
+    const level1 = DRAWER.querySelector('[data-nw-drawer-level="1"]');
+    if (level1) {
+      level1.classList.remove('nw-hdr__drawer-level--right', 'nw-hdr__drawer-level--left');
+      level1.classList.add('nw-hdr__drawer-level--active');
+    }
+    drawerCurrentLevel = 1;
+  }
+
+  function drawerShowLevel2(megaId) {
+    drawerHideAllLevels();
+    /* Push Level 1 to the left */
+    const level1 = DRAWER.querySelector('[data-nw-drawer-level="1"]');
+    if (level1) {
+      level1.classList.remove('nw-hdr__drawer-level--right', 'nw-hdr__drawer-level--active');
+      level1.classList.add('nw-hdr__drawer-level--left');
+    }
+    /* Show target Level 2 */
+    const level2 = DRAWER.querySelector(`[data-nw-drawer-level="2"][data-nw-drawer-mega-id="${megaId}"]`);
+    if (level2) {
+      level2.classList.remove('nw-hdr__drawer-level--right', 'nw-hdr__drawer-level--left');
+      level2.classList.add('nw-hdr__drawer-level--active');
+    }
+    drawerCurrentLevel = 2;
+  }
+
+  function drawerShowLevel3(linkId, parentMegaId) {
+    /* Push active Level 2 to the left */
+    const level2 = DRAWER.querySelector(`[data-nw-drawer-level="2"][data-nw-drawer-mega-id="${parentMegaId}"]`);
+    if (level2) {
+      level2.classList.remove('nw-hdr__drawer-level--active');
+      level2.classList.add('nw-hdr__drawer-level--left');
+    }
+    /* Show target Level 3 */
+    const level3 = DRAWER.querySelector(`[data-nw-drawer-level="3"][data-nw-drawer-link-id="${linkId}"]`);
+    if (level3) {
+      level3.classList.remove('nw-hdr__drawer-level--right', 'nw-hdr__drawer-level--left');
+      level3.classList.add('nw-hdr__drawer-level--active');
+      level3.scrollTop = 0;
+    }
+    drawerCurrentLevel = 3;
+  }
+
+  /* -- Event listeners -- */
+  if (HAMBURGER) {
+    HAMBURGER.addEventListener('click', function() {
+      const isOpen = this.getAttribute('aria-expanded') === 'true';
+      isOpen ? closeMobileDrawer() : openMobileDrawer();
+    });
+  }
+  if (DRAWER_OVL) {
+    DRAWER_OVL.addEventListener('click', closeMobileDrawer);
+  }
+  const drawerClose = ROOT.querySelector('[data-nw-drawer-close]');
+  if (drawerClose) drawerClose.addEventListener('click', closeMobileDrawer);
+
+  /* Level 1 → Level 2: tap a mega_menu item */
+  ROOT.querySelectorAll('[data-nw-drawer-open-mega]').forEach(btn => {
+    btn.addEventListener('click', function() {
+      drawerShowLevel2(this.dataset.nwDrawerOpenMega);
+    });
+  });
+
+  /* Level 2 → Level 3: tap a mega_link item */
+  ROOT.querySelectorAll('[data-nw-drawer-open-link]').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const linkId = this.dataset.nwDrawerOpenLink;
+      /* Find the parent mega ID from the Level 3 panel */
+      const level3 = DRAWER.querySelector(`[data-nw-drawer-level="3"][data-nw-drawer-link-id="${linkId}"]`);
+      const parentMegaId = level3 ? level3.dataset.nwDrawerParentMega : null;
+      if (parentMegaId) drawerShowLevel3(linkId, parentMegaId);
+    });
+  });
+
+  /* Back buttons */
+  ROOT.querySelectorAll('[data-nw-drawer-back="1"]').forEach(btn => {
+    btn.addEventListener('click', function() {
+      drawerShowLevel1();
+    });
+  });
+  ROOT.querySelectorAll('[data-nw-drawer-back="2"]').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const megaId = this.dataset.nwDrawerBackMega;
+      if (megaId) {
+        drawerShowLevel2(megaId);
+      } else {
+        drawerShowLevel1();
+      }
+    });
+  });
+
+  /* Search button in bottom bar opens the search overlay */
+  const drawerSearchBtn = ROOT.querySelector('[data-nw-drawer-search]');
+  if (drawerSearchBtn) {
+    drawerSearchBtn.addEventListener('click', function() {
+      closeMobileDrawer();
+      setTimeout(() => { openSearch(); }, 200);
+    });
+  }
+
+  /* Sync cart count badge in drawer */
+  function syncDrawerCartCount() {
+    const mainBadge = ROOT.querySelector('[data-nw-cart-count]');
+    const drawerBadge = ROOT.querySelector('[data-nw-drawer-cart-count]');
+    if (mainBadge && drawerBadge) {
+      // cart-icon.js updates the inner [ref="cartBubbleCount"]
+      const bubbleCount = mainBadge.querySelector('[ref="cartBubbleCount"]');
+      const countText = bubbleCount ? bubbleCount.textContent : mainBadge.textContent;
+      const count = parseInt(countText || '0', 10);
+      drawerBadge.textContent = count;
+      if (count > 0) {
+        drawerBadge.style.display = 'flex';
+      } else {
+        drawerBadge.style.display = 'none';
+      }
+    }
+  }
+  syncDrawerCartCount();
+  /* Re-sync periodically or on DOM change in case cart is updated */
+  setInterval(syncDrawerCartCount, 1000);
+  
+  const mainCartBadge = ROOT.querySelector('[data-nw-cart-count]');
+  if (mainCartBadge) {
+    new MutationObserver(syncDrawerCartCount).observe(mainCartBadge, { childList: true, characterData: true, subtree: true });
+  }
+
+
+  /* ========== MINI CART LOGIC ========== */
+
+  function escapeHtml(value) {
+    return String(value || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function getItemImage(item) {
+    if (item.image) return item.image;
+    if (item.featured_image && item.featured_image.url) return item.featured_image.url;
+    if (item.product_image) return item.product_image;
+    return null;
+  }
+
+  
+  function buildMiniCartItemMarkup(item, allItems) {
+    const props = item.properties || {};
+    const image = getItemImage(item);
+    const title = escapeHtml(item.product_title || item.title || 'Product');
+    const unitPrice = typeof item.final_price === 'number' ? item.final_price : (item.price || 0);
+    const quantity = Number(item.quantity || 1);
+
+    // Find addons that belong to this main item
+    const mainBundleId = props['_bundle_id'] || '';
+    const mainTitle = item.product_title || item.title || '';
+    const addons = (allItems || []).filter(function(i) {
+      var p = i.properties || {};
+      if (!p['_bundled_with'] || String(p['_bundled_with']).trim() === '') return false;
+      var addonBundleId = p['_bundle_id'] || '';
+      if (mainBundleId && addonBundleId) return addonBundleId === mainBundleId;
+      // Legacy fallback: match by product title
+      return p['_bundled_with'] === mainTitle;
+    });
+
+    // Combined unit price: main + all addon unit prices
+    var addonUnitTotal = addons.reduce(function(sum, a) {
+      var p = typeof a.final_price === 'number' ? a.final_price : (a.price || 0);
+      return sum + p;
+    }, 0);
+    var combinedUnitPrice = unitPrice + addonUnitTotal;
+
+    // Addon lines HTML
+    var addonLinesHtml = '';
+    if (addons.length > 0) {
+      var lines = addons.map(function(addon) {
+        var ap = addon.properties || {};
+        var discPct = parseInt(ap['_addon_discount_pct'] || '0', 10) || 0;
+        var addonTitle = escapeHtml(addon.product_title || addon.title || '');
+        var addonPrice = typeof addon.final_price === 'number' ? addon.final_price : (addon.price || 0);
+        return '<li class="nw-mini-cart__addon-line">'
+          + '<span class="nw-mini-cart__addon-title">+ ' + addonTitle + '</span>'
+          + '<span class="nw-mini-cart__addon-price">'
+          + (discPct > 0 ? '<span class="nw-mini-cart__addon-badge">-' + discPct + '%</span> ' : '')
+          + formatMoney(addonPrice)
+          + '</span>'
+          + '</li>';
+      }).join('');
+      addonLinesHtml = '<ul class="nw-mini-cart__addon-lines">' + lines + '</ul>';
+    }
+
+    // Comma-separated keys: main key + all addon keys (for cascade remove)
+    var allKeys = [item.key].concat(addons.map(function(a) { return a.key; })).join(',');
+
+    return '<article class="nw-mini-cart__item" data-nw-item-keys="' + escapeHtml(allKeys) + '">'
+      + (image ? '<img src="' + escapeHtml(image) + '" alt="' + title + '" class="nw-mini-cart__thumb" loading="lazy" width="76" height="76">'
+                : '<div class="nw-mini-cart__thumb" aria-hidden="true"></div>')
+      + '<div class="nw-mini-cart__item-content">'
+      + '<p class="nw-mini-cart__item-title">' + title + '</p>'
+      + '<p class="nw-mini-cart__meta">' + quantity + ' &times; ' + formatMoney(combinedUnitPrice) + '</p>'
+      + addonLinesHtml
+      + '</div>'
+      + '<button class="nw-mini-cart__remove" type="button" aria-label="Remove item" data-nw-mini-cart-remove="' + escapeHtml(allKeys) + '">&times;</button>'
+      + '</article>';
+  }
+
+
+  function emitCartUpdated(itemCount) {
+    const payload = { detail: { data: { itemCount: Number(itemCount || 0) } } };
+    document.dispatchEvent(new CustomEvent('cart:update', payload));
+    document.dispatchEvent(new CustomEvent('cart:updated', payload));
+  }
+
+  async function fetchCartData() {
+    const response = await fetch('/cart.js', {
+      headers: { Accept: 'application/json' },
+      credentials: 'same-origin',
+    });
+    if (!response.ok) throw new Error('Unable to fetch cart data');
+    return response.json();
+  }
+
+  async function renderMiniCart() {
+    if (!MINI_CART) return;
+    try {
+      const cartData = await fetchCartData();
+      const items = Array.isArray(cartData.items) ? cartData.items : [];
+      const subtotal = Number(cartData.total_price || 0);
+
+      if (MINI_CART_ITEMS) {
+        // Identify addon items (have _bundled_with property) — hide as top-level rows
+        var bundledAddonKeys = new Set(
+          items
+            .filter(function(i) { var p = i.properties || {}; return p['_bundled_with'] && String(p['_bundled_with']).trim() !== ''; })
+            .map(function(i) { return i.key; })
+        );
+        var mainItems = items.filter(function(i) { return !bundledAddonKeys.has(i.key); });
+
+        if (mainItems.length === 0) {
+          MINI_CART_ITEMS.innerHTML = '<p class="nw-mini-cart__empty">Your cart is empty.</p>';
+        } else {
+          MINI_CART_ITEMS.innerHTML = mainItems.map(function(item) { return buildMiniCartItemMarkup(item, items); }).join('');
+        }
+      }
+
+      if (MINI_CART_SUBTOTAL) {
+        MINI_CART_SUBTOTAL.textContent = formatMoney(subtotal);
+      }
+
+      if (MINI_CART_SHIPPING_TEXT || MINI_CART_PROGRESS) {
+        const remaining = Math.max(MINI_CART_FREE_SHIPPING_CENTS - subtotal, 0);
+        const progress = MINI_CART_FREE_SHIPPING_CENTS > 0
+          ? Math.max(subtotal > 0 ? 8 : 0, Math.min((subtotal / MINI_CART_FREE_SHIPPING_CENTS) * 100, 100))
+          : 100;
+
+        if (MINI_CART_SHIPPING_TEXT) {
+          MINI_CART_SHIPPING_TEXT.textContent = remaining === 0
+            ? '🎉 Congratulations! You have qualified for FREE SHIPPING!'
+            : `🚚 Add ${formatMoney(remaining)} more to unlock FREE SHIPPING!`;
+        }
+
+        if (MINI_CART_PROGRESS) {
+          MINI_CART_PROGRESS.style.width = `${progress}%`;
+        }
+      }
+
+      syncDrawerCartCount();
+    } catch (error) {
+      if (MINI_CART_ITEMS) {
+        MINI_CART_ITEMS.innerHTML = '<p class="nw-mini-cart__empty">Unable to load cart right now. Please refresh and try again.</p>';
+      }
+    }
+  }
+
+  function openMiniCart() {
+    if (!MINI_CART) return;
+    closeAllMega();
+    if (ROOT.querySelector('[data-nw-search-overlay]')?.classList.contains('nw-hdr__search-overlay--open')) {
+      closeSearch();
+    }
+    if (DRAWER && DRAWER.classList.contains('nw-hdr__drawer--open')) {
+      closeMobileDrawer();
+    }
+    MINI_CART.classList.add('nw-mini-cart--open');
+    MINI_CART.setAttribute('aria-hidden', 'false');
+    updateBodyScrollLock();
+    renderMiniCart();
+  }
+
+  function closeMiniCart() {
+    if (!MINI_CART) return;
+    MINI_CART.classList.remove('nw-mini-cart--open');
+    MINI_CART.setAttribute('aria-hidden', 'true');
+    updateBodyScrollLock();
+  }
+async function removeMiniCartItem(itemKeys) {
+    // itemKeys is a comma-separated string or a single key
+    var keys = String(itemKeys).split(',').map(function(k) { return k.trim(); }).filter(Boolean);
+    var updates = {};
+    keys.forEach(function(k) { updates[k] = 0; });
+    const response = await fetch('/cart/update.js', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ updates: updates }),
+    });
+    
+    if (!response.ok) throw new Error('Unable to remove cart item');
+    const cartData = await response.json();
+    emitCartUpdated(cartData.item_count || 0);
+    syncDrawerCartCount();
+    return cartData;
+  }
+
+  if (MINI_CART_ITEMS) {
+    MINI_CART_ITEMS.addEventListener('click', async function(event) {
+      const removeButton = event.target.closest('[data-nw-mini-cart-remove]');
+      if (!removeButton) return;
+      event.preventDefault();
+      const itemKey = removeButton.getAttribute('data-nw-mini-cart-remove');
+      if (!itemKey) return;
+      removeButton.setAttribute('disabled', 'disabled');
+      try {
+        await removeMiniCartItem(itemKey);
+        await renderMiniCart();
+      } catch (error) {
+        await renderMiniCart();
+      } finally {
+        removeButton.removeAttribute('disabled');
+      }
+    });
+  }
+
+  MINI_CART_TOGGLES.forEach((toggle) => {
+    toggle.addEventListener('click', function(event) {
+      event.preventDefault();
+      if (MINI_CART && MINI_CART.classList.contains('nw-mini-cart--open')) {
+        closeMiniCart();
+      } else {
+        openMiniCart();
+      }
+    });
+  });
+
+  MINI_CART_CLOSES.forEach((closeButton) => {
+    closeButton.addEventListener('click', function(event) {
+      event.preventDefault();
+      closeMiniCart();
+    });
+  });
+
+  document.addEventListener('cart:update', function(e) {
+    syncDrawerCartCount();
+    if (MINI_CART && MINI_CART.classList.contains('nw-mini-cart--open')) renderMiniCart();
+    var d = e && e.detail && e.detail.data;
+    if (d && !d.didError && d.source === 'product-form-component' && MINI_CART_OPEN_ON_ADD) {
+      openMiniCart();
+    }
+  });
+  document.addEventListener('cart:updated', function(e) {
+    syncDrawerCartCount();
+    if (MINI_CART && MINI_CART.classList.contains('nw-mini-cart--open')) renderMiniCart();
+  });
+  // Open mini-cart automatically after a product is added (controlled by theme setting)
+  document.addEventListener('cart:item-added', function() {
+    if (MINI_CART_OPEN_ON_ADD) openMiniCart();
+  });
+  /* ========== PREDICTIVE SEARCH ========== */
+  const SEARCH_TOGGLE  = ROOT.querySelector('[data-nw-search-toggle]');
+  const SEARCH_OVERLAY = ROOT.querySelector('[data-nw-search-overlay]');
+  const SEARCH_INPUT   = ROOT.querySelector('[data-nw-search-input]');
+  const SEARCH_RESULTS = ROOT.querySelector('[data-nw-search-results]');
+  const SEARCH_CLOSE   = ROOT.querySelector('[data-nw-search-close]');
+  const SEARCH_SPINNER = ROOT.querySelector('[data-nw-search-spinner]');
+  const SEARCH_URL     = '{{ routes.predictive_search_url }}';
+
+  let searchTimer = null;
+  let searchAc    = null; /* AbortController */
+
+  function openSearch() {
+    if (!SEARCH_OVERLAY) return;
+    SEARCH_OVERLAY.classList.add('nw-hdr__search-overlay--open');
+    updateBodyScrollLock();
+    setTimeout(() => { if (SEARCH_INPUT) SEARCH_INPUT.focus(); }, 100);
+  }
+  function closeSearch() {
+    if (!SEARCH_OVERLAY) return;
+    SEARCH_OVERLAY.classList.remove('nw-hdr__search-overlay--open');
+    updateBodyScrollLock();
+    if (SEARCH_INPUT) SEARCH_INPUT.value = '';
+    if (SEARCH_RESULTS) { SEARCH_RESULTS.innerHTML = ''; SEARCH_RESULTS.classList.remove('nw-hdr__search-results--visible'); }
+    if (SEARCH_SPINNER) SEARCH_SPINNER.classList.remove('nw-hdr__search-spinner--visible');
+  }
+
+  if (SEARCH_TOGGLE) SEARCH_TOGGLE.addEventListener('click', openSearch);
+  if (SEARCH_CLOSE)  SEARCH_CLOSE.addEventListener('click', closeSearch);
+  if (SEARCH_OVERLAY) {
+    SEARCH_OVERLAY.addEventListener('click', function(e) {
+      if (e.target === SEARCH_OVERLAY) closeSearch();
+    });
+  }
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && SEARCH_OVERLAY && SEARCH_OVERLAY.classList.contains('nw-hdr__search-overlay--open')) {
+      closeSearch();
+    }
+  });
+
+  function formatMoney(cents) {
+    return '$' + (cents / 100).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+
+  function normalizeAddonTitle(value) {
+    return String(value || '')
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+  }
+
+  function doSearch(query) {
+    if (!query || query.length < 2) {
+      if (SEARCH_RESULTS) { SEARCH_RESULTS.innerHTML = ''; SEARCH_RESULTS.classList.remove('nw-hdr__search-results--visible'); }
+      return;
+    }
+    if (searchAc) searchAc.abort();
+    searchAc = new AbortController();
+
+    if (SEARCH_SPINNER) SEARCH_SPINNER.classList.add('nw-hdr__search-spinner--visible');
+
+    fetch(
+      SEARCH_URL
+        + '?q=' + encodeURIComponent(query)
+        + '&resources[type]=product'
+        + '&resources[limit]=50',
+      {
+      signal: searchAc.signal,
+      headers: { 'Accept': 'application/json' }
+      }
+    )
+    .then(r => r.json())
+    .then(data => {
+      if (SEARCH_SPINNER) SEARCH_SPINNER.classList.remove('nw-hdr__search-spinner--visible');
+      renderSearchResults(data, query);
+    })
+    .catch(err => {
+      if (err.name !== 'AbortError') {
+        if (SEARCH_SPINNER) SEARCH_SPINNER.classList.remove('nw-hdr__search-spinner--visible');
+      }
+    });
+  }
+
+  function renderSearchResults(data, query) {
+    if (!SEARCH_RESULTS) return;
+    const res = data.resources && data.resources.results ? data.resources.results : {};
+    const normalizedQuery = String(query || '').trim().toLowerCase();
+    const products = (res.products || []).filter(function(p) {
+      const title = String(p.title || '').trim().toLowerCase();
+      const normalizedTitleToken = normalizeAddonTitle(p.title || '');
+      if (!title || !normalizedQuery) return false;
+      if (SEARCH_HIDDEN_ADDON_PRODUCT_IDS.has(String(p.id || ''))) return false;
+      if (SEARCH_HIDDEN_ADDON_PRODUCT_TITLES.has(normalizedTitleToken)) return false;
+      return title.indexOf(normalizedQuery) !== -1;
+    }).slice(0, 6);
+    const collections = res.collections || [];
+    let html = '';
+
+    if (products.length === 0 && collections.length === 0) {
+      html = '<div class="nw-hdr__search-no-results">No results found for "' + query + '"</div>';
+    } else {
+      if (products.length > 0) {
+        html += '<div class="nw-hdr__search-results-heading">Products</div>';
+        html += '<div class="nw-hdr__search-product-list">';
+        products.forEach(function(p) {
+          const img = p.image || (p.featured_image && p.featured_image.url) || '';
+          const price = p.price != null ? formatMoney(Math.round(Number(p.price) * 100)) : '';
+          html += '<a href="' + p.url + '" class="nw-hdr__search-product">';
+          if (img) html += '<img src="' + img + '&width=112" alt="' + (p.title || '') + '" class="nw-hdr__search-product-img" loading="lazy">';
+          html += '<div class="nw-hdr__search-product-info">';
+          html += '<span class="nw-hdr__search-product-title">' + p.title + '</span>';
+          if (price) html += '<span class="nw-hdr__search-product-price">' + price + '</span>';
+          html += '</div></a>';
+        });
+        html += '</div>';
+        html += '<a href="/search?q=' + encodeURIComponent(query) + '&type=product&options%5Bfields%5D=title" class="nw-hdr__search-view-all">View all products →</a>';
+      }
+      if (collections.length > 0) {
+        html += '<div class="nw-hdr__search-results-heading" style="margin-top:20px;">Collections</div>';
+        html += '<div class="nw-hdr__search-collection-list">';
+        collections.forEach(function(c) {
+          html += '<a href="' + c.url + '" class="nw-hdr__search-collection">' + c.title + '</a>';
+        });
+        html += '</div>';
+      }
+    }
+
+    SEARCH_RESULTS.innerHTML = html;
+    SEARCH_RESULTS.classList.add('nw-hdr__search-results--visible');
+  }
+
+  if (SEARCH_INPUT) {
+    SEARCH_INPUT.addEventListener('input', function() {
+      clearTimeout(searchTimer);
+      const q = this.value.trim();
+      searchTimer = setTimeout(function() { doSearch(q); }, 300);
+    });
+    SEARCH_INPUT.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const q = this.value.trim();
+        if (q) {
+          window.location.href = '/search?q='
+            + encodeURIComponent(q)
+            + '&type=product&options%5Bfields%5D=title';
+        }
+      }
+    });
+  }
+
+})();
+</script>
+
+{% schema %}
+{
+  "name": "NW Custom Header",
+  "tag": "header",
+  "class": "nw-custom-header-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Announcement Bar"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_announcement_bar",
+      "label": "Show Announcement Bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "announcement_text",
+      "label": "Announcement Text",
+      "default": "Free Shipping on all saunas"
+    },
+    {
+      "type": "color",
+      "id": "announcement_bg_color",
+      "label": "Announcement Background Color",
+      "default": "#546659"
+    },
+    {
+      "type": "color",
+      "id": "announcement_text_color",
+      "label": "Announcement Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Logo"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_image",
+      "label": "Logo Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_image_transparent",
+      "label": "Logo Image for transparent"
+    }
+    ,
+    {
+      "type": "url",
+      "id": "logo_link",
+      "label": "Logo Link"
+    },
+    {
+      "type": "header",
+      "content": "Navigation"
+    },
+    {
+      "type": "select",
+      "id": "enable_transparent_nav",
+      "label": "Transparent Nav",
+      "options": [
+        { "value": "never", "label": "Never" },
+        { "value": "homepage", "label": "Homepage only" },
+        { "value": "always", "label": "Always" }
+      ],
+      "default": "homepage"
+    },
+    {
+      "type": "color",
+      "id": "nav_bg_color",
+      "label": "Nav Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "nav_text_color_solid",
+      "label": "Nav Text Color (solid bg)",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#546659"
+    },
+    {
+      "type": "header",
+      "content": "Announcement Bar"
+    },
+    {
+      "type": "range",
+      "id": "announcement_height",
+      "label": "Announcement Height (px)",
+      "min": 24,
+      "max": 50,
+      "step": 2,
+      "default": 30,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "announcement_font_size",
+      "label": "Announcement Font Size (px)",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Nav Bar"
+    },
+    {
+      "type": "range",
+      "id": "nav_height",
+      "label": "Nav Height (px)",
+      "min": 48,
+      "max": 100,
+      "step": 2,
+      "default": 60,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "nav_link_font_size",
+      "label": "Nav Link Font Size (px)",
+      "min": 11,
+      "max": 18,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "nav_link_gap",
+      "label": "Nav Link Gap (px)",
+      "min": 4,
+      "max": 36,
+      "step": 2,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Shop Button"
+    },
+    {
+      "type": "url",
+      "id": "shop_button_link",
+      "label": "Shop Button Link"
+    },
+    {
+      "type": "text",
+      "id": "shop_button_text",
+      "label": "Shop Button Text",
+      "default": "SHOP"
+    },
+    {
+      "type": "range",
+      "id": "shop_btn_font_size",
+      "label": "Shop Button Font Size (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 18,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "shop_btn_radius",
+      "label": "Shop Button Border Radius (px)",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "default": 8,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Search"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "Show Search Icon",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Mobile Drawer"
+    },
+    {
+      "type": "text",
+      "id": "phone_number",
+      "label": "Phone Number (for mobile call button)",
+      "info": "Include country code, e.g. +15551234567"
+    },
+    {
+      "type": "text",
+      "id": "search_placeholder",
+      "label": "Search Placeholder Text",
+      "default": "Search products…"
+    },
+    {
+      "type": "header",
+      "content": "Mega Panel"
+    },
+    {
+      "type": "range",
+      "id": "mega_max_height",
+      "label": "Mega Panel Max Height (px)",
+      "min": 300,
+      "max": 500,
+      "step": 2,
+      "default": 386,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mega_top",
+      "label": "Mega Panel Top Offset (px)",
+      "min": 60,
+      "max": 120,
+      "step": 2,
+      "default": 90,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mega_image_width",
+      "label": "Mega Image Column Width (px)",
+      "min": 200,
+      "max": 500,
+      "step": 10,
+      "default": 340,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mega_primary_width",
+      "label": "Mega Primary Column Width (px)",
+      "min": 180,
+      "max": 400,
+      "step": 10,
+      "default": 260,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mega_image_radius",
+      "label": "Mega Image Border Radius (px)",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay Opacity (%)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 50,
+      "unit": "%"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "mega_menu",
+      "name": "Mega Menu",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Nav Label",
+          "default": "Category"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "text",
+          "id": "link_filter",
+          "label": "Collection filter slug (optional)"
+        },
+        {
+          "type": "header",
+          "content": "Mega Panel Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "mega_image",
+          "label": "Panel Image"
+        },
+        {
+          "type": "url",
+          "id": "mega_image_url",
+          "label": "Image Link (optional)"
+        },
+        {
+          "type": "text",
+          "id": "mega_heading",
+          "label": "Image Caption (optional)"
+        }
+      ]
+    },
+    {
+      "type": "mega_link",
+      "name": "↳ Mega Link (child)",
+      "limit": 32,
+      "settings": [
+        {
+          "type": "select",
+          "id": "parent_menu",
+          "label": "Parent Mega Menu (position)",
+          "options": [
+            { "value": "1", "label": "1st Mega Menu" },
+            { "value": "2", "label": "2nd Mega Menu" },
+            { "value": "3", "label": "3rd Mega Menu" },
+            { "value": "4", "label": "4th Mega Menu" }
+          ],
+          "default": "1",
+          "info": "Which mega menu does this link belong to? (by position)"
+        },
+        {
+          "type": "header",
+          "content": "Primary Link"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Link Label",
+          "default": "Sub Category"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Link URL"
+        },
+        {
+          "type": "text",
+          "id": "link_filter",
+          "label": "Collection filter slug (optional)"
+        },
+        {
+          "type": "header",
+          "content": "Link Panel Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "mega_link_image",
+          "label": "Panel Image for this link",
+          "info": "Shows in the image column when this primary link is hovered. If no images are set on any child link, the parent Mega Menu image is used instead."
+        },
+        {
+          "type": "url",
+          "id": "mega_link_image_url",
+          "label": "Image Link (optional)"
+        },
+        {
+          "type": "header",
+          "content": "Column A"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_col_a",
+          "label": "Show Column A",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "col_a_heading",
+          "label": "Column A Heading"
+        },
+        {
+          "type": "text",
+          "id": "col_a_link_1_label",
+          "label": "A Link 1 Label"
+        },
+        {
+          "type": "url",
+          "id": "col_a_link_1_url",
+          "label": "A Link 1 URL"
+        },
+        {
+          "type": "text",
+          "id": "col_a_link_2_label",
+          "label": "A Link 2 Label"
+        },
+        {
+          "type": "url",
+          "id": "col_a_link_2_url",
+          "label": "A Link 2 URL"
+        },
+        {
+          "type": "text",
+          "id": "col_a_link_3_label",
+          "label": "A Link 3 Label"
+        },
+        {
+          "type": "url",
+          "id": "col_a_link_3_url",
+          "label": "A Link 3 URL"
+        },
+        {
+          "type": "text",
+          "id": "col_a_link_4_label",
+          "label": "A Link 4 Label"
+        },
+        {
+          "type": "url",
+          "id": "col_a_link_4_url",
+          "label": "A Link 4 URL"
+        },
+        {
+          "type": "text",
+          "id": "col_a_link_5_label",
+          "label": "A Link 5 Label"
+        },
+        {
+          "type": "url",
+          "id": "col_a_link_5_url",
+          "label": "A Link 5 URL"
+        },
+        {
+          "type": "text",
+          "id": "col_a_link_6_label",
+          "label": "A Link 6 Label"
+        },
+        {
+          "type": "url",
+          "id": "col_a_link_6_url",
+          "label": "A Link 6 URL"
+        },
+        {
+          "type": "header",
+          "content": "Column B"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_col_b",
+          "label": "Show Column B",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "col_b_heading",
+          "label": "Column B Heading"
+        },
+        {
+          "type": "text",
+          "id": "col_b_link_1_label",
+          "label": "B Link 1 Label"
+        },
+        {
+          "type": "url",
+          "id": "col_b_link_1_url",
+          "label": "B Link 1 URL"
+        },
+        {
+          "type": "text",
+          "id": "col_b_link_2_label",
+          "label": "B Link 2 Label"
+        },
+        {
+          "type": "url",
+          "id": "col_b_link_2_url",
+          "label": "B Link 2 URL"
+        },
+        {
+          "type": "text",
+          "id": "col_b_link_3_label",
+          "label": "B Link 3 Label"
+        },
+        {
+          "type": "url",
+          "id": "col_b_link_3_url",
+          "label": "B Link 3 URL"
+        },
+        {
+          "type": "text",
+          "id": "col_b_link_4_label",
+          "label": "B Link 4 Label"
+        },
+        {
+          "type": "url",
+          "id": "col_b_link_4_url",
+          "label": "B Link 4 URL"
+        },
+        {
+          "type": "text",
+          "id": "col_b_link_5_label",
+          "label": "B Link 5 Label"
+        },
+        {
+          "type": "url",
+          "id": "col_b_link_5_url",
+          "label": "B Link 5 URL"
+        },
+        {
+          "type": "text",
+          "id": "col_b_link_6_label",
+          "label": "B Link 6 Label"
+        },
+        {
+          "type": "url",
+          "id": "col_b_link_6_url",
+          "label": "B Link 6 URL"
+        },
+        {
+          "type": "header",
+          "content": "Column C"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_col_c",
+          "label": "Show Column C",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "col_c_heading",
+          "label": "Column C Heading"
+        },
+        {
+          "type": "text",
+          "id": "col_c_link_1_label",
+          "label": "C Link 1 Label"
+        },
+        {
+          "type": "url",
+          "id": "col_c_link_1_url",
+          "label": "C Link 1 URL"
+        },
+        {
+          "type": "text",
+          "id": "col_c_link_2_label",
+          "label": "C Link 2 Label"
+        },
+        {
+          "type": "url",
+          "id": "col_c_link_2_url",
+          "label": "C Link 2 URL"
+        },
+        {
+          "type": "text",
+          "id": "col_c_link_3_label",
+          "label": "C Link 3 Label"
+        },
+        {
+          "type": "url",
+          "id": "col_c_link_3_url",
+          "label": "C Link 3 URL"
+        },
+        {
+          "type": "text",
+          "id": "col_c_link_4_label",
+          "label": "C Link 4 Label"
+        },
+        {
+          "type": "url",
+          "id": "col_c_link_4_url",
+          "label": "C Link 4 URL"
+        },
+        {
+          "type": "text",
+          "id": "col_c_link_5_label",
+          "label": "C Link 5 Label"
+        },
+        {
+          "type": "url",
+          "id": "col_c_link_5_url",
+          "label": "C Link 5 URL"
+        },
+        {
+          "type": "text",
+          "id": "col_c_link_6_label",
+          "label": "C Link 6 Label"
+        },
+        {
+          "type": "url",
+          "id": "col_c_link_6_url",
+          "label": "C Link 6 URL"
+        },
+        {
+          "type": "header",
+          "content": "Column D"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_col_d",
+          "label": "Show Column D",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "col_d_heading",
+          "label": "Column D Heading"
+        },
+        {
+          "type": "text",
+          "id": "col_d_link_1_label",
+          "label": "D Link 1 Label"
+        },
+        {
+          "type": "url",
+          "id": "col_d_link_1_url",
+          "label": "D Link 1 URL"
+        },
+        {
+          "type": "text",
+          "id": "col_d_link_2_label",
+          "label": "D Link 2 Label"
+        },
+        {
+          "type": "url",
+          "id": "col_d_link_2_url",
+          "label": "D Link 2 URL"
+        },
+        {
+          "type": "text",
+          "id": "col_d_link_3_label",
+          "label": "D Link 3 Label"
+        },
+        {
+          "type": "url",
+          "id": "col_d_link_3_url",
+          "label": "D Link 3 URL"
+        },
+        {
+          "type": "text",
+          "id": "col_d_link_4_label",
+          "label": "D Link 4 Label"
+        },
+        {
+          "type": "url",
+          "id": "col_d_link_4_url",
+          "label": "D Link 4 URL"
+        },
+        {
+          "type": "text",
+          "id": "col_d_link_5_label",
+          "label": "D Link 5 Label"
+        },
+        {
+          "type": "url",
+          "id": "col_d_link_5_url",
+          "label": "D Link 5 URL"
+        },
+        {
+          "type": "text",
+          "id": "col_d_link_6_label",
+          "label": "D Link 6 Label"
+        },
+        {
+          "type": "url",
+          "id": "col_d_link_6_url",
+          "label": "D Link 6 URL"
+        }
+      ]
+    },
+    {
+      "type": "nav_item",
+      "name": "Nav Link",
+      "limit": 10,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Link"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "URL"
+        },
+        {
+          "type": "text",
+          "id": "filter_slug",
+          "label": "Filter slug (optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "NW Custom Header",
+      "settings": {
+        "show_announcement_bar": true,
+        "announcement_text": "Free Shipping on all saunas",
+        "announcement_bg_color": "#546659",
+        "announcement_text_color": "#ffffff",
+        "enable_transparent_nav": "homepage",
+        "nav_bg_color": "#ffffff",
+        "nav_text_color_solid": "#000000",
+        "accent_color": "#546659",
+        "nav_height": 60,
+        "nav_link_font_size": 14,
+        "nav_link_gap": 12,
+        "shop_button_text": "SHOP",
+        "shop_btn_font_size": 18,
+        "shop_btn_radius": 8,
+        "show_search": true,
+        "search_placeholder": "Search products…",
+        "mega_max_height": 386,
+        "mega_image_width": 340,
+        "mega_primary_width": 260,
+        "mega_image_radius": 12,
+        "overlay_opacity": 50
+      },
+      "blocks": [
+        {
+          "type": "mega_menu",
+          "settings": {
+            "label": "Saunas",
+            "link": "/collections/saunas",
+            "mega_heading": "Explore Saunas"
+          }
+        },
+        {
+          "type": "mega_link",
+          "settings": {
+            "parent_menu": "1",
+            "label": "Indoor Saunas",
+            "url": "/collections/indoor-saunas",
+            "show_col_a": true,
+            "col_a_heading": "Shop By Size",
+            "col_a_link_1_label": "1 Person",
+            "col_a_link_1_url": "/collections/indoor-saunas",
+            "col_a_link_2_label": "2 Person",
+            "col_a_link_2_url": "/collections/indoor-saunas",
+            "col_a_link_3_label": "3 Person",
+            "col_a_link_3_url": "/collections/indoor-saunas",
+            "col_a_link_4_label": "4+ Person",
+            "col_a_link_4_url": "/collections/indoor-saunas",
+            "show_col_b": true,
+            "col_b_heading": "Shop By Type",
+            "col_b_link_1_label": "Barrel",
+            "col_b_link_1_url": "/collections/indoor-saunas",
+            "col_b_link_2_label": "Cabin",
+            "col_b_link_2_url": "/collections/indoor-saunas",
+            "col_b_link_3_label": "Infrared",
+            "col_b_link_3_url": "/collections/indoor-saunas",
+            "col_b_link_4_label": "Traditional",
+            "col_b_link_4_url": "/collections/indoor-saunas",
+            "show_col_c": true,
+            "col_c_heading": "Shop By Brand",
+            "col_c_link_1_label": "Harvia",
+            "col_c_link_1_url": "/collections/indoor-saunas",
+            "col_c_link_2_label": "Finnleo",
+            "col_c_link_2_url": "/collections/indoor-saunas",
+            "col_c_link_3_label": "Almost Heaven",
+            "col_c_link_3_url": "/collections/indoor-saunas"
+          }
+        },
+        {
+          "type": "mega_link",
+          "settings": {
+            "parent_menu": "1",
+            "label": "Outdoor Saunas",
+            "url": "/collections/outdoor-saunas",
+            "show_col_a": true,
+            "col_a_heading": "Shop By Size",
+            "col_a_link_1_label": "2 Person",
+            "col_a_link_1_url": "/collections/outdoor-saunas",
+            "col_a_link_2_label": "4 Person",
+            "col_a_link_2_url": "/collections/outdoor-saunas",
+            "col_a_link_3_label": "6+ Person",
+            "col_a_link_3_url": "/collections/outdoor-saunas",
+            "show_col_b": true,
+            "col_b_heading": "Shop By Type",
+            "col_b_link_1_label": "Barrel",
+            "col_b_link_1_url": "/collections/outdoor-saunas",
+            "col_b_link_2_label": "Cabin",
+            "col_b_link_2_url": "/collections/outdoor-saunas",
+            "col_b_link_3_label": "Pod",
+            "col_b_link_3_url": "/collections/outdoor-saunas"
+          }
+        },
+        {
+          "type": "mega_link",
+          "settings": {
+            "parent_menu": "1",
+            "label": "Infrared Saunas",
+            "url": "/collections/infrared-saunas"
+          }
+        },
+        {
+          "type": "mega_link",
+          "settings": {
+            "parent_menu": "1",
+            "label": "Traditional Saunas",
+            "url": "/collections/traditional-saunas"
+          }
+        },
+        {
+          "type": "mega_link",
+          "settings": {
+            "parent_menu": "1",
+            "label": "Sauna Kits",
+            "url": "/collections/sauna-kits"
+          }
+        },
+        {
+          "type": "mega_menu",
+          "settings": {
+            "label": "Plunges & Tubs",
+            "link": "/collections/plunges-tubs",
+            "mega_heading": "Explore Plunges & Tubs"
+          }
+        },
+        {
+          "type": "mega_link",
+          "settings": {
+            "parent_menu": "2",
+            "label": "Cold Plunges",
+            "url": "/collections/cold-plunges",
+            "show_col_a": true,
+            "col_a_heading": "Shop By Type",
+            "col_a_link_1_label": "Indoor",
+            "col_a_link_1_url": "/collections/cold-plunges",
+            "col_a_link_2_label": "Outdoor",
+            "col_a_link_2_url": "/collections/cold-plunges",
+            "col_a_link_3_label": "Portable",
+            "col_a_link_3_url": "/collections/cold-plunges"
+          }
+        },
+        {
+          "type": "mega_link",
+          "settings": {
+            "parent_menu": "2",
+            "label": "Hot Tubs",
+            "url": "/collections/hot-tubs"
+          }
+        },
+        {
+          "type": "mega_link",
+          "settings": {
+            "parent_menu": "2",
+            "label": "Ice Baths",
+            "url": "/collections/ice-baths"
+          }
+        },
+        {
+          "type": "nav_item",
+          "settings": {
+            "label": "Sauna Heaters",
+            "link": "/collections/sauna-heaters"
+          }
+        },
+        {
+          "type": "nav_item",
+          "settings": {
+            "label": "Supplies & Accessories",
+            "link": "/collections/supplies-accessories"
+          }
+        },
+        {
+          "type": "nav_item",
+          "settings": {
+            "label": "Professional Partners",
+            "link": "/pages/professional-partners"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

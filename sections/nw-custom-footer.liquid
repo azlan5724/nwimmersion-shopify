@@ -1,0 +1,1509 @@
+{% style %}
+  /* ============================================
+     NW CUSTOM FOOTER
+     ============================================ */
+  .nw-footer {
+    background: {{ section.settings.bg_color }};
+    padding: 40px 120px 0;
+    color: {{ section.settings.text_color }};
+    font-family: var(--font-body--family);
+  }
+
+  .nw-footer__container {
+    max-width: 1670px;
+    margin: 0 auto;
+  }
+
+  /* ── Top: Logo + Brand ── */
+  .nw-footer__top {
+    display: flex;
+    align-items: flex-start;
+    gap: 27px;
+    margin: 0 auto 30px auto;
+    max-width: 1670px;
+    justify-content: space-between;
+  }
+
+  .nw-footer__brand-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 27px;
+    max-width: 436px;
+  }
+
+  .nw-footer__logo {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  .nw-footer__brand-text {
+    padding-top: 8px;
+  }
+
+  .nw-footer__brand-text h3 {
+    font-family: var(--font-heading--family);
+    font-size: 24px;
+    font-weight: 700;
+    color: {{ section.settings.text_color }};
+    margin-bottom: 8px;
+  }
+
+  .nw-footer__brand-text p {
+    font-family: var(--font-body--family);
+    font-size: 14px;
+    font-weight: 400;
+    color: {{ section.settings.text_color }};
+  }
+
+  /* ── Divider ── */
+  .nw-footer__divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    margin: 0 auto 30px auto;
+    max-width: 1670px;
+  }
+
+  /* ── Primary Navigation (Single Row) ── */
+  .nw-footer__primary-nav {
+    display: flex;
+    gap: 100px;
+    align-items: center;
+    padding: 0px 30px 30px;
+    justify-content: space-between;
+    max-width: 1670px;
+    margin: 0 auto;
+  }
+
+  .nw-footer__primary-nav a {
+    font-family: var(--font-body--family);
+    font-size: 18px;
+    font-weight: 500;
+    color: #fcfcfc;
+    line-height: 28px;
+    transition: opacity 0.2s;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+
+  .nw-footer__primary-nav a:hover {
+    opacity: 0.7;
+  }
+
+  /* ── Category Navigation Grid ── */
+  .nw-footer__categories {
+    display: flex;
+    justify-content:space-between;
+    gap: 60px 40px;
+    padding: 40px 0;
+    max-width: 1670px;
+    margin: 0 auto;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .nw-footer__category {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .nw-footer__category-title {
+    font-family: var(--font-body--family);
+    font-size: 18px;
+    font-weight: 600;
+    color: #fcfcfc;
+    margin-bottom: 20px;
+    text-decoration: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nw-footer__category-title:hover {
+    opacity: 0.8;
+  }
+
+  .nw-footer__category-icon {
+    display: none;
+    transition: transform 0.3s ease;
+  }
+
+  .nw-footer__category-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-left: 0;
+  }
+
+  .nw-footer__category-links a {
+    font-family: var(--font-body--family);
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(252, 252, 252, 0.8);
+    line-height: 24px;
+    text-decoration: none;
+    transition: color 0.2s, padding-left 0.2s;
+  }
+
+  .nw-footer__category-links a:hover {
+    color: #fcfcfc;
+    padding-left: 6px;
+  }
+
+  /* ── Middle: Membership (left) + Contact (right) ── */
+  .nw-footer__middle {
+    display:flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    margin:30px 0px;
+  }
+
+  .nw-footer__membership {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nw-footer__membership .nw-footer__proud-member {
+    font-family: var(--font-heading--family);
+    font-size: 24px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .nw-footer__membership .nw-footer__bbb-badge {
+    width: 200px;
+    height: 80px;
+    object-fit: contain;
+    margin-bottom: 10px;
+    background: #fff;
+    padding: 8px;
+    border-radius: 4px;
+  }
+
+  .nw-footer__cert-btn {
+    font-family: var(--font-h3--family);
+    font-size: 16px;
+    font-weight: 400;
+    color: #fff;
+    text-decoration: underline;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    background: none;
+    border: none;
+    padding: 0;
+    display: inline;
+  }
+
+  .nw-footer__cert-btn:hover {
+    opacity: 0.7;
+    color: #fff;
+  }
+
+  /* ── Contact items ── */
+  .nw-footer__contact {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    justify-self: end;
+    align-items: flex-start;
+    max-width: 300px;
+  }
+
+  .nw-footer__contact-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .nw-footer__contact-icon {
+    width: 40px;
+    height: 40px;
+    background: {{ section.settings.accent_color }};
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .nw-footer__contact-icon--email {
+    background: transparent;
+  }
+
+  .nw-footer__contact-icon img {
+    width: 20px;
+    height: 20px;
+  }
+
+  .nw-footer__contact-icon--email img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .nw-footer__contact-item span,
+  .nw-footer__contact-item a {
+    font-family: var(--font-body--family);
+    font-size: 18px;
+    font-weight: 400;
+    color: #fcfcfc;
+    line-height: 28px;
+    text-decoration: none;
+  }
+
+  .nw-footer__contact-item a:hover {
+    opacity: 0.8;
+  }
+
+  /* ── Bottom bar ── */
+  .nw-footer__bottom {
+    background: {{ section.settings.bottom_bar_color }};
+    margin: 0 -120px;
+    padding: 30px 120px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .nw-footer__bottom p:first-child {
+    font-family: var(--font-body--family);
+    font-size: 16px;
+    font-weight: 500;
+    color: #fff;
+    line-height: 100%;
+    letter-spacing: 0%;
+    margin: 0;
+    justify-self: start;
+  }
+
+  .nw-footer__bottom p:nth-child(2) {
+    font-family: var(--font-h3--family);
+    font-size: 16px;
+    font-weight: 400;
+    color: #fff;
+    line-height: 100%;
+    letter-spacing: 0%;
+    margin: 0;
+    justify-self: center;
+  }
+
+  .nw-footer__bottom p:nth-child(2) a {
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .nw-footer__bottom p:nth-child(2) a:hover {
+    opacity: 0.7;
+    color: #fff !important;
+  }
+
+  .nw-footer__bottom-links {
+    display: flex;
+    gap: 0;
+    justify-self: end;
+    align-items:center;
+  }
+
+  .nw-footer__bottom-links a {
+    font-family: var(--font-body--family);
+    font-size: 16px;
+    font-weight: 500;
+    color: #fff;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .nw-footer__bottom-links a:hover {
+    opacity: 0.7;
+    color: #fff !important;
+  }
+
+  .nw-footer__bottom-separator {
+    margin: 0 5px;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  /* ============================================
+     RESPONSIVE: 1200px
+     ============================================ */
+  @media (max-width: 1200px) {
+    .nw-footer {
+      padding: 40px 60px 0;
+    }
+
+    .nw-footer__container {
+      max-width: none;
+    }
+
+    .nw-footer__bottom {
+      margin: 0 -60px;
+      padding: 24px 60px;
+    }
+
+    .nw-footer__primary-nav {
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+
+    .nw-footer__categories {
+      display:grid
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .nw-footer__middle {
+      gap: 60px;
+    }
+  }
+
+  /* ============================================
+     RESPONSIVE: 1024px — Tablet landscape  
+     ============================================ */
+  @media (max-width: 1024px) {
+    /* Top section adjustments */
+    .nw-footer__top {
+      gap: 30px;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .nw-footer__brand-container {
+      gap: 16px;
+    }
+
+    /* Primary navigation */
+    .nw-footer__primary-nav {
+      gap: 40px;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 0px 20px 30px;
+    }
+
+    /* Categories */
+    .nw-footer__categories {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px 24px;
+    }
+
+   
+
+    .nw-footer__contact {
+      align-items: center;
+    }
+
+    /* Bottom bar */
+    .nw-footer__bottom {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .nw-footer__bottom p:first-child,
+    .nw-footer__bottom p:nth-child(2) {
+      font-size: 14px;
+      justify-self: center;
+    }
+     .nw-footer__bottom p:nth-child(2) a {
+      color: #fff;
+      font-size: 14px;
+    } 
+
+    .nw-footer__bottom-links {
+      justify-self: center;
+    }
+
+    .nw-footer__bottom-links a {
+      font-size: 14px;
+    }
+  }
+
+  /* ============================================
+     RESPONSIVE: 768px — Mobile accordion
+     ============================================ */
+  @media (max-width: 768px) {
+    .nw-footer {
+      padding: 30px 20px 0;
+    }
+
+    .nw-footer__container {
+      max-width: none;
+    }
+
+    /* Top section - stack vertically */
+    .nw-footer__top {
+      flex-direction: column;
+      gap: 30px;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .nw-footer__brand-container {
+      flex-direction: column;
+      gap: 16px;
+      max-width: none;
+    }
+
+    .nw-footer__logo {
+      width: 80px;
+      height: 80px;
+    }
+
+    .nw-footer__brand-text {
+      padding-top: 0;
+      text-align: center;
+    }
+
+    
+
+    .nw-footer__brand-text p {
+      font-size: 13px;
+    }
+
+    /* Membership section - center aligned */
+    .nw-footer__membership {
+      align-items: center;
+      text-align: center;
+    }
+
+    
+
+   
+
+    .nw-footer__cert-btn {
+      font-size: 14px;
+    }
+
+    /* Primary navigation - 2x2 grid layout */
+    .nw-footer__primary-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: center;
+      padding: 0px 20px 30px;
+      justify-items: center;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    .nw-footer__primary-nav a {
+      font-size: 16px;
+    }
+
+    /* Categories - accordion layout */
+    .nw-footer__categories {
+      display: block;
+      grid-template-columns: none;
+      max-width: none;
+      margin: 0;
+      padding: 30px 0;
+      border-bottom: none;
+    }
+
+    .nw-footer__category {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 16px 0;
+    }
+
+    .nw-footer__category-title {
+      font-size: 16px;
+      margin-bottom: 0;
+      cursor: pointer;
+    }
+
+    .nw-footer__category-icon {
+      display: block;
+      width: 12px;
+      height: 7px;
+    }
+
+    .nw-footer__category-links {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, margin-top 0.3s ease;
+      margin-top: 0;
+    }
+
+    .nw-footer__category--expanded .nw-footer__category-links {
+      max-height: 300px;
+      margin-top: 16px;
+    }
+
+    .nw-footer__category--expanded .nw-footer__category-icon {
+      transform: rotate(180deg);
+    }
+
+    /* Middle section - vertical stack */
+    .nw-footer__middle {
+      flex-direction: column;
+      gap: 30px;
+      margin: 30px 0;
+      align-items: flex-start;
+    }
+
+    .nw-footer__contact {
+      max-width: none;
+      align-items: center;
+    }
+
+    .nw-footer__contact-item {
+      justify-content: center;
+    }
+
+    .nw-footer__contact-item span,
+    .nw-footer__contact-item a {
+      font-size: 16px;
+    }
+
+    /* Bottom bar - single column */
+    .nw-footer__bottom {
+      margin: 0 -20px;
+      padding: 20px 20px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .nw-footer__bottom p:first-child,
+    .nw-footer__bottom p:nth-child(2) {
+      font-size: 13px;
+      justify-self: center;
+    }
+
+    .nw-footer__bottom p:nth-child(2) a {
+      font-size: 13px;
+    }
+
+    .nw-footer__bottom-links {
+      justify-self: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .nw-footer__bottom-links a {
+      font-size: 13px;
+    }
+
+    .nw-footer__bottom-separator {
+      margin: 0 12px;
+      display: inline-block;
+    }
+  }
+
+  /* ============================================
+     RESPONSIVE: 480px — Mobile phones
+     ============================================ */
+  @media (max-width: 480px) {
+    .nw-footer {
+      padding: 20px 15px 0;
+    }
+
+    /* Logo and text sizing */
+    .nw-footer__logo {
+      width: 70px;
+      height: 70px;
+    }
+
+    
+
+    .nw-footer__brand-text p {
+      font-size: 12px;
+    }
+
+    /* Membership section */
+    
+
+   
+
+    .nw-footer__cert-btn {
+      font-size: 13px;
+    }
+
+    /* Navigation - maintain 2x2 grid */
+    .nw-footer__primary-nav {
+      padding: 0px 15px 25px;
+      gap: 15px;
+      max-width: 320px;
+    }
+
+    .nw-footer__primary-nav a {
+      font-size: 14px;
+    }
+
+    /* Categories */
+    .nw-footer__category-title {
+      font-size: 14px;
+    }
+
+    .nw-footer__category-links a {
+      font-size: 13px;
+    }
+
+    /* Contact items */
+    .nw-footer__contact-item span,
+    .nw-footer__contact-item a {
+      font-size: 14px;
+      line-height: 24px;
+    }
+
+    .nw-footer__contact-icon {
+      width: 35px;
+      height: 35px;
+    }
+
+    .nw-footer__contact-icon img {
+      width: 18px;
+      height: 18px;
+    }
+
+    .nw-footer__contact-icon--email img {
+      width: 35px;
+      height: 35px;
+    }
+
+    /* Bottom bar */
+    .nw-footer__bottom {
+      padding: 15px 15px;
+      margin: 0 -15px;
+      gap: 10px;
+    }
+
+    .nw-footer__bottom p:first-child,
+    .nw-footer__bottom p:nth-child(2) {
+      font-size: 11px;
+      line-height: 150%;
+    }
+    
+    
+    .nw-footer__bottom p:nth-child(2) a {
+      font-size: 11px;
+    }
+
+    .nw-footer__bottom-links a {
+      font-size: 11px;
+    }
+
+    .nw-footer__bottom-separator {
+      margin: 0 8px;
+    }
+  }
+{% endstyle %}
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Mobile accordion functionality for footer categories
+    const categoryTitles = document.querySelectorAll('.nw-footer__category-title');
+    
+    categoryTitles.forEach(title => {
+      title.addEventListener('click', function(e) {
+        // Only enable accordion on mobile (768px and below)
+        if (window.innerWidth <= 768) {
+          e.preventDefault();
+          const category = this.closest('.nw-footer__category');
+          category.classList.toggle('nw-footer__category--expanded');
+        }
+      });
+    });
+
+    // Handle window resizing (remove expanded states when switching to desktop)
+    window.addEventListener('resize', function() {
+      if (window.innerWidth > 768) {
+        document.querySelectorAll('.nw-footer__category').forEach(category => {
+          category.classList.remove('nw-footer__category--expanded');
+        });
+      }
+    });
+  });
+</script>
+
+<footer class="nw-footer">
+  <div class="nw-footer__container">
+    <!-- ══ Top: Logo + Brand Text ══ -->
+    <div class="nw-footer__top">
+      <div class="nw-footer__brand-container">
+        {% if section.settings.logo != blank %}
+          <img
+            class="nw-footer__logo"
+            src="{{ section.settings.logo | image_url: width: 240 }}"
+            alt="{{ shop.name }}"
+            width="120"
+            height="120"
+            loading="lazy"
+          >
+        {% else %}
+          <img
+            class="nw-footer__logo"
+            src="https://www.figma.com/api/mcp/asset/3cf3d791-7eb3-4f05-a480-c59c2ecb6c99"
+            alt="{{ shop.name }}"
+            width="120"
+            height="120"
+            loading="lazy"
+          >
+        {% endif %}
+
+        <div class="nw-footer__brand-text">
+          <h3>{{ section.settings.brand_name }}</h3>
+          <p>{{ section.settings.brand_description }}</p>
+        </div>
+      </div>
+      <!-- Membership -->
+    <div class="nw-footer__membership">
+      <p class="nw-footer__proud-member">{{ section.settings.membership_heading }}</p>
+
+      {% if section.settings.badge_image != blank %}
+        <img
+          class="nw-footer__bbb-badge"
+          src="{{ section.settings.badge_image | image_url: width: 400 }}"
+          alt="{{ section.settings.membership_heading }}"
+          width="200"
+          height="80"
+          loading="lazy"
+        >
+      {% else %}
+        <img
+          class="nw-footer__bbb-badge"
+          src="https://www.figma.com/api/mcp/asset/89dc5993-37f5-4137-8cfb-75d6247dfb44"
+          alt="{{ section.settings.membership_heading }}"
+          width="200"
+          height="80"
+          loading="lazy"
+        >
+      {% endif %}
+
+      {% if section.settings.cert_btn_text != blank %}
+        <a href="{{ section.settings.cert_btn_link }}" target="_blank" class="nw-footer__cert-btn">
+          {{ section.settings.cert_btn_text }}
+        </a>
+      {% endif %}
+    </div>
+    </div>
+
+  <!-- ══ Divider ══ -->
+  <div class="nw-footer__divider"></div>
+
+  <!-- ══ Primary Navigation (Single row) ══ -->
+  <nav class="nw-footer__primary-nav">
+    {% for block in section.blocks %}
+      {% if block.type == 'nav_link' %}
+        {% assign block_id = block.id | default: '' %}
+        {% if block_id contains 'primary_nav' or block.settings.is_primary == true %}
+          <a href="{{ block.settings.link | default: '#' }}" {{ block.shopify_attributes }}>
+            {{ block.settings.label }}
+          </a>
+        {% endif %}
+      {% endif %}
+    {% endfor %}
+  </nav>
+
+  <!-- ══ Divider ══ -->
+  <div class="nw-footer__divider"></div>
+
+  <!-- ══ Category Navigation Grid ══ -->
+  <div class="nw-footer__categories">
+    {% for block in section.blocks %}
+      {% if block.type == 'nav_category' %}
+        <div class="nw-footer__category" {{ block.shopify_attributes }}>
+          <div class="nw-footer__category-title">
+            {{ block.settings.category_title }}
+            <svg class="nw-footer__category-icon" width="12" height="7" viewBox="0 0 12 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 1L6 6L11 1" stroke="#fcfcfc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="nw-footer__category-links">
+            {% for subblock in section.blocks %}
+              {% if subblock.type == 'nav_sublink' and subblock.settings.parent_category == block.id %}
+                <a href="{{ subblock.settings.link | default: '#' }}" {{ subblock.shopify_attributes }}>
+                  {{ subblock.settings.label }}
+                </a>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+  
+
+  <!-- ══ Middle: Membership (left) + Contact (right) ══ -->
+  <div class="nw-footer__middle">
+    
+
+    <!-- Contact -->
+      {% for block in section.blocks %}
+        {% if block.type == 'contact_item' %}
+          <div class="nw-footer__contact-item" {{ block.shopify_attributes }}>
+            <div class="nw-footer__contact-icon {% if block.settings.icon_transparent %}nw-footer__contact-icon--email{% endif %}">
+              {% if block.settings.icon != blank %}
+                <img
+                  src="{{ block.settings.icon | image_url: width: 80 }}"
+                  alt="{{ block.settings.text }}"
+                  width="20"
+                  height="20"
+                  loading="lazy"
+                >
+              {% endif %}
+            </div>
+            {% if block.settings.link != blank %}
+              <a href="{{ block.settings.link }}" style="font-family:var(--font-body--family);font-size:18px;font-weight:400;color:#fcfcfc;line-height:28px;text-decoration:none;">
+                {{ block.settings.text }}
+              </a>
+            {% else %}
+              <span>{{ block.settings.text }}</span>
+            {% endif %}
+          </div>
+        {% endif %}
+      {% endfor %}
+  </div>
+
+  <!-- ══ Bottom bar ══ -->
+  <div class="nw-footer__bottom">
+    <p>&copy; {{ 'now' | date: '%Y' }} {{ section.settings.copyright_text }}</p>
+    {% if section.settings.credit_text != blank %}
+ <p>
+        {{ section.settings.credit_text }}
+        {% if section.settings.credit_link != blank and section.settings.credit_link_text != blank %}
+          <a href="{{ section.settings.credit_link }}" target="_blank" rel="noopener">{{ section.settings.credit_link_text }}</a>
+        {% endif %}
+      </p>    {% endif %}
+    <div class="nw-footer__bottom-links">
+      {% liquid
+        assign has_bottom_link = false
+      %}
+
+      {% if section.settings.terms_link != blank %}
+        {% if has_bottom_link %}
+          <span class="nw-footer__bottom-separator">|</span>
+        {% endif %}
+        <a href="{{ section.settings.terms_link }}">{{ section.settings.terms_text }}</a>
+        {% assign has_bottom_link = true %}
+      {% endif %}
+
+      {% if section.settings.privacy_link != blank %}
+        {% if has_bottom_link %}
+          <span class="nw-footer__bottom-separator">|</span>
+        {% endif %}
+        <a href="{{ section.settings.privacy_link }}">{{ section.settings.privacy_text }}</a>
+        {% assign has_bottom_link = true %}
+      {% endif %}
+
+      {% if section.settings.return_link != blank %}
+        {% if has_bottom_link %}
+          <span class="nw-footer__bottom-separator">|</span>
+        {% endif %}
+        <a href="{{ section.settings.return_link }}">{{ section.settings.return_text }}</a>
+        {% assign has_bottom_link = true %}
+      {% endif %}
+
+      {% if section.settings.shipping_link != blank %}
+        {% if has_bottom_link %}
+          <span class="nw-footer__bottom-separator">|</span>
+        {% endif %}
+        <a href="{{ section.settings.shipping_link }}">{{ section.settings.shipping_text }}</a>
+      {% endif %}
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "NW Custom Footer",
+  "tag": "section",
+  "class": "nw-custom-footer-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Brand"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Footer logo"
+    },
+    {
+      "type": "text",
+      "id": "brand_name",
+      "label": "Brand name",
+      "default": "NW Immersion Co"
+    },
+    {
+      "type": "textarea",
+      "id": "brand_description",
+      "label": "Brand description",
+      "default": "Handcrafted saunas and cold plunges built in Vancouver, Washington for wellness, relaxation, and a lifetime of use."
+    },
+    {
+      "type": "header",
+      "content": "Membership / Badge"
+    },
+    {
+      "type": "text",
+      "id": "membership_heading",
+      "label": "Membership heading",
+      "default": "Proud Member of"
+    },
+    {
+      "type": "image_picker",
+      "id": "badge_image",
+      "label": "Badge image (e.g. BBB)"
+    },
+    {
+      "type": "text",
+      "id": "cert_btn_text",
+      "label": "Certificate button text",
+      "default": "View Certificate"
+    },
+    {
+      "type": "url",
+      "id": "cert_btn_link",
+      "label": "Certificate button link"
+    },
+    {
+      "type": "header",
+      "content": "Bottom Bar"
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "Copyright text",
+      "default": "NW Immersion Co. All Rights Reserved"
+    },
+    {
+      "type": "text",
+      "id": "credit_text",
+       "label": "Credit prefix text",
+      "default": "Design by"
+    },
+    {
+      "type": "text",
+      "id": "credit_link_text",
+      "label": "Credit link text",
+      "default": "Couve Creative"
+    },
+    {
+      "type": "url",
+      "id": "credit_link",
+      "label": "Credit link URL"
+    },
+    {
+      "type": "text",
+      "id": "terms_text",
+      "label": "Terms link text",
+      "default": "Terms & Conditions"
+    },
+    {
+      "type": "url",
+      "id": "terms_link",
+      "label": "Terms link URL"
+    },
+    {
+      "type": "text",
+      "id": "privacy_text",
+      "label": "Privacy link text",
+      "default": "Privacy Policy"
+    },
+    {
+      "type": "url",
+      "id": "privacy_link",
+      "label": "Privacy link URL"
+    },
+    {
+      "type": "text",
+      "id": "return_text",
+      "label": "Return Policy link text",
+      "default": "Return Policy"
+    },
+    {
+      "type": "url",
+      "id": "return_link",
+      "label": "Return Policy link URL"
+    },
+    {
+      "type": "text",
+      "id": "shipping_text",
+      "label": "Shipping Policy link text",
+      "default": "Shipping Policy"
+    },
+    {
+      "type": "url",
+      "id": "shipping_link",
+      "label": "Shipping Policy link URL"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Footer background",
+      "default": "#201e1f"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#FCFCFC"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent color (buttons & icons)",
+      "default": "#546659"
+    },
+    {
+      "type": "color",
+      "id": "bottom_bar_color",
+      "label": "Bottom bar background",
+      "default": "#191919"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "nav_link",
+      "name": "Nav Link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Link"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "URL"
+        },
+        {
+          "type": "checkbox",
+          "id": "is_primary",
+          "label": "Primary Navigation",
+          "info": "Show in primary navigation row",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "nav_category",
+      "name": "Navigation Category",
+      "settings": [
+        {
+          "type": "text",
+          "id": "category_title",
+          "label": "Category Title",
+          "default": "Category"
+        }
+      ]
+    },
+    {
+      "type": "nav_sublink",
+      "name": "Navigation Sub-link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "parent_category",
+          "label": "Parent Category ID",
+          "info": "Must match the block ID of the parent category"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Sub-link"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "URL"
+        }
+      ]
+    },
+    {
+      "type": "nav_link_arrow",
+      "name": "Nav Link with Arrow",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Link"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "URL"
+        }
+      ]
+    },
+    {
+      "type": "contact_item",
+      "name": "Contact Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon image"
+        },
+        {
+          "type": "checkbox",
+          "id": "icon_transparent",
+          "label": "Transparent icon background (for email)",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Contact info"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link (optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "NW Custom Footer",
+      "blocks": [
+        {
+          "type": "nav_link",
+          "settings": {
+            "label": "Company Info",
+            "link": "#",
+            "is_primary": true
+          }
+        },
+        {
+          "type": "nav_link",
+          "settings": {
+            "label": "Inspiration",
+            "link": "#",
+            "is_primary": true
+          }
+        },
+        {
+          "type": "nav_link",
+          "settings": {
+            "label": "Articles",
+            "link": "#",
+            "is_primary": true
+          }
+        },
+        {
+          "type": "nav_link",
+          "settings": {
+            "label": "Contact Us",
+            "link": "#",
+            "is_primary": true
+          }
+        },
+        {
+          "type": "nav_category",
+          "id": "saunas",
+          "static": true,
+          "settings": {
+            "category_title": "Saunas"
+          }
+        },
+        {
+          "type": "nav_sublink",
+          "settings": {
+            "parent_category": "saunas",
+            "label": "Indoor",
+            "link": "#"
+          }
+        },
+        {
+          "type": "nav_sublink",
+          "settings": {
+            "parent_category": "saunas",
+            "label": "Outdoor",
+            "link": "#"
+          }
+        },
+        {
+          "type": "nav_sublink",
+          "settings": {
+            "parent_category": "saunas",
+            "label": "Infrared",
+            "link": "#"
+          }
+        },
+        {
+          "type": "nav_sublink",
+          "settings": {
+            "parent_category": "saunas",
+            "label": "Signature Saunas",
+            "link": "#"
+          }
+        },
+        {
+          "type": "nav_sublink",
+          "settings": {
+            "parent_category": "saunas",
+            "label": "Benefits of saunas",
+            "link": "#"
+          }
+        },
+        {
+          "type": "nav_sublink",
+          "settings": {
+            "parent_category": "saunas",
+            "label": "Shop All Saunas",
+            "link": "#"
+          }
+        },
+        {
+          "type": "nav_category",
+          "id": "plunges_tubs",
+          "static": true,
+          "settings": {
+            "category_title": "Plunges & Tubs"
+          }
+        },
+        {
+          "type": "nav_sublink",
+          "settings": {
+            "parent_category": "plunges_tubs",
+            "label": "All in one Tubs",
+            "link": "#"
+          }
+        },
+        {
+          "type": "nav_sublink",
+          "settings": {
+            "parent_category": "plunges_tubs",
+            "label": "Cold Plunge Tubs",
+            "link": "#"
+          }
+        },
+        {
+          "type": "nav_sublink",
+          "settings": {
+            "parent_category": "plunges_tubs",
+            "label": "Hot Tubs",
+            "link": "#"
+          }
+        },
+        {
+          "type": "nav_sublink",
+          "settings": {
+            "parent_category": "plunges_tubs",
+            "label": "Chillers",
+            "link": "#"
+          }
+        },
+        {
+          "type": "nav_sublink",
+          "settings": {
+            "parent_category": "plunges_tubs",
+            "label": "Outdoor Showers",
+            "link": "#"
+          }
+        },
+        {
+          "type": "nav_sublink",
+          "settings": {
+            "parent_category": "plunges_tubs",
+            "label": "Plunge Accessories",
+            "link": "#"
+          }
+        },
+        {
+          "type": "nav_sublink",
+          "settings": {
+            "parent_category": "plunges_tubs",
+            "label": "Benefits Of Cold Plunge",
+            "link": "#"
+          }
+        },
+        {
+          "type": "nav_sublink",
+          "settings": {
+            "parent_category": "plunges_tubs",
+            "label": "Shop All Plunges & Tubs",
+            "link": "#"
+          }
+        },
+        {
+          "type": "nav_category",
+          "id": "sauna_heaters",
+          "static": true,
+          "settings": {
+            "category_title": "Sauna Heaters"
+          }
+        },
+        {
+          "type": "nav_sublink",
+          "settings": {
+            "parent_category": "sauna_heaters",
+            "label": "Electric",
+            "link": "#"
+          }
+        },
+        {
+          "type": "nav_sublink",
+          "settings": {
+            "parent_category": "sauna_heaters",
+            "label": "Wood",
+            "link": "#"
+          }
+        },
+        {
+          "type": "nav_sublink",
+          "settings": {
+            "parent_category": "sauna_heaters",
+            "label": "Parts & Accessories",
+            "link": "#"
+          }
+        },
+        {
+          "type": "nav_sublink",
+          "settings": {
+            "parent_category": "sauna_heaters",
+            "label": "Heater Size Calculator",
+            "link": "#"
+          }
+        },
+        {
+          "type": "nav_sublink",
+          "settings": {
+            "parent_category": "sauna_heaters",
+            "label": "Shop All Sauna Heaters",
+            "link": "#"
+          }
+        },
+        {
+          "type": "nav_category",
+          "id": "supplies_accessories",
+          "static": true,
+          "settings": {
+            "category_title": "Supplies & Accessories"
+          }
+        },
+        {
+          "type": "nav_sublink",
+          "settings": {
+            "parent_category": "supplies_accessories",
+            "label": "Building Materials",
+            "link": "#"
+          }
+        },
+        {
+          "type": "nav_sublink",
+          "settings": {
+            "parent_category": "supplies_accessories",
+            "label": "Accessories",
+            "link": "#"
+          }
+        },
+        {
+          "type": "nav_sublink",
+          "settings": {
+            "parent_category": "supplies_accessories",
+            "label": "Plunge Components",
+            "link": "#"
+          }
+        },
+        {
+          "type": "nav_sublink",
+          "settings": {
+            "parent_category": "supplies_accessories",
+            "label": "Care & Maintenance",
+            "link": "#"
+          }
+        },
+        {
+          "type": "nav_sublink",
+          "settings": {
+            "parent_category": "supplies_accessories",
+            "label": "Sauna Textiles",
+            "link": "#"
+          }
+        },
+        {
+          "type": "nav_sublink",
+          "settings": {
+            "parent_category": "supplies_accessories",
+            "label": "Shop All Supplies & Accessories",
+            "link": "#"
+          }
+        },
+        {
+          "type": "nav_category",
+          "id": "commercial",
+          "static": true,
+          "settings": {
+            "category_title": "Commercial"
+          }
+        },
+        {
+          "type": "nav_sublink",
+          "settings": {
+            "parent_category": "commercial",
+            "label": "For Contractors",
+            "link": "#"
+          }
+        },
+        {
+          "type": "nav_sublink",
+          "settings": {
+            "parent_category": "commercial",
+            "label": "For Gyms and Wellness Studios",
+            "link": "#"
+          }
+        },
+        {
+          "type": "nav_sublink",
+          "settings": {
+            "parent_category": "commercial",
+            "label": "Affiliate Program",
+            "link": "#"
+          }
+        },
+        {
+          "type": "contact_item",
+          "settings": {
+            "text": "License #: NWIMMIC751C4",
+            "icon_transparent": false,
+            "link": ""
+          }
+        },
+        {
+          "type": "contact_item",
+          "settings": {
+            "text": "(360) 667-8778",
+            "icon_transparent": false,
+            "link": "tel:3606678778"
+          }
+        },
+        {
+          "type": "contact_item",
+          "settings": {
+            "text": "info@nwimmersion.com",
+            "icon_transparent": true,
+            "link": "mailto:info@nwimmersion.com"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

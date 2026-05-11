@@ -1,0 +1,1112 @@
+<!-- Loowit Way Feature Section -->
+<section class="loowit-way-section" 
+         style="">
+  
+  <!-- Main Content Container -->
+  <div class="loowit-container">
+    
+    <!-- Main Heading -->
+    {% if section.settings.main_heading != blank %}
+      <h2 class="main-heading">{{ section.settings.main_heading }}</h2>
+    {% endif %}
+
+    <!-- Main Description -->
+    {% if section.settings.main_description != blank %}
+      <p class="loowit-main-description">{{ section.settings.main_description }}</p>
+    {% endif %}
+
+    <!-- Two Column Layout -->
+    <div class="loowit-layout">
+      
+      {% if section.settings.image_position == 'left' %}
+        <!-- Image Column First (Left) -->
+        <div class="image-column">
+          {% if section.settings.media_type == 'video' and section.settings.video != blank %}
+            <!-- Video Display -->
+            <video class="loowit-media loowit-video" 
+                   {% if section.settings.video_autoplay %}autoplay{% endif %}
+                   {% if section.settings.video_loop %}loop{% endif %}
+                   {% if section.settings.video_muted %}muted{% endif %}
+                   {% if section.settings.video_controls %}controls{% endif %}
+                   playsinline
+                   preload="metadata">
+              {% for source in section.settings.video.sources %}
+                <source src="{{ source.url }}" type="{{ source.mime_type }}">
+              {% endfor %}
+              <!-- Fallback text -->
+              <p>Your browser doesn't support HTML5 video.</p>
+            </video>
+          {% elsif section.settings.media_type == 'image' and section.settings.image != blank %}
+            <!-- Image Display -->
+            {% assign alt_text = section.settings.image_alt_text | default: section.settings.main_heading %}
+            <img src="{{ section.settings.image | img_url: 'master' }}" 
+                 alt="{{ alt_text }}" 
+                 class="loowit-media loowit-image"
+                 loading="lazy"
+                 width="{{ section.settings.image.width }}"
+                 height="{{ section.settings.image.height }}">
+          {% else %}
+            <!-- Media Placeholder for Theme Editor -->
+            <div class="placeholder-media">
+              <svg width="100%" height="400" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="400" height="300" fill="#f5f5f5"/>
+                <text x="200" y="140" text-anchor="middle" fill="#999">Media Placeholder</text>
+                <text x="200" y="160" text-anchor="middle" fill="#999" font-size="12">(Image or Video)</text>
+              </svg>
+            </div>
+          {% endif %}
+        </div>
+
+        <!-- Content Column Second (Right) -->
+        <div class="content-column">
+          
+          <!-- Dynamic Feature Blocks -->
+          {% if section.blocks.size > 0 %}
+            {% assign feature_blocks = section.blocks | where: 'type', 'feature' %}
+            {% assign card_blocks = section.blocks | where: 'type', 'card' %}
+            
+            <!-- Feature Blocks -->
+            {% if feature_blocks.size > 0 %}
+              {% for block in feature_blocks %}
+                <div class="feature-block" {{ block.shopify_attributes }}>
+                  {% if block.settings.feature_title != blank %}
+                    <h3 class="feature-title">{{ block.settings.feature_title }}</h3>
+                  {% endif %}
+                  {% if block.settings.feature_description != blank %}
+                    <p class="feature-description">{{ block.settings.feature_description }}</p>
+                  {% endif %}
+                </div>
+              {% endfor %}
+            {% endif %}
+            
+            <!-- Card Blocks -->
+            {% if card_blocks.size > 0 %}
+              <div class="cards-grid">
+                {% for block in card_blocks %}
+                  <div class="card-block" {{ block.shopify_attributes }}>
+                    {% if block.settings.card_image != blank %}
+                      <div class="card-image">
+                        <img src="{{ block.settings.card_image | img_url: '400x300' }}" 
+                             alt="{{ block.settings.card_image_alt | default: block.settings.card_title }}" 
+                             loading="lazy">
+                      </div>
+                    {% endif %}
+                    <div class="card-content">
+                      {% if block.settings.card_title != blank %}
+                        <h4 class="card-title">{{ block.settings.card_title }}</h4>
+                      {% endif %}
+                      {% if block.settings.card_description != blank %}
+                        <p class="card-description">{{ block.settings.card_description }}</p>
+                      {% endif %}
+                      {% if block.settings.card_button_text != blank and block.settings.card_button_url != blank %}
+                        <a href="{{ block.settings.card_button_url }}" class="card-button">
+                          {{ block.settings.card_button_text }}
+                        </a>
+                      {% endif %}
+                    </div>
+                  </div>
+                {% endfor %}
+              </div>
+            {% endif %}
+          {% endif %}
+
+          <!-- Call to Action Button -->
+          {% if section.settings.button_text != blank and section.settings.button_url != blank %}
+            <a href="{{ section.settings.button_url }}" 
+               class="custom-btn medium"
+               style="
+                 background-color: {{ section.settings.button_background_color }};
+                 color: {{ section.settings.button_text_color }};
+                 border-color: {{ section.settings.button_background_color }};
+               ">
+              {{ section.settings.button_text }}
+            </a>
+          {% endif %}
+          
+        </div>
+      {% else %}
+        <!-- Content Column First (Left) -->
+        <div class="content-column">
+          
+          <!-- Dynamic Feature Blocks -->
+          {% if section.blocks.size > 0 %}
+            {% assign feature_blocks = section.blocks | where: 'type', 'feature' %}
+            {% assign card_blocks = section.blocks | where: 'type', 'card' %}
+            
+            <!-- Feature Blocks -->
+            {% if feature_blocks.size > 0 %}
+              {% for block in feature_blocks %}
+                <div class="feature-block" {{ block.shopify_attributes }}>
+                  {% if block.settings.feature_title != blank %}
+                    <h3 class="feature-title">{{ block.settings.feature_title }}</h3>
+                  {% endif %}
+                  {% if block.settings.feature_description != blank %}
+                    <p class="feature-description">{{ block.settings.feature_description }}</p>
+                  {% endif %}
+                </div>
+              {% endfor %}
+            {% endif %}
+            
+            <!-- Card Blocks -->
+            {% if card_blocks.size > 0 %}
+              <div class="cards-grid">
+                {% for block in card_blocks %}
+                  <div class="card-block" {{ block.shopify_attributes }}>
+                    {% if block.settings.card_image != blank %}
+                      <div class="card-image">
+                        <img src="{{ block.settings.card_image | img_url: '400x300' }}" 
+                             alt="{{ block.settings.card_image_alt | default: block.settings.card_title }}" 
+                             loading="lazy">
+                      </div>
+                    {% endif %}
+                    <div class="card-content">
+                      {% if block.settings.card_title != blank %}
+                        <h4 class="card-title">{{ block.settings.card_title }}</h4>
+                      {% endif %}
+                      {% if block.settings.card_description != blank %}
+                        <p class="card-description">{{ block.settings.card_description }}</p>
+                      {% endif %}
+                      {% if block.settings.card_button_text != blank and block.settings.card_button_url != blank %}
+                        <a href="{{ block.settings.card_button_url }}" class="card-button">
+                          {{ block.settings.card_button_text }}
+                        </a>
+                      {% endif %}
+                    </div>
+                  </div>
+                {% endfor %}
+              </div>
+            {% endif %}
+          {% endif %}
+
+          <!-- Call to Action Button -->
+          {% if section.settings.button_text != blank and section.settings.button_url != blank %}
+            <a href="{{ section.settings.button_url }}" 
+               class="custom-btn medium"
+               style="
+                 background-color: {{ section.settings.button_background_color }};
+                 color: {{ section.settings.button_text_color }};
+                 border-color: {{ section.settings.button_background_color }};
+               ">
+              {{ section.settings.button_text }}
+            </a>
+          {% endif %}
+          
+        </div>
+
+        <!-- Image Column Second (Right) -->
+        <div class="image-column">
+          {% if section.settings.media_type == 'video' and section.settings.video != blank %}
+            <!-- Video Display -->
+            <video class="loowit-media loowit-video" 
+                   {% if section.settings.video_autoplay %}autoplay{% endif %}
+                   {% if section.settings.video_loop %}loop{% endif %}
+                   {% if section.settings.video_muted %}muted{% endif %}
+                   {% if section.settings.video_controls %}controls{% endif %}
+                   playsinline
+                   preload="metadata">
+              {% for source in section.settings.video.sources %}
+                <source src="{{ source.url }}" type="{{ source.mime_type }}">
+              {% endfor %}
+              <!-- Fallback text -->
+              <p>Your browser doesn't support HTML5 video.</p>
+            </video>
+          {% elsif section.settings.media_type == 'image' and section.settings.image != blank %}
+            <!-- Image Display -->
+            {% assign alt_text = section.settings.image_alt_text | default: section.settings.main_heading %}
+            <img src="{{ section.settings.image | img_url: 'master' }}" 
+                 alt="{{ alt_text }}" 
+                 class="loowit-media loowit-image"
+                 loading="lazy"
+                 width="{{ section.settings.image.width }}"
+                 height="{{ section.settings.image.height }}">
+          {% else %}
+            <!-- Media Placeholder for Theme Editor -->
+            <div class="placeholder-media">
+              <svg width="100%" height="400" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="400" height="300" fill="#f5f5f5"/>
+                <text x="200" y="140" text-anchor="middle" fill="#999">Media Placeholder</text>
+                <text x="200" y="160" text-anchor="middle" fill="#999" font-size="12">(Image or Video)</text>
+              </svg>
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
+      
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Import Google Fonts */
+  @import url('https://fonts.googleapis.com/css2?family=Quando&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+  /* Section Styles */
+  .loowit-way-section {
+    font-family: var(--font-paragraph--family);
+    color: {{ section.settings.text_color | default: 'rgb(37, 34, 32)' }};
+    max-width: {{ section.settings.max_width | default: 1670 }}px;
+        margin: 100px auto 0px;
+    padding-left: {{ section.settings.padding_horizontal | default: 50 }}px;
+    padding-right: {{ section.settings.padding_horizontal | default: 50 }}px;
+  }
+
+  .loowit-container {
+    width: 100%;
+  }
+
+  /* Typography */
+  .main-heading {
+    font-family: sans-serif;
+    font-size: {{ section.settings.main_heading_size | default: 40 }}px;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 30px;
+    color: {{ section.settings.heading_color | default: 'rgb(37, 34, 32)' }};
+  }
+
+  .loowit-main-description {
+    font-family: var(--font-paragraph--family);
+    font-size: {{ section.settings.text_size | default: 18 }}px;
+    font-weight: 400;
+    line-height: 1.56;
+    margin-bottom: 30px;
+    color: {{ section.settings.text_color | default: 'rgb(37, 34, 32)' }};
+  }
+
+  .feature-title {
+    font-family: var(--font-h3--family);
+    font-size: {{ section.settings.feature_title_size | default: 24 }}px;
+    font-weight: 600;
+    line-height: 1.17;
+    margin-bottom: 20px;
+    color: {{ section.settings.heading_color | default: 'rgb(37, 34, 32)' }};
+  }
+
+  .feature-description {
+    font-family: var(--font-paragraph--family);
+    font-size: {{ section.settings.text_size | default: 18 }}px;
+    font-weight: 400;
+    line-height: 1.56;
+    margin-bottom: 45px;
+    color: {{ section.settings.text_color | default: 'rgb(37, 34, 32)' }};
+  }
+
+  /* Layout */
+  .loowit-layout {
+    display: flex;
+    gap: {{ section.settings.column_gap | default: 70 }}px;
+    margin-top: 50px;
+  }
+
+  .content-column,
+  .image-column {
+    flex: 1 1 50%;
+  }
+
+  .feature-block {
+    margin-bottom: {{ section.settings.feature_spacing | default: 0 }}px;
+  }
+
+  /* Button Styles */
+  .custom-btn {
+    width: fit-content;
+    background: {{ section.settings.button_background_color | default: '#546659' }};
+    color: {{ section.settings.button_text_color | default: 'white' }};
+    border-radius: {{ section.settings.button_border_radius | default: 20 }}px;
+    text-decoration: none;
+    font-family: var(--button-font-family-primary);
+    font-weight: 700;
+    font-size: {{ section.settings.button_text_size | default: 18 }}px;
+    transition: 0.3s ease;
+    display: inline-block;
+    border: 1px solid {{ section.settings.button_background_color | default: '#546659' }};
+    line-height: 1.4;
+    padding: {{ section.settings.button_padding_vertical | default: 15 }}px {{ section.settings.button_padding_horizontal | default: 35 }}px;
+    margin-top: {{ section.settings.button_margin_top | default: 0 }}px;
+    text-align: center;
+    white-space: nowrap;
+    cursor: pointer;
+    vertical-align: middle;
+    box-sizing: border-box;
+  }
+
+  .custom-btn:hover {
+    background: {{ section.settings.button_hover_background | default: '#ffffff' }};
+    color: {{ section.settings.button_hover_text_color | default: '#546659' }};
+    border-color: {{ section.settings.button_background_color | default: '#546659' }};
+  }
+
+  /* Media Styles (Image & Video) */
+  .loowit-media {
+    width: 100%;
+    height: 100%;
+    border-radius: {{ section.settings.image_border_radius | default: 18 }}px;
+    max-height: {{ section.settings.image_max_height | default: 600 }}px;
+  }
+
+  .loowit-image {
+    object-fit: cover;
+  }
+
+  .loowit-video {
+    object-fit: cover;
+    background-color: #000;
+  }
+
+  .placeholder-media svg {
+    border-radius: {{ section.settings.image_border_radius | default: 18 }}px;
+  }
+
+  /* Cards Grid Styles */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: {{ section.settings.card_gap | default: 20 }}px;
+    margin-top: 30px;
+  }
+
+  .card-block {
+    background: {{ section.settings.card_background | default: '#F5F1E8' }};
+    border-radius: {{ section.settings.card_border_radius | default: 8 }}px;
+    padding: {{ section.settings.card_padding | default: 24 }}px;
+    border: 1px solid {{ section.settings.card_border_color | default: 'rgba(0,0,0,0.08)' }};
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .card-block:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+  .card-image {
+    width: 100%;
+    height: {{ section.settings.card_image_height | default: 180 }}px;
+    overflow: hidden;
+    border-radius: {{ section.settings.card_border_radius | default: 8 }}px;
+    margin-bottom: 16px;
+  }
+
+  .card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  .card-block:hover .card-image img {
+    transform: scale(1.05);
+  }
+
+  .card-content {
+    /* No additional padding needed since card-block has padding */
+  }
+
+  .card-title {
+    font-family: sans-serif;
+    font-size: {{ section.settings.card_title_size | default: 18 }}px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 12px;
+    color: {{ section.settings.heading_color | default: 'rgb(37, 34, 32)' }};
+  }
+
+  .card-description {
+    font-family: var(--font-paragraph--family);
+    font-size: {{ section.settings.card_text_size | default: 15 }}px;
+    font-weight: 400;
+    line-height: 1.5;
+    margin-bottom: 16px;
+    color: {{ section.settings.text_color | default: 'rgb(37, 34, 32)' }};
+  }
+
+  .card-button {
+    display: inline-block;
+    background: {{ section.settings.card_button_background | default: '#546659' }};
+    color: {{ section.settings.card_button_text_color | default: '#ffffff' }};
+    padding: {{ section.settings.card_button_padding_vertical | default: 8 }}px {{ section.settings.card_button_padding_horizontal | default: 16 }}px;
+    border-radius: {{ section.settings.card_button_border_radius | default: 4 }}px;
+    text-decoration: none;
+    font-family: var(--button-font-family-primary);
+    font-size: {{ section.settings.card_button_text_size | default: 13 }}px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: 1px solid {{ section.settings.card_button_background | default: '#546659' }};
+  }
+
+  .card-button:hover {
+    background: {{ section.settings.card_button_hover_background | default: '#ffffff' }};
+    color: {{ section.settings.card_button_hover_text_color | default: '#546659' }};
+    border-color: {{ section.settings.card_button_background | default: '#546659' }};
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .cards-grid {
+      grid-template-columns: 1fr;
+      gap: {{ section.settings.card_gap | default: 20 | minus: 5 }}px;
+    }
+    
+    .card-title {
+      font-size: {{ section.settings.card_title_size | default: 18 | minus: 2 }}px;
+    }
+    
+    .card-description {
+      font-size: {{ section.settings.card_text_size | default: 15 | minus: 1 }}px;
+    }
+  }
+
+  @media (max-width: 992px) {
+    .loowit-layout {
+      flex-direction: column;
+      gap: 40px;
+    }
+
+   
+
+    .main-heading {
+      font-size: {{ section.settings.main_heading_size | default: 40 | divided_by: 1.2 | round }}px;
+    }
+
+    .content-column,
+    .image-column {
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .loowit-way-section{
+      margin-top:50px;
+      padding:0px 20px;
+    }
+
+    .main-heading {
+      font-size: {{ section.settings.main_heading_size | default: 40 | divided_by: 1.4 | round }}px;
+    }
+
+    .loowit-main-description,
+    .feature-description {
+      font-size: {{ section.settings.text_size | default: 18 | minus: 2 }}px;
+    }
+
+    .feature-title {
+      font-size: {{ section.settings.feature_title_size | default: 24 | minus: 2 }}px;
+    }
+
+    .loowit-layout {
+      gap: 30px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Loowit Way Features",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Main Content"
+    },
+    {
+      "type": "text",
+      "id": "main_heading",
+      "label": "Main Heading",
+      "default": "The Loowit Way: Crafted For Living Well"
+    },
+    {
+      "type": "textarea",
+      "id": "main_description",
+      "label": "Main Description",
+      "default": "Our Loowit sauna model is compact but spacious, simple but flexible, and affordable without compromise. For homeowners across the country, it's become a favorite model for daily wellness."
+    },
+    {
+      "type": "header",
+      "content": "Call to Action"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "See Who's Behind The Craft"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button URL"
+    },
+    {
+      "type": "header",
+      "content": "Media Content"
+    },
+    {
+      "type": "select",
+      "id": "media_type",
+      "label": "Media Type",
+      "options": [
+        {
+          "value": "image",
+          "label": "Image"
+        },
+        {
+          "value": "video",
+          "label": "Video"
+        }
+      ],
+      "default": "image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Section Image",
+      "info": "Only used when Media Type is set to Image"
+    },
+    {
+      "type": "text",
+      "id": "image_alt_text",
+      "label": "Image Alt Text",
+      "default": "Loowit Sauna",
+      "info": "Only used when Media Type is set to Image"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Section Video",
+      "info": "Only used when Media Type is set to Video"
+    },
+    {
+      "type": "header",
+      "content": "Video Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "video_autoplay",
+      "label": "Autoplay Video",
+      "default": false,
+      "info": "Most browsers require videos to be muted to autoplay"
+    },
+    {
+      "type": "checkbox",
+      "id": "video_loop",
+      "label": "Loop Video",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "video_muted",
+      "label": "Mute Video",
+      "default": true,
+      "info": "Required for autoplay in most browsers"
+    },
+    {
+      "type": "checkbox",
+      "id": "video_controls",
+      "label": "Show Video Controls",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image Position",
+      "options": [
+        {
+          "value": "right",
+          "label": "Right Side"
+        },
+        {
+          "value": "left",
+          "label": "Left Side"
+        }
+      ],
+      "default": "right"
+    },
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Maximum Width (px)",
+      "min": 1200,
+      "max": 1800,
+      "step": 10,
+      "default": 1670
+    },
+    {
+      "type": "range",
+      "id": "column_gap",
+      "label": "Column Gap (px)",
+      "min": 30,
+      "max": 120,
+      "step": 5,
+      "default": 70
+    },
+    // ...existing code...
+    {
+      "type": "range",
+      "id": "padding_horizontal",
+      "label": "Horizontal Padding (px)",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "feature_spacing",
+      "label": "Feature Block Spacing (px)",
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "main_heading_size",
+      "label": "Main Heading Size (px)",
+      "min": 24,
+      "max": 60,
+      "step": 2,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "feature_title_size",
+      "label": "Feature Title Size (px)",
+      "min": 18,
+      "max": 36,
+      "step": 1,
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "text_size",
+      "label": "Text Size (px)",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "default": 18
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#FCF9F4"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#252220"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#252220"
+    },
+    {
+      "type": "header",
+      "content": "Button Styling"
+    },
+    {
+      "type": "color",
+      "id": "button_background_color",
+      "label": "Button Background Color",
+      "default": "#546659"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_background",
+      "label": "Button Hover Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_text_color",
+      "label": "Button Hover Text Color",
+      "default": "#546659"
+    },
+    {
+      "type": "range",
+      "id": "button_text_size",
+      "label": "Button Text Size (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "button_padding_vertical",
+      "label": "Button Vertical Padding (px)",
+      "min": 5,
+      "max": 20,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "button_padding_horizontal",
+      "label": "Button Horizontal Padding (px)",
+      "min": 15,
+      "max": 50,
+      "step": 1,
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "button_margin_top",
+      "label": "Button Top Margin (px)",
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "label": "Button Border Radius",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Media Styling"
+    },
+    {
+      "type": "range",
+      "id": "image_border_radius",
+      "label": "Media Border Radius (px)",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "default": 18,
+      "info": "Applies to both images and videos"
+    },
+    {
+      "type": "range",
+      "id": "image_max_height",
+      "label": "Media Max Height (px)",
+      "min": 400,
+      "max": 800,
+      "step": 10,
+      "default": 600,
+      "info": "Applies to both images and videos"
+    },
+    {
+      "type": "header",
+      "content": "Card Styling"
+    },
+    {
+      "type": "color",
+      "id": "card_background",
+      "label": "Card Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "card_gap",
+      "label": "Card Gap (px)",
+      "min": 15,
+      "max": 50,
+      "step": 5,
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "label": "Card Border Radius (px)",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "default": 12
+    },
+    {
+      "type": "text",
+      "id": "card_shadow",
+      "label": "Card Shadow CSS",
+      "default": "0 4px 12px rgba(0,0,0,0.1)",
+      "info": "CSS box-shadow property"
+    },
+    {
+      "type": "range",
+      "id": "card_image_height",
+      "label": "Card Image Height (px)",
+      "min": 150,
+      "max": 300,
+      "step": 10,
+      "default": 200
+    },
+    {
+      "type": "range",
+      "id": "card_padding",
+      "label": "Card Content Padding (px)",
+      "min": 15,
+      "max": 40,
+      "step": 1,
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "card_title_size",
+      "label": "Card Title Size (px)",
+      "min": 16,
+      "max": 28,
+      "step": 1,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "card_text_size",
+      "label": "Card Text Size (px)",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Card Button Styling"
+    },
+    {
+      "type": "color",
+      "id": "card_button_background",
+      "label": "Card Button Background",
+      "default": "#546659"
+    },
+    {
+      "type": "color",
+      "id": "card_button_text_color",
+      "label": "Card Button Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "card_button_hover_background",
+      "label": "Card Button Hover Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "card_button_hover_text_color",
+      "label": "Card Button Hover Text Color",
+      "default": "#546659"
+    },
+    {
+      "type": "range",
+      "id": "card_button_text_size",
+      "label": "Card Button Text Size (px)",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "card_button_padding_vertical",
+      "label": "Card Button Vertical Padding (px)",
+      "min": 5,
+      "max": 15,
+      "step": 1,
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "card_button_padding_horizontal",
+      "label": "Card Button Horizontal Padding (px)",
+      "min": 10,
+      "max": 30,
+      "step": 1,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "card_button_border_radius",
+      "label": "Card Button Border Radius (px)",
+      "min": 0,
+      "max": 15,
+      "step": 1,
+      "default": 6
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature Block",
+      "settings": [
+        {
+          "type": "text",
+          "id": "feature_title",
+          "label": "Feature Title",
+          "default": "Feature Title"
+        },
+        {
+          "type": "textarea",
+          "id": "feature_description",
+          "label": "Feature Description",
+          "default": "Add your feature description here."
+        }
+      ]
+    },
+    {
+      "type": "card",
+      "name": "Card Block",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "card_image",
+          "label": "Card Image"
+        },
+        {
+          "type": "text",
+          "id": "card_image_alt",
+          "label": "Image Alt Text",
+          "default": "Card Image"
+        },
+        {
+          "type": "text",
+          "id": "card_title",
+          "label": "Card Title",
+          "default": "Card Title"
+        },
+        {
+          "type": "textarea",
+          "id": "card_description",
+          "label": "Card Description",
+          "default": "Add your card description here."
+        },
+        {
+          "type": "text",
+          "id": "card_button_text",
+          "label": "Button Text",
+          "default": "Learn More"
+        },
+        {
+          "type": "url",
+          "id": "card_button_url",
+          "label": "Button URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Loowit Way Features",
+      "settings": {
+        "button_text": "See Who's Behind The Craft",
+        "button_url": "#"
+      },
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "feature_title": "Compact Footprint, Spacious Feel",
+            "feature_description": "The Loowit makes the most of its size. With benches that seat six and thoughtful design, it feels bigger inside than its footprint suggests."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "feature_title": "Sliding Bench Versatility For Yoga & Stretching",
+            "feature_description": "The movable lower bench turns your sauna into a space for stretching or yoga, giving you more ways to use your retreat."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "feature_title": "Crafted From Local Cedar",
+            "feature_description": "Clear western red cedar, sourced locally, provides the durability, warmth, and scent that define the sauna experience."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "feature_title": "Toxin-Free Wellness Sanctuary",
+            "feature_description": "Every finish is natural, free of adhesives and synthetics, so you can breathe deeply knowing your space is clean and safe."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "feature_title": "Accessible Price Point, Built To Last",
+            "feature_description": "Starting under $25,000, the Loowit offers lasting craftsmanship and wellness at a price point that makes owning a handcrafted sauna possible for more families."
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "card_title": "Faster Delivery, Same Craft",
+            "card_description": "Skip the longer lead times of fully custom builds and bring your sauna home sooner."
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "card_title": "Lower Cost Than Custom Builds",
+            "card_description": "Enjoy the experience of a handcrafted sauna at a price point that works for your lifestyle."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Pre Built Sauna Cards",
+      "settings": {
+        "main_heading": "Why Choose A Pre Built Sauna?",
+        "main_description": "Sometimes convenience is the luxury. Pre-built saunas give you the craftsmanship you expect with a smoother, faster path to ownership.",
+        "button_text": "Find Us On The Map",
+        "button_url": "#",
+        "image_position": "right"
+      },
+      "blocks": [
+        {
+          "type": "card",
+          "settings": {
+            "card_title": "Faster Delivery, Same Craft",
+            "card_description": "Skip the longer lead times of fully custom builds and bring your sauna home sooner."
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "card_title": "DIY-Friendly Options For Every Space",
+            "card_description": "Choose between fully assembled models or DIY-friendly Sauna Kits you can put together with ease."
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "card_title": "Lower Cost Than Custom Builds",
+            "card_description": "Enjoy the experience of a handcrafted sauna at a price point that works for your lifestyle."
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "card_title": "Trusted Quality From NW Immersion And Partners",
+            "card_description": "From our Vancouver, WA workshop to carefully chosen suppliers, every sauna is built to last."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

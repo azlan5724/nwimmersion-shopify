@@ -1,0 +1,506 @@
+{%- comment -%}
+  NW Sticky Add-to-Cart Bar
+  ─────────────────────────
+  Fixed bottom bar that appears when the main product form scrolls out of view.
+  Shows product thumbnail, title, price, and an Add-to-Cart button.
+  Hides when footer comes into view.
+  Port of the WordPress [sticky_atc] shortcode.
+{%- endcomment -%}
+
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign product_form_id = 'nw-sticky-product-form-' | append: section.id
+-%}
+
+{%- if product != blank -%}
+<nw-sticky-atc
+  class="nw-sticky-atc"
+  id="nw-sticky-atc-{{ section.id }}"
+  aria-hidden="true"
+  data-section-id="{{ section.id }}"
+>
+  <div class="nw-sticky-atc__inner">
+
+    {%- comment -%} Thumbnail {%- endcomment -%}
+    <div class="nw-sticky-atc__thumb">
+      {%- if product.featured_image != blank -%}
+        {{ product.featured_image | image_url: width: 96 | image_tag:
+          class: 'nw-sticky-atc__img',
+          loading: 'lazy',
+          widths: '48, 96',
+          sizes: '48px'
+        }}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'nw-sticky-atc__img placeholder-svg' }}
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} Title + Price {%- endcomment -%}
+    <div class="nw-sticky-atc__meta">
+      <p class="nw-sticky-atc__title">{{ product.title }}</p>
+      <p class="nw-sticky-atc__price">
+        {%- if current_variant.compare_at_price > current_variant.price -%}
+          <span class="nw-sticky-atc__price-sale">{{ current_variant.price | money }}</span>
+          <s class="nw-sticky-atc__price-was">{{ current_variant.compare_at_price | money }}</s>
+        {%- else -%}
+          {{ current_variant.price | money }}
+        {%- endif -%}
+      </p>
+    </div>
+
+    {%- comment -%} ATC form — mirrors main form variant, shows live price in button {%- endcomment -%}
+    <div class="nw-sticky-atc__actions">
+      {%- if product.available -%}
+        <product-form class="nw-sticky-atc__form-wrapper">
+          {%- form 'product', product, id: product_form_id, class: 'nw-sticky-atc__form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+            <input type="hidden" name="id" value="{{ current_variant.id }}" class="nw-sticky-atc__variant-input">
+            {%- if template.suffix == 'pre-order-pdp' -%}
+              <button
+                type="button"
+                class="nw-sticky-atc__btn klaviyo_form_trigger"
+                ref="addToCartButton"
+                {% unless current_variant.available %}disabled{% endunless %}
+                onclick="window._klOnsite = window._klOnsite || []; window._klOnsite.push(['openForm', 'Y8kvmz']);"
+              >
+            {%- else -%}
+              <button
+                type="submit"
+                name="add"
+                class="nw-sticky-atc__btn"
+                ref="addToCartButton"
+                {% unless current_variant.available %}disabled{% endunless %}
+              >
+            {%- endif -%}
+              {%- if current_variant.available -%}
+                {{ section.settings.button_label | default: 'Add to Cart' }}<span class="nw-sticky-atc__btn-price" data-nw-sticky-price>&nbsp;&middot;&nbsp;{{ current_variant.price | money }}</span>
+              {%- else -%}
+                {{ 'products.product.sold_out' | t }}
+              {%- endif -%}
+            </button>
+          {%- endform -%}
+        </product-form>
+      {%- else -%}
+        <button class="nw-sticky-atc__btn nw-sticky-atc__btn--disabled" disabled>
+          {{ 'products.product.sold_out' | t }}
+        </button>
+      {%- endif -%}
+    </div>
+
+  </div>
+</nw-sticky-atc>
+
+<style>
+  /* ── Sticky ATC Bar ── */
+  nw-sticky-atc,
+  .nw-sticky-atc {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    background: #fff;
+    border-top: 1px solid #e9e9e9;
+    z-index: 999999;
+    padding: 12px 16px;
+    box-shadow: 0 -6px 18px rgba(0,0,0,.08);
+
+    /* hidden by default */
+    opacity: 0;
+    transform: translateY(110%);
+    pointer-events: none;
+    transition: transform .28s ease, opacity .28s ease;
+    will-change: transform, opacity;
+  }
+  .nw-sticky-atc.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .nw-sticky-atc__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .nw-sticky-atc__thumb {
+    width: 48px; height: 48px;
+    border-radius: 8px;
+    overflow: hidden;
+    flex: 0 0 48px;
+    border: 1px solid #eee;
+    background: #fafafa;
+  }
+  .nw-sticky-atc__thumb .nw-sticky-atc__img,
+  .nw-sticky-atc__thumb img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .nw-sticky-atc__meta {
+    flex: 1;
+    min-width: 0;
+  }
+  .nw-sticky-atc__title {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin: 0 0 2px;
+    color: #111;
+  }
+  .nw-sticky-atc__price {
+    font-size: 14px;
+    font-weight: 700;
+    color: #111;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .nw-sticky-atc__price-sale { color: #b00020; }
+  .nw-sticky-atc__price-was  { color: #888; font-weight: 400; font-size: 12px; }
+
+  .nw-sticky-atc__actions {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+  }
+  .nw-sticky-atc__form { margin: 0; }
+
+  .nw-sticky-atc__btn {
+    background: var(--nw-accent, #546659);
+    border: none;
+    color: #fff;
+    padding: 12px 32px;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .15s ease;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+  .nw-sticky-atc__btn:hover { background: var(--nw-accent-dark, #3d4e42); }
+  .nw-sticky-atc__btn-price { font-weight: 400; opacity: 0.9; }
+  .nw-sticky-atc__btn--disabled,
+  .nw-sticky-atc__btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    opacity: .7;
+  }
+
+  @media (max-width: 600px) {
+    .nw-sticky-atc__title { font-size: 13px; }
+    .nw-sticky-atc__price { font-size: 13px; }
+    .nw-sticky-atc__btn   { padding: 11px 14px; font-size: 13px; }
+  }
+</style>
+
+<script>
+  /**
+   * nw-sticky-atc — Custom element for the sticky Add-to-Cart bar.
+   *
+   * Shows when main product form scrolls out of view.
+   * Syncs variant with the main product form on the page.
+   * Hides when footer comes into view.
+   */
+  if (!customElements.get('nw-sticky-atc')) {
+    class NwStickyAtc extends HTMLElement {
+      constructor() {
+        super();
+        this._visible = false;
+        this._onScroll = this._onScroll.bind(this);
+        this._onResize = this._onResize.bind(this);
+        this._onVariantChange = this._onVariantChange.bind(this);
+      }
+
+      connectedCallback() {
+        this._form = document.querySelector('form[action*="/cart/add"]:not(.nw-sticky-atc__form)');
+        this._variantInput = this.querySelector('.nw-sticky-atc__variant-input');
+        this._btn = this.querySelector('.nw-sticky-atc__btn');
+        this._priceEl = this.querySelector('.nw-sticky-atc__price');
+        this._cartDrawerDialog = document.querySelector('.cart-drawer__dialog');
+        this._cartDrawerComponent = document.querySelector('cart-drawer-component');
+        this._onCartDrawerToggle = () => this._onScroll();
+        this._miniCart = document.querySelector('[data-nw-mini-cart]');
+
+        window.addEventListener('scroll', this._onScroll, { passive: true });
+        window.addEventListener('resize', this._onResize, { passive: true });
+
+        // Listen for variant changes from the main product form
+        document.addEventListener('variant:changed', this._onVariantChange);
+        // Also listen to Shopify's native event
+        document.addEventListener('change', this._handleFormChange.bind(this));
+
+        // Button click animation (only for <button>, not <a> links)
+        if (this._btn && this._btn.tagName === 'BUTTON') {
+          this._btn.addEventListener('click', this._handleBtnClick.bind(this));
+        }
+
+        // ── Mirror the GRAND TOTAL price from the main ATC button ──────────
+        // [data-nw-atc-price] is kept perfectly up to date by NwAddonPicker
+        // (base price + all selected addons). We just watch it and copy it,
+        // so sticky bar always shows the exact same number.
+        this._mainAtcPriceEl = document.querySelector('[data-nw-atc-price]');
+        if (this._mainAtcPriceEl) {
+          this._priceMirrorObs = new MutationObserver(() => this._syncPriceFromMain());
+          this._priceMirrorObs.observe(this._mainAtcPriceEl, { childList: true, subtree: true, characterData: true });
+          // Sync immediately on load (after a tick so the main button has rendered)
+          setTimeout(() => this._syncPriceFromMain(), 0);
+        }
+
+        // Initial check
+        this._calcTrigger();
+        this._onScroll();
+         
+
+        if (this._cartDrawerDialog) {
+          this._cartDrawerObserver = new MutationObserver(() => this._onScroll());
+          this._cartDrawerObserver.observe(this._cartDrawerDialog, {
+            attributes: true,
+            attributeFilter: ['open']
+          });
+        }
+
+        if (this._cartDrawerComponent) {
+          this._cartDrawerComponent.addEventListener('dialog:open', this._onCartDrawerToggle);
+          this._cartDrawerComponent.addEventListener('dialog:close', this._onCartDrawerToggle);
+        }
+
+        if (this._miniCart) {
+          this._miniCartObserver = new MutationObserver(() => this._onScroll());
+          this._miniCartObserver.observe(this._miniCart, {
+            attributes: true,
+            attributeFilter: ['class', 'aria-hidden']
+          });
+        }
+      }
+
+      disconnectedCallback() {
+        window.removeEventListener('scroll', this._onScroll);
+        window.removeEventListener('resize', this._onResize);
+        document.removeEventListener('variant:changed', this._onVariantChange);
+        if (this._priceMirrorObs) this._priceMirrorObs.disconnect();
+        if (this._cartDrawerObserver) this._cartDrawerObserver.disconnect();
+        if (this._cartDrawerComponent && this._onCartDrawerToggle) {
+          this._cartDrawerComponent.removeEventListener('dialog:open', this._onCartDrawerToggle);
+          this._cartDrawerComponent.removeEventListener('dialog:close', this._onCartDrawerToggle);
+        }
+        if (this._miniCartObserver) this._miniCartObserver.disconnect();
+      }
+
+      _isCartDrawerOpen() {
+        const openDialog = document.querySelector(
+          '.cart-drawer__dialog[open], .cart-drawer__dialog:modal'
+        );
+        return Boolean(openDialog);
+      }
+
+      _isMiniCartOpen() {
+        const miniCart = this._miniCart || document.querySelector('[data-nw-mini-cart]');
+        if (!miniCart) return false;
+        return miniCart.classList.contains('nw-mini-cart--open');
+      }
+
+      _calcTrigger() {
+        if (!this._form) return;
+        const rect = this._form.getBoundingClientRect();
+        this._triggerY = rect.top + window.pageYOffset + this._form.offsetHeight;
+      }
+
+      _show() {
+        if (this._visible) return;
+        this._visible = true;
+        this.classList.add('is-visible');
+        this.setAttribute('aria-hidden', 'false');
+      }
+
+      _hide() {
+        if (!this._visible) return;
+        this._visible = false;
+        this.classList.remove('is-visible');
+        this.setAttribute('aria-hidden', 'true');
+      }
+
+      _isInView(el) {
+        if (!el) return false;
+        const r = el.getBoundingClientRect();
+        return r.top < window.innerHeight && r.bottom > 0;
+      }
+
+      _findFooter() {
+        const selectors = ['.stopsticky', 'footer.site-footer', 'footer', '#shopify-section-footer', '.footer'];
+        for (const s of selectors) {
+          const el = document.querySelector(s);
+          if (el) return el;
+        }
+        return null;
+      }
+
+      _onScroll() {
+        if (!this._form) return;
+        
+        if (this._isCartDrawerOpen() || this._isMiniCartOpen()) {
+          this._hide();
+          return;
+        }
+
+        const isMobile = window.innerWidth <= 768;
+        const formInView = this._isInView(this._form);
+
+        if (formInView) {
+          this._hide();
+        } else if (isMobile || window.pageYOffset > (this._triggerY - 120)) {
+          this._show();
+        } else {
+          this._hide();
+        }
+
+        // Hide at footer
+        const footer = this._findFooter();
+        if (footer && this._isInView(footer)) {
+          this._hide();
+        }
+      }
+
+      _onResize() {
+        this._calcTrigger();
+        this._onScroll();
+      }
+
+      _onVariantChange(e) {
+        const variant = e?.detail?.variant;
+        if (!variant || !this._variantInput) return;
+        this._variantInput.value = variant.id;
+        this._updatePrice(variant);
+        this._updateAvailability(variant);
+      }
+
+      _handleFormChange(e) {
+        // Catch changes on the main form's variant select or radio
+        if (!this._form) return;
+        const target = e.target;
+        if (!this._form.contains(target)) return;
+        if (target.name && target.name.startsWith('id')) {
+          if (this._variantInput) this._variantInput.value = target.value;
+        }
+      }
+
+      _updatePrice(variant) {
+        if (!this._priceEl) return;
+        const fmt = (cents) => Shopify?.formatMoney?.(cents) || ('$' + (cents / 100).toFixed(2));
+        if (variant.compare_at_price && variant.compare_at_price > variant.price) {
+          this._priceEl.innerHTML = `
+            <span class="nw-sticky-atc__price-sale">${fmt(variant.price)}</span>
+            <s class="nw-sticky-atc__price-was">${fmt(variant.compare_at_price)}</s>`;
+        } else {
+          this._priceEl.textContent = fmt(variant.price);
+        }
+      }
+
+      _updateAvailability(variant) {
+        if (!this._btn) return;
+        const fmt = (cents) => Shopify?.formatMoney?.(cents) || ('$' + (cents / 100).toFixed(2));
+        if (variant.available) {
+          this._btn.disabled = false;
+          this._btn.classList.remove('nw-sticky-atc__btn--disabled');
+          // Set base price first — _syncPriceFromMain will override with grand total
+          // immediately after if the main ATC price element exists
+          this._btn.innerHTML = '{{ section.settings.button_label | default: "Add to Cart" }}'
+            + '<span class="nw-sticky-atc__btn-price" data-nw-sticky-price>&nbsp;&middot;&nbsp;' + fmt(variant.price) + '</span>';
+          if (!this._adding) this._origBtnHTML = this._btn.innerHTML;
+          // Override with grand total right away (addons may already be selected)
+          this._syncPriceFromMain();
+        } else {
+          this._btn.disabled = true;
+          this._btn.classList.add('nw-sticky-atc__btn--disabled');
+          this._btn.innerHTML = '{{ "products.product.sold_out" | t }}';
+          if (!this._adding) this._origBtnHTML = this._btn.innerHTML;
+        }
+      }
+
+      // Copy the grand total from [data-nw-atc-price] straight into the sticky button.
+      // That element is already kept correct by NwAddonPicker — no need to recalculate.
+      _syncPriceFromMain() {
+        if (this._adding || !this._btn) return;
+        const mainPriceEl = this._mainAtcPriceEl || document.querySelector('[data-nw-atc-price]');
+        if (!mainPriceEl) return;
+        const stickyPriceSpan = this._btn.querySelector('[data-nw-sticky-price]');
+        if (!stickyPriceSpan) return;
+        // mainPriceEl.textContent looks like "· $13,875.00" — strip the separator
+        const priceText = mainPriceEl.textContent.replace(/·/g, '').trim();
+        if (priceText) {
+          stickyPriceSpan.innerHTML = '&nbsp;&middot;&nbsp;' + priceText;
+          // Keep origBtnHTML in sync so animation resets to the right price
+          if (!this._adding) this._origBtnHTML = this._btn.innerHTML;
+        }
+      }
+
+      _handleBtnClick(e) {
+        if (this._btn && this._btn.classList.contains('klaviyo_form_trigger')) {
+          // It's a pre-order form trigger, do not run the Add to Cart animation
+          return;
+        }
+
+        if (!this._btn || this._btn.disabled || this._adding) return;
+
+        // Save current HTML so we can restore it after animation
+        this._origBtnHTML = this._btn.innerHTML;
+        this._adding = true;
+        this._btn.disabled = true;
+        this._btn.style.background = '';
+        this._btn.innerHTML = 'Adding…';
+
+        const reset = () => {
+          this._adding = false;
+          if (!this._btn) return;
+          this._btn.disabled = false;
+          this._btn.innerHTML = this._origBtnHTML;
+          this._btn.style.background = '';
+        };
+
+        // Listen for successful cart add
+        document.addEventListener('cart:item-added', () => {
+          if (!this._btn) return;
+          this._btn.disabled = false;
+          this._btn.style.background = '#3d4e42';
+          this._btn.innerHTML = 'Added ✓';
+          setTimeout(reset, 2200);
+        }, { once: true });
+
+        // Fallback: if nothing fires within 8 s (network error), reset silently
+        setTimeout(() => { if (this._adding) reset(); }, 8000);
+      }
+    }
+
+    customElements.define('nw-sticky-atc', NwStickyAtc);
+  }
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "NW Sticky Add to Cart",
+  "tag": "div",
+  "class": "nw-sticky-atc-wrapper",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Add to Cart"
+    }
+  ],
+  "presets": [
+    {
+      "name": "NW Sticky Add to Cart"
+    }
+  ]
+}
+{% endschema %}

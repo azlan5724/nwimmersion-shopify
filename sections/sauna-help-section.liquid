@@ -1,0 +1,724 @@
+<!-- Sauna Help Section - Shopify Liquid Template -->
+<div class="sauna-help-section" 
+     style="padding-top: {{ section.settings.padding_top }}px; 
+            padding-bottom: {{ section.settings.padding_bottom }}px;">
+  
+  <div class="help-content-wrapper" 
+       style="background-color: {{ section.settings.background_color }}; 
+              padding-top: {{ section.settings.content_padding_vertical }}px;
+              padding-bottom: {{ section.settings.content_padding_vertical }}px;
+              padding-left: {{ section.settings.content_padding_horizontal }}px;
+              padding-right: {{ section.settings.content_padding_horizontal }}px;">
+    
+    <div class="help-text-content">
+      <!-- Main Heading -->
+      {% if section.settings.main_heading != blank %}
+        <h1 class="help-main-heading" 
+            style="color: {{ section.settings.heading_color }}; 
+                   margin-bottom: {{ section.settings.heading_margin }}px;">
+          {{ section.settings.main_heading }}
+        </h1>
+      {% endif %}
+      
+      <!-- Subtitle/Description -->
+      {% if section.settings.subtitle != blank %}
+        <p class="help-subtitle" 
+           style="color: {{ section.settings.subtitle_color }}; 
+                  margin-bottom: {{ section.settings.subtitle_margin }}px;">
+          {{ section.settings.subtitle }}
+        </p>
+      {% endif %}
+      
+      <!-- Call-to-Action Button -->
+      {% if section.settings.button_text != blank and section.settings.button_url != blank %}
+        <div class="help-button-wrapper">
+          <a href="{{ section.settings.button_url }}" 
+             class="help-cta-button"
+             style="background-color: {{ section.settings.button_bg_color }}; 
+                    color: {{ section.settings.button_text_color }};">
+            {{ section.settings.button_text }}
+          </a>
+        </div>
+      {% endif %}
+    </div>
+    
+    <!-- Background Image Overlay -->
+    {% if section.settings.background_image != blank %}
+      <div class="help-background-overlay" 
+           style="background-image: url('{{ section.settings.background_image | img_url: '1920x1080' }}');
+                  opacity: {{ section.settings.background_opacity | divided_by: 100.0 }};">
+      </div>
+    {% endif %}
+    
+  </div>
+</div>
+
+<style>
+  /* CSS Variables using Global Font Family Variables */
+  .sauna-help-section {
+    --font-heading: 'Articulat CF', Arial, sans-serif;
+    --font-body:  'Articulat CF', Arial, sans-serif;
+    --font-button: 'Articulat CF', Arial, sans-serif;
+    --heading-size: {{ section.settings.heading_size }}px;
+    --subtitle-size: {{ section.settings.subtitle_size }}px;
+    --button-size: {{ section.settings.button_text_size }}px;
+  }
+
+  /* Section Container */
+  .sauna-help-section {
+    width: 100%;
+    max-width: 1920px;
+    margin: 0 auto;
+    box-sizing: border-box;
+  }
+
+  /* Content Wrapper */
+  .help-content-wrapper {
+    position: relative;
+    width: 100%;
+    min-height: {{ section.settings.min_height }}px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  /* Background Overlay */
+  .help-background-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 1;
+  }
+
+  /* Text Content */
+  .help-text-content {
+    position: relative;
+    z-index: 2;
+    text-align: {{ section.settings.text_alignment }};
+    max-width: {{ section.settings.content_max_width }}px;
+    width: 100%;
+    margin: auto;
+  }
+
+  /* Main Heading */
+  .help-main-heading {
+    font-family: var(--font-heading);
+    font-size: var(--heading-size);
+    font-weight: {{ section.settings.heading_weight }};
+    line-height: {{ section.settings.heading_line_height }};
+    margin: 0 0 {{ section.settings.heading_margin }}px 0;
+    letter-spacing: {{ section.settings.heading_letter_spacing }}px;
+  }
+
+  /* Subtitle */
+  .help-subtitle {
+    font-family: var(--font-body);
+    font-size: var(--subtitle-size);
+    font-weight: {{ section.settings.subtitle_weight }};
+    line-height: {{ section.settings.subtitle_line_height }};
+    margin: 0 0 {{ section.settings.subtitle_margin }}px 0;
+    letter-spacing: {{ section.settings.subtitle_letter_spacing }}px;
+  }
+
+  /* Button Wrapper */
+  .help-button-wrapper {
+    margin-top: {{ section.settings.button_margin_top }}px;
+  }
+
+  /* Call-to-Action Button */
+  .help-cta-button {
+    display: inline-block;
+    font-family: var(--font-button);
+    font-size: var(--button-size);
+    font-weight: {{ section.settings.button_weight }};
+    padding: {{ section.settings.button_padding_vertical }}px {{ section.settings.button_padding_horizontal }}px;
+    border-radius: {{ section.settings.button_border_radius }}px;
+    text-decoration: none;
+    transition: all {{ section.settings.transition_duration }}s ease;
+    border: {{ section.settings.button_border_width }}px solid {{ section.settings.button_border_color }};
+    cursor: pointer;
+    text-transform: {{ section.settings.button_text_transform }};
+    letter-spacing: {{ section.settings.button_letter_spacing }}px;
+  }
+
+  .help-cta-button:hover {
+    background-color: {{ section.settings.button_hover_bg | default: '#ffffff' }} !important;
+    color: {{ section.settings.button_hover_text | default: '#333333' }} !important;
+    transform: translateY({{ section.settings.button_hover_lift }}px);
+  }
+
+  /* Responsive Design */
+  @media (max-width: 1200px) {
+    .help-content-wrapper {
+      padding: {{ section.settings.tablet_padding_vertical }}px {{ section.settings.tablet_padding_horizontal }}px;
+      min-height: calc({{ section.settings.min_height }}px * 0.8);
+    }
+    
+    .help-main-heading {
+      font-size: calc(var(--heading-size) * 0.85);
+    }
+    
+    .help-subtitle {
+      font-size: calc(var(--subtitle-size) * 0.9);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .sauna-help-section {
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    .help-content-wrapper {
+      padding-left: 20px !important;
+      padding-right: 20px !important;
+      min-height: calc({{ section.settings.min_height }}px * 0.6);
+    }
+    
+    .help-text-content {
+      max-width: 100%;
+    }
+    
+    .help-main-heading {
+      font-size: calc(var(--heading-size) * 0.7);
+      line-height: 1.2;
+      margin-bottom: {{ section.settings.mobile_heading_margin }}px;
+    }
+    
+    .help-subtitle {
+      font-size: calc(var(--subtitle-size) * 0.85);
+      margin-bottom: {{ section.settings.mobile_subtitle_margin }}px;
+    }
+    
+    .help-cta-button {
+      padding: {{ section.settings.mobile_button_padding_vertical }}px {{ section.settings.mobile_button_padding_horizontal }}px;
+      font-size: calc(var(--button-size) * 0.8);
+    }
+  }
+
+  @media (max-width: 425px) {
+    .help-main-heading {
+      font-size: calc(var(--heading-size) * 0.6);
+    }
+    
+    .help-subtitle {
+      font-size: calc(var(--subtitle-size) * 0.8);
+    }
+    
+    .help-cta-button {
+      width: 100%;
+      text-align: center;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Sauna Help Section",
+  "tag": "section",
+  "class": "section-sauna-help",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Settings"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Section Padding Top",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Section Padding Bottom",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "default": 80
+    },
+    {
+      "type": "header",
+      "content": "Content Settings"
+    },
+    {
+      "type": "text",
+      "id": "main_heading",
+      "label": "Main Heading",
+      "default": "Finding The Perfect Sauna Shouldn't Be Hard. Let Us Help!"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Let's Connect and Find Your Perfect Sauna! Call, Email, or Chat with Us Today."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Need Help? Contact Us!"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button URL"
+    },
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text Alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "content_max_width",
+      "label": "Content Max Width",
+      "min": 400,
+      "max": 1200,
+      "step": 50,
+      "default": 800
+    },
+    {
+      "type": "range",
+      "id": "min_height",
+      "label": "Section Min Height",
+      "min": 300,
+      "max": 800,
+      "step": 50,
+      "default": 500
+    },
+    {
+      "type": "range",
+      "id": "content_padding_vertical",
+      "label": "Content Vertical Padding",
+      "min": 20,
+      "max": 120,
+      "step": 10,
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "content_padding_horizontal",
+      "label": "Content Horizontal Padding",
+      "min": 20,
+      "max": 120,
+      "step": 10,
+      "default": 100
+    },
+    {
+      "type": "header",
+      "content": "Background Settings"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "range",
+      "id": "background_opacity",
+      "label": "Background Image Opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "Border Radius",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Heading Typography"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading Font Size",
+      "min": 20,
+      "max": 120,
+      "step": 2,
+      "default": 48
+    },
+    {
+      "type": "select",
+      "id": "heading_weight",
+      "label": "Heading Font Weight",
+      "options": [
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi Bold" },
+        { "value": "700", "label": "Bold" },
+        { "value": "800", "label": "Extra Bold" }
+      ],
+      "default": "700"
+    },
+    {
+      "type": "range",
+      "id": "heading_line_height",
+      "label": "Heading Line Height",
+      "min": 0.8,
+      "max": 2.0,
+      "step": 0.1,
+      "default": 1.2
+    },
+    {
+      "type": "range",
+      "id": "heading_letter_spacing",
+      "label": "Heading Letter Spacing",
+      "min": -2,
+      "max": 5,
+      "step": 0.1,
+      "default": 0
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "heading_margin",
+      "label": "Heading Bottom Margin",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "Subtitle Typography"
+    },
+    {
+      "type": "range",
+      "id": "subtitle_size",
+      "label": "Subtitle Font Size",
+      "min": 14,
+      "max": 32,
+      "step": 1,
+      "default": 18
+    },
+    {
+      "type": "select",
+      "id": "subtitle_weight",
+      "label": "Subtitle Font Weight",
+      "options": [
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi Bold" }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "range",
+      "id": "subtitle_line_height",
+      "label": "Subtitle Line Height",
+      "min": 1.0,
+      "max": 2.0,
+      "step": 0.1,
+      "default": 1.5
+    },
+    {
+      "type": "range",
+      "id": "subtitle_letter_spacing",
+      "label": "Subtitle Letter Spacing",
+      "min": -1,
+      "max": 3,
+      "step": 0.1,
+      "default": 0
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subtitle Color",
+      "default": "#e0e0e0"
+    },
+    {
+      "type": "range",
+      "id": "subtitle_margin",
+      "label": "Subtitle Bottom Margin",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 32
+    },
+    {
+      "type": "header",
+      "content": "Button Settings"
+    },
+    {
+      "type": "range",
+      "id": "button_text_size",
+      "label": "Button Font Size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "button_weight",
+      "label": "Button Font Weight",
+      "options": [
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi Bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "600"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "Button Background Color",
+      "default": "#8B9A86"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_border_color",
+      "label": "Button Border Color",
+      "default": "#8B9A86"
+    },
+    {
+      "type": "range",
+      "id": "button_border_width",
+      "label": "Button Border Width",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "label": "Button Border Radius",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "button_padding_vertical",
+      "label": "Button Vertical Padding",
+      "min": 8,
+      "max": 32,
+      "step": 2,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "button_padding_horizontal",
+      "label": "Button Horizontal Padding",
+      "min": 16,
+      "max": 60,
+      "step": 2,
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "button_margin_top",
+      "label": "Button Top Margin",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 32
+    },
+    {
+      "type": "select",
+      "id": "button_text_transform",
+      "label": "Button Text Transform",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "lowercase", "label": "Lowercase" },
+        { "value": "capitalize", "label": "Capitalize" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "range",
+      "id": "button_letter_spacing",
+      "label": "Button Letter Spacing",
+      "min": -1,
+      "max": 3,
+      "step": 0.1,
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Button Hover Effects"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_bg",
+      "label": "Button Hover Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_text",
+      "label": "Button Hover Text Color",
+      "default": "#8B9A86"
+    },
+    {
+      "type": "range",
+      "id": "button_hover_lift",
+      "label": "Button Hover Lift (px)",
+      "min": -5,
+      "max": 10,
+      "step": 1,
+      "default": -2
+    },
+    {
+      "type": "range",
+      "id": "transition_duration",
+      "label": "Transition Duration (seconds)",
+      "min": 0.1,
+      "max": 1.0,
+      "step": 0.1,
+      "default": 0.3
+    },
+    {
+      "type": "header",
+      "content": "Mobile Settings"
+    },
+    {
+      "type": "range",
+      "id": "mobile_section_padding",
+      "label": "Mobile Section Padding",
+      "min": 10,
+      "max": 80,
+      "step": 5,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_vertical",
+      "label": "Mobile Content Vertical Padding",
+      "min": 20,
+      "max": 80,
+      "step": 5,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_horizontal",
+      "label": "Mobile Content Horizontal Padding",
+      "min": 15,
+      "max": 50,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "mobile_heading_margin",
+      "label": "Mobile Heading Margin",
+      "min": 10,
+      "max": 40,
+      "step": 2,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "mobile_subtitle_margin",
+      "label": "Mobile Subtitle Margin",
+      "min": 16,
+      "max": 40,
+      "step": 2,
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "mobile_button_padding_vertical",
+      "label": "Mobile Button Vertical Padding",
+      "min": 10,
+      "max": 24,
+      "step": 2,
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "mobile_button_padding_horizontal",
+      "label": "Mobile Button Horizontal Padding",
+      "min": 20,
+      "max": 50,
+      "step": 2,
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "tablet_padding_vertical",
+      "label": "Tablet Content Vertical Padding",
+      "min": 30,
+      "max": 100,
+      "step": 5,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "tablet_padding_horizontal",
+      "label": "Tablet Content Horizontal Padding",
+      "min": 20,
+      "max": 80,
+      "step": 5,
+      "default": 40
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sauna Help Section",
+      "settings": {
+        "main_heading": "Finding The Perfect Sauna Shouldn't Be Hard. Let Us Help!",
+        "subtitle": "Let's Connect and Find Your Perfect Sauna! Call, Email, or Chat with Us Today.",
+        "button_text": "Need Help? Contact Us!",
+        "background_color": "#1a1a1a",
+        "heading_color": "#ffffff",
+        "subtitle_color": "#e0e0e0",
+        "button_bg_color": "#8B9A86",
+        "button_text_color": "#ffffff"
+      }
+    }
+  ]
+}
+{% endschema %}

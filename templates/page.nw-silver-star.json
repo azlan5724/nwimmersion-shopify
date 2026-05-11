@@ -1,0 +1,409 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "nw_model_hero": {
+      "type": "nw-model-hero",
+      "blocks": {
+        "trust_1": {
+          "type": "trust_item",
+          "settings": {
+            "text": "Handcrafted in the Pacific Northwest"
+          }
+        },
+        "trust_2": {
+          "type": "trust_item",
+          "settings": {
+            "text": "Premium Western Red Cedar"
+          }
+        },
+        "trust_3": {
+          "type": "trust_item",
+          "settings": {
+            "text": "Seats 4–6 Comfortably"
+          }
+        },
+        "trust_4": {
+          "type": "trust_item",
+          "settings": {
+            "text": "Full Warranty Included"
+          }
+        }
+      },
+      "block_order": [
+        "trust_1",
+        "trust_2",
+        "trust_3",
+        "trust_4"
+      ],
+      "settings": {
+        "heading": "Silver Star Sauna Model – Handcrafted Luxury Saunas",
+        "background_image_url": "",
+        "overlay_opacity": 55,
+        "text_color": "#FCFCFC"
+      }
+    },
+    "nw_model_features": {
+      "type": "nw-model-features",
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "title": "Generous Interior Dimensions",
+            "description": "8'×6' footprint with a 7' ceiling provides comfortable standing room and ample seating for 4–6 people."
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "title": "Dual-Tier Cedar Benches",
+            "description": "Full-length upper and lower benches built with clear western red cedar, offering flexibility for lounging or sitting upright."
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "title": "Harvia Electric Heater System",
+            "description": "Equipped with a Harvia electric heater sized for optimal heat distribution across the Silver Star's generous interior."
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "title": "Integrated Accessories",
+            "description": "Standard kit includes cedar bucket, ladle, thermometer/hygrometer combo, and premium sauna stones."
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4"
+      ],
+      "settings": {
+        "heading": "The Silver Star Sauna, Rooted in Northwest Tradition",
+        "background_color": "#FCFCFC",
+        "title_color": "#252220",
+        "text_color": "#252220"
+      }
+    },
+    "nw_model_exterior": {
+      "type": "nw-model-exterior",
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "title": "Weather-Sealed Construction",
+            "description": "Tongue-and-groove cedar panels with a galvanized steel roof and sealed foundation create a structure built to withstand rain, snow, and UV exposure year-round."
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "title": "Signature Design Elements",
+            "description": "A tinted tempered glass window, custom NW Immersion door handle, and hand-finished roof cap create a look that's distinctly Northwest."
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2"
+      ],
+      "settings": {
+        "heading": "Silver Star Exterior: Enduring Presence, Effortless Style",
+        "description": "The Silver Star makes a statement in any backyard. Clean lines, rich cedar grain, and considered proportions that age beautifully in the Pacific Northwest climate.",
+        "overlay_opacity": 60,
+        "text_color": "#FCFCFC",
+        "card_bg": "rgba(252,252,252,0.08)"
+      }
+    },
+    "nw_model_accessories": {
+      "type": "nw-model-accessories",
+      "blocks": {
+        "acc_1": {
+          "type": "item",
+          "settings": {
+            "text": "Premium cedar bucket and ladle set"
+          }
+        },
+        "acc_2": {
+          "type": "item",
+          "settings": {
+            "text": "Thermometer/hygrometer combo"
+          }
+        },
+        "acc_3": {
+          "type": "item",
+          "settings": {
+            "text": "60 lbs of premium sauna stones"
+          }
+        },
+        "acc_4": {
+          "type": "item",
+          "settings": {
+            "text": "Sauna headrests (set of 2)"
+          }
+        },
+        "acc_5": {
+          "type": "item",
+          "settings": {
+            "text": "LED accent lighting package"
+          }
+        },
+        "acc_6": {
+          "type": "item",
+          "settings": {
+            "text": "Bluetooth speaker system"
+          }
+        },
+        "acc_7": {
+          "type": "item",
+          "settings": {
+            "text": "Custom window configurations"
+          }
+        },
+        "acc_8": {
+          "type": "item",
+          "settings": {
+            "text": "Dark-stain or natural cedar finish"
+          }
+        }
+      },
+      "block_order": [
+        "acc_1",
+        "acc_2",
+        "acc_3",
+        "acc_4",
+        "acc_5",
+        "acc_6",
+        "acc_7",
+        "acc_8"
+      ],
+      "settings": {
+        "heading": "Sauna Accessories and Bespoke Upgrades",
+        "description": "Every Silver Star comes standard with our curated accessories kit. For those who want more, bespoke upgrades let you tailor the sauna experience to your exact vision.",
+        "text_color": "#252220"
+      }
+    },
+    "nw_model_process": {
+      "type": "nw-model-process",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Initial Consultation",
+            "description": "Tell us about your space, preferences, and vision. We'll help you choose the right model and options."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Custom Quote",
+            "description": "Receive a detailed, no-pressure quote based on your specific selections and site requirements."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Handcrafted Build",
+            "description": "Your sauna is built to order in our Vancouver WA workshop using time-tested joinery techniques."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "Delivery & Install",
+            "description": "We deliver and install your sauna, ensuring it's perfectly leveled and ready for your first session."
+          }
+        },
+        "step_5": {
+          "type": "step",
+          "settings": {
+            "title": "Enjoy & Unwind",
+            "description": "Step in, pour water on the stones, and discover why heat, steam, and cedar change everything."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "step_5"
+      ],
+      "settings": {
+        "heading": "Your Journey Into Heat and Stillness"
+      }
+    },
+    "nw_model_visit": {
+      "type": "nw-model-visit",
+      "settings": {
+        "heading": "Visit Our Vancouver WA Warehouse",
+        "description": "See the craftsmanship in person. Walk through finished saunas, talk to the builders, and feel the cedar.",
+        "button_label": "Schedule a Visit",
+        "phone_number": "(360) 907-8928"
+      }
+    },
+    "nw_model_reviews": {
+      "type": "nw-model-reviews",
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "quote": "The Silver Star exceeded every expectation. The craftsmanship is extraordinary — every joint, every cedar plank is perfect. Our family uses it almost every evening now."
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "quote": "We visited the workshop before ordering and knew immediately. The attention to detail is something you can't fake. Best purchase we've made for our home."
+          }
+        },
+        "review_3": {
+          "type": "review",
+          "settings": {
+            "quote": "From consultation to delivery, NW Immersion made the entire process effortless. The sauna is a work of art. We couldn't be happier."
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2",
+        "review_3"
+      ],
+      "settings": {
+        "heading": "Stories from the Steam"
+      }
+    },
+    "nw_model_quote": {
+      "type": "nw-model-quote",
+      "settings": {
+        "heading": "Get a Quote for Your Silver Star Sauna",
+        "description": "Every sauna is built to order. Tell us about your space, and we'll provide a detailed, no-pressure quote tailored to your Silver Star.",
+        "overlay_opacity": 65,
+        "text_color": "#FCFCFC",
+        "button_label": "Request a Quote",
+        "button_link": "",
+        "button_bg": "#546659",
+        "button_text": "#FCFCFC",
+        "phone_number": "(360) 907-8928",
+        "email": "info@nwimmersion.com",
+        "address": "Vancouver, WA"
+      }
+    },
+    "nw_model_faq": {
+      "type": "nw-model-faq",
+      "blocks": {
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "question": "What are the dimensions of the Silver Star?",
+            "answer": "The Silver Star measures 8' × 6' with a 7' ceiling, comfortably seating 4–6 people across dual-tier benches."
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "What type of wood is used?",
+            "answer": "We use clear western red cedar sourced from Pacific Northwest mills. It's naturally resistant to moisture, decay, and insects — ideal for sauna conditions."
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "How long does the build process take?",
+            "answer": "Our standard build time is approximately 10 weeks from the date your order is confirmed. Custom options or seasonal demand may adjust the timeline."
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "What heater comes with the Silver Star?",
+            "answer": "The Silver Star includes a Harvia electric heater sized for optimal heat distribution across the full 8'×6' interior."
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you offer delivery and installation?",
+            "answer": "Yes. We deliver throughout the Pacific Northwest and offer full installation. We'll place and level your sauna so it's ready to use on delivery day."
+          }
+        },
+        "faq_6": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I customize the Silver Star?",
+            "answer": "Absolutely. Bespoke options include LED lighting, Bluetooth speakers, custom window configurations, and finish choices."
+          }
+        },
+        "faq_7": {
+          "type": "faq",
+          "settings": {
+            "question": "What is the warranty?",
+            "answer": "Every Silver Star comes with a comprehensive warranty covering structural integrity, materials, and craftsmanship."
+          }
+        },
+        "faq_8": {
+          "type": "faq",
+          "settings": {
+            "question": "What electrical requirements are needed?",
+            "answer": "The Silver Star requires a dedicated 240V circuit. We provide detailed electrical specifications after your order is placed."
+          }
+        },
+        "faq_9": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I visit the workshop before ordering?",
+            "answer": "Yes! We welcome visitors to our Vancouver WA workshop. Schedule a visit to see saunas being built and speak with our craftsmen."
+          }
+        },
+        "faq_10": {
+          "type": "faq",
+          "settings": {
+            "question": "How do I get a quote?",
+            "answer": "Contact us via phone at (360) 907-8928, email info@nwimmersion.com, or use our online quote request form. We respond within 24 hours."
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "faq_6",
+        "faq_7",
+        "faq_8",
+        "faq_9",
+        "faq_10"
+      ],
+      "settings": {
+        "heading": "Frequently Asked Questions (FAQs)",
+        "background_color": "#FCFCFC",
+        "title_color": "#252220",
+        "text_color": "#252220",
+        "accent_color": "#546659",
+        "divider_color": "#f6e8d1"
+      }
+    }
+  },
+  "order": [
+    "nw_model_hero",
+    "nw_model_features",
+    "nw_model_exterior",
+    "nw_model_accessories",
+    "nw_model_process",
+    "nw_model_visit",
+    "nw_model_reviews",
+    "nw_model_quote",
+    "nw_model_faq"
+  ]
+}

@@ -1,0 +1,829 @@
+{%- style -%}
+  #shopify-section-{{ section.id }} .nw-happy-quote {
+    --bg: {{ section.settings.background_color }};
+    --heading: {{ section.settings.heading_color }};
+    --quote: {{ section.settings.quote_color }};
+    --name: {{ section.settings.name_color }};
+    --role: {{ section.settings.role_color }};
+    --button-text: {{ section.settings.button_text_color }};
+    --button-border: {{ section.settings.button_border_color }};
+    --button-bg-hover: {{ section.settings.button_hover_bg }};
+    --button-text-hover: {{ section.settings.button_hover_text }};
+
+    background: var(--bg);
+    padding: {{ section.settings.padding_top }}px 20px {{ section.settings.padding_bottom }}px;
+  }
+
+  #shopify-section-{{ section.id }} .nw-happy-quote__inner {
+    max-width: 980px;
+    min-height: 760px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 28px;
+  }
+
+  #shopify-section-{{ section.id }} .nw-happy-quote__heading {
+    margin: 0;
+    color: var(--heading);
+    font-size: {{ section.settings.heading_font_size_desktop }}px;
+    line-height: 1.08;
+    font-weight: 700;
+    font-family: 'Alata', sans-serif;
+  }
+
+  #shopify-section-{{ section.id }} .nw-happy-quote__mark {
+    margin: 0;
+    color: var(--quote);
+    font-size: {{ section.settings.quote_mark_font_size_desktop }}px;
+    line-height: 0.8;
+    font-weight: 700;
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+
+  #shopify-section-{{ section.id }} .nw-happy-quote__text {
+    margin: 6px auto 10px;
+    width: min(1605px, calc(100vw - 40px));
+    max-width: min(1605px, calc(100vw - 40px));
+    color: var(--quote);
+    font-size: {{ section.settings.quote_font_size_desktop }}px;
+    line-height: 1.35;
+    font-style: italic;
+    font-weight: 500;
+    font-family: 'Quando', Georgia, serif;
+    overflow-wrap: anywhere;
+  }
+
+  #shopify-section-{{ section.id }} .nw-happy-quote__author {
+    margin-top: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  #shopify-section-{{ section.id }} .nw-happy-quote__avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 999px;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+  }
+
+  #shopify-section-{{ section.id }} .nw-happy-quote__avatar img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+
+  #shopify-section-{{ section.id }} .nw-happy-quote__author-text {
+    text-align: left;
+  }
+
+  #shopify-section-{{ section.id }} .nw-happy-quote__name {
+    margin: 0;
+    color: var(--name);
+    font-size: {{ section.settings.name_font_size_desktop }}px;
+    line-height: 1.05;
+    font-weight: 700;
+    font-family: 'Quando', Georgia, serif;
+  }
+
+  #shopify-section-{{ section.id }} .nw-happy-quote__role {
+    margin: 4px 0 0;
+    color: var(--role);
+    font-size: {{ section.settings.role_font_size_desktop }}px;
+    line-height: 1.3;
+    font-weight: 400;
+    font-family: 'Articulat CF', 'Raleway', sans-serif;
+  }
+
+  #shopify-section-{{ section.id }} .nw-happy-quote__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 245px;
+    margin-top: 14px;
+    padding: 17px 30px;
+    border: 2px solid var(--button-border);
+    border-radius: {{ section.settings.button_border_radius }}px;
+    text-decoration: none;
+    color: var(--button-text);
+    font-size: {{ section.settings.button_font_size_desktop }}px;
+    line-height: 1;
+    font-weight: 700;
+    font-family: 'Articulat CF', 'Raleway', sans-serif;
+    transition: all 0.2s ease;
+  }
+
+  #shopify-section-{{ section.id }} .nw-happy-quote__button:hover {
+    background: var(--button-bg-hover);
+    border-color: {{ section.settings.button_hover_border }};
+    color: var(--button-text-hover);
+    transform: translateY(-2px);
+  }
+
+  #shopify-section-{{ section.id }} .nw-happy-quote__slides {
+    width: min(1605px, calc(100vw - 40px));
+    max-width: min(1605px, calc(100vw - 40px));
+    position: relative;
+    overflow: hidden;
+    touch-action: pan-y;
+    cursor: grab;
+    transition: height 320ms ease;
+  }
+
+  #shopify-section-{{ section.id }} .nw-happy-quote__slides.is-dragging {
+    cursor: grabbing;
+    user-select: none;
+  }
+
+  #shopify-section-{{ section.id }} .nw-happy-quote__track {
+    display: flex;
+    align-items: flex-start;
+    will-change: transform;
+  }
+
+  #shopify-section-{{ section.id }} .nw-happy-quote__slide {
+    flex: 0 0 100%;
+    width: 100%;
+  }
+
+  @media (max-width: 1200px) {
+    #shopify-section-{{ section.id }} .nw-happy-quote__inner {
+      min-height: auto;
+      gap: 22px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+    }
+
+    #shopify-section-{{ section.id }} .nw-happy-quote__slides,
+    #shopify-section-{{ section.id }} .nw-happy-quote__text {
+      width: 100%;
+      max-width: 100%;
+    }
+  }
+
+  @media (max-width: 991px) {
+    #shopify-section-{{ section.id }} .nw-happy-quote__inner {
+      min-height: auto;
+      gap: 22px;
+    }
+
+    #shopify-section-{{ section.id }} .nw-happy-quote__heading {
+      font-size: {{ section.settings.heading_font_size_desktop }}px;
+    }
+
+    #shopify-section-{{ section.id }} .nw-happy-quote__mark {
+      font-size: {{ section.settings.quote_mark_font_size_desktop }}px;
+    }
+
+    #shopify-section-{{ section.id }} .nw-happy-quote__text {
+      font-size: {{ section.settings.quote_font_size_desktop }}px;
+    }
+
+    #shopify-section-{{ section.id }} .nw-happy-quote__name {
+      font-size: {{ section.settings.name_font_size_desktop }}px;
+    }
+
+    #shopify-section-{{ section.id }} .nw-happy-quote__role {
+      font-size: {{ section.settings.role_font_size_desktop }}px;
+    }
+
+    #shopify-section-{{ section.id }} .nw-happy-quote__button {
+      font-size: {{ section.settings.button_font_size_desktop }}px;
+      min-width: 210px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    #shopify-section-{{ section.id }} .nw-happy-quote {
+      padding: {{ section.settings.padding_top_mobile }}px 16px {{ section.settings.padding_bottom_mobile }}px;
+    }
+
+    #shopify-section-{{ section.id }} .nw-happy-quote__inner {
+      min-height: auto;
+      gap: 18px;
+    }
+
+    #shopify-section-{{ section.id }} .nw-happy-quote__heading {
+      font-size: {{ section.settings.heading_font_size_mobile }}px;
+    }
+
+    #shopify-section-{{ section.id }} .nw-happy-quote__mark {
+      font-size: {{ section.settings.quote_mark_font_size_mobile }}px;
+    }
+
+    #shopify-section-{{ section.id }} .nw-happy-quote__text {
+      width: 100%;
+      max-width: 100%;
+      font-size: {{ section.settings.quote_font_size_mobile }}px;
+      max-width: 100%;
+    }
+
+    #shopify-section-{{ section.id }} .nw-happy-quote__author {
+      gap: 12px;
+    }
+
+    #shopify-section-{{ section.id }} .nw-happy-quote__name {
+      font-size: {{ section.settings.name_font_size_mobile }}px;
+    }
+
+    #shopify-section-{{ section.id }} .nw-happy-quote__role {
+      font-size: {{ section.settings.role_font_size_mobile }}px;
+    }
+
+    #shopify-section-{{ section.id }} .nw-happy-quote__avatar {
+      width: 58px;
+      height: 58px;
+    }
+
+    #shopify-section-{{ section.id }} .nw-happy-quote__button {
+      min-width: 196px;
+      padding: 14px 22px;
+      font-size: {{ section.settings.button_font_size_mobile }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section class="nw-happy-quote">
+  <div class="nw-happy-quote__inner">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="nw-happy-quote__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+
+    {%- assign has_review_blocks = false -%}
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'review' -%}
+        {%- assign has_review_blocks = true -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+
+    {%- if has_review_blocks -%}
+      <p class="nw-happy-quote__mark" aria-hidden="true">&ldquo;</p>
+
+      <div class="nw-happy-quote__slides" data-review-slides>
+        <div class="nw-happy-quote__track" data-review-track>
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'review' -%}
+              <div class="nw-happy-quote__slide" data-review-slide {{ block.shopify_attributes }}>
+                {%- if block.settings.quote != blank -%}
+                  <p class="nw-happy-quote__text">{{ block.settings.quote }}</p>
+                {%- endif -%}
+
+                <div class="nw-happy-quote__author">
+                  <div class="nw-happy-quote__avatar">
+                    {%- if block.settings.author_image != blank -%}
+                      {{ block.settings.author_image | image_url: width: 160 | image_tag: alt: block.settings.author_name, loading: 'lazy', width: 160, height: 160 }}
+                    {%- else -%}
+                      {{ 'image' | placeholder_svg_tag }}
+                    {%- endif -%}
+                  </div>
+
+                  <div class="nw-happy-quote__author-text">
+                    {%- if block.settings.author_name != blank -%}
+                      <p class="nw-happy-quote__name">{{ block.settings.author_name }}</p>
+                    {%- endif -%}
+
+                    {%- if block.settings.author_role != blank -%}
+                      <p class="nw-happy-quote__role">{{ block.settings.author_role }}</p>
+                    {%- endif -%}
+                  </div>
+                </div>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- else -%}
+      <p class="nw-happy-quote__mark" aria-hidden="true">&ldquo;</p>
+
+      {%- if section.settings.quote != blank -%}
+        <p class="nw-happy-quote__text">{{ section.settings.quote }}</p>
+      {%- endif -%}
+
+      <div class="nw-happy-quote__author">
+        <div class="nw-happy-quote__avatar">
+          {%- if section.settings.author_image != blank -%}
+            {{ section.settings.author_image | image_url: width: 160 | image_tag: alt: section.settings.author_name, loading: 'lazy', width: 160, height: 160 }}
+          {%- else -%}
+            {{ 'image' | placeholder_svg_tag }}
+          {%- endif -%}
+        </div>
+
+        <div class="nw-happy-quote__author-text">
+          {%- if section.settings.author_name != blank -%}
+            <p class="nw-happy-quote__name">{{ section.settings.author_name }}</p>
+          {%- endif -%}
+
+          {%- if section.settings.author_role != blank -%}
+            <p class="nw-happy-quote__role">{{ section.settings.author_role }}</p>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    <p class="nw-happy-quote__mark" aria-hidden="true">&rdquo;</p>
+
+    {%- if section.settings.button_label != blank -%}
+      <a class="nw-happy-quote__button" href="{{ section.settings.button_link }}">{{ section.settings.button_label }}</a>
+    {%- endif -%}
+  </div>
+</section>
+
+<script>
+  (() => {
+    const sectionEl = document.getElementById('shopify-section-{{ section.id }}');
+    if (!sectionEl) return;
+
+    const slidesWrap = sectionEl.querySelector('[data-review-slides]');
+    const track = sectionEl.querySelector('[data-review-track]');
+    const slides = sectionEl.querySelectorAll('[data-review-slide]');
+    if (!slidesWrap || !track || !slides.length || slides.length < 2) return;
+
+    const intervalSeconds = Number({{ section.settings.review_duration_seconds | default: 5 }});
+    const safeSeconds = Number.isFinite(intervalSeconds) && intervalSeconds > 0 ? intervalSeconds : 5;
+    const intervalMs = safeSeconds * 1000;
+    const autoRotateEnabled = {{ section.settings.auto_rotate | default: true | json }};
+
+    let activeIndex = 0;
+    let autoTimer = null;
+    let isDown = false;
+    let startX = 0;
+    let movedX = 0;
+    const dragThreshold = 40;
+
+    const getWrapWidth = () => slidesWrap.clientWidth;
+
+    const setTransform = (index, dragOffset = 0, animate = true) => {
+      const baseX = -index * getWrapWidth();
+      track.style.transition = animate ? 'transform 420ms ease' : 'none';
+      track.style.transform = `translate3d(${baseX + dragOffset}px, 0, 0)`;
+    };
+
+    const syncWrapHeight = (animate = true) => {
+      const activeSlide = slides[activeIndex];
+      if (!activeSlide) return;
+
+      if (!animate) {
+        const previousTransition = slidesWrap.style.transition;
+        slidesWrap.style.transition = 'none';
+        slidesWrap.style.height = `${activeSlide.scrollHeight}px`;
+        // Force reflow, then restore transition.
+        void slidesWrap.offsetHeight;
+        slidesWrap.style.transition = previousTransition;
+        return;
+      }
+
+      slidesWrap.style.height = `${activeSlide.scrollHeight}px`;
+    };
+
+    const goToSlide = (nextIndex) => {
+      activeIndex = (nextIndex + slides.length) % slides.length;
+      setTransform(activeIndex, 0, true);
+      syncWrapHeight(true);
+    };
+
+    const nextSlide = () => goToSlide(activeIndex + 1);
+    const prevSlide = () => goToSlide(activeIndex - 1);
+
+    const startAuto = () => {
+      if (!autoRotateEnabled) return;
+      if (autoTimer) clearInterval(autoTimer);
+      autoTimer = setInterval(nextSlide, intervalMs);
+    };
+
+    const restartAuto = () => {
+      if (autoTimer) clearInterval(autoTimer);
+      startAuto();
+    };
+
+    const onPointerDown = (event) => {
+      isDown = true;
+      startX = event.clientX;
+      movedX = 0;
+      slidesWrap.classList.add('is-dragging');
+
+      if (autoTimer) clearInterval(autoTimer);
+    };
+
+    const onPointerMove = (event) => {
+      if (!isDown) return;
+      movedX = event.clientX - startX;
+      setTransform(activeIndex, movedX, false);
+    };
+
+    const onPointerUp = () => {
+      if (!isDown) return;
+      isDown = false;
+      slidesWrap.classList.remove('is-dragging');
+
+      if (Math.abs(movedX) >= dragThreshold) {
+        if (movedX < 0) {
+          nextSlide();
+        } else {
+          prevSlide();
+        }
+      } else {
+        setTransform(activeIndex, 0, true);
+        syncWrapHeight(true);
+      }
+
+      restartAuto();
+    };
+
+    slidesWrap.addEventListener('pointerdown', onPointerDown);
+    slidesWrap.addEventListener('pointermove', onPointerMove);
+    slidesWrap.addEventListener('pointerup', onPointerUp);
+    slidesWrap.addEventListener('pointerleave', onPointerUp);
+    slidesWrap.addEventListener('pointercancel', onPointerUp);
+
+    // Touch fallback for browsers where Pointer Events are not available.
+    if (!window.PointerEvent) {
+      slidesWrap.addEventListener('touchstart', (event) => {
+        if (!event.touches || !event.touches.length) return;
+        onPointerDown({ clientX: event.touches[0].clientX });
+      }, { passive: true });
+
+      slidesWrap.addEventListener('touchmove', (event) => {
+        if (!event.touches || !event.touches.length) return;
+        onPointerMove({ clientX: event.touches[0].clientX });
+      }, { passive: true });
+
+      slidesWrap.addEventListener('touchend', onPointerUp);
+      slidesWrap.addEventListener('touchcancel', onPointerUp);
+    }
+
+    slidesWrap.addEventListener('mouseenter', () => {
+      if (autoTimer) clearInterval(autoTimer);
+    });
+
+    slidesWrap.addEventListener('mouseleave', () => {
+      if (!isDown) startAuto();
+    });
+
+    window.addEventListener('resize', () => {
+      setTransform(activeIndex, 0, false);
+      syncWrapHeight(false);
+    });
+
+    setTransform(activeIndex, 0, false);
+    syncWrapHeight(false);
+    startAuto();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "NW Happy Customers Quote",
+  "tag": "section",
+  "class": "nw-happy-customers-quote-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Healthy & Happy Customers"
+    },
+    {
+      "type": "textarea",
+      "id": "quote",
+      "label": "Quote",
+      "default": "New sauna selections are great! They were very helpful. I recommend 100%"
+    },
+   
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Contact Us Today!"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#0f3509"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "quote_color",
+      "label": "Quote and marks",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "name_color",
+      "label": "Name",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "role_color",
+      "label": "Role",
+      "default": "#f2f2f2"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_border_color",
+      "label": "Button border",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_bg",
+      "label": "Button hover background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_text",
+      "label": "Button hover text",
+      "default": "#0f3509"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_border",
+      "label": "Button hover border",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size_desktop",
+      "label": "Heading size desktop",
+      "min": 18,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 65
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size_mobile",
+      "label": "Heading size mobile",
+      "min": 16,
+      "max": 64,
+      "step": 1,
+      "unit": "px",
+      "default": 34
+    },
+    {
+      "type": "range",
+      "id": "quote_mark_font_size_desktop",
+      "label": "Quote mark size desktop",
+      "min": 20,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 112
+    },
+    {
+      "type": "range",
+      "id": "quote_mark_font_size_mobile",
+      "label": "Quote mark size mobile",
+      "min": 20,
+      "max": 110,
+      "step": 2,
+      "unit": "px",
+      "default": 74
+    },
+    {
+      "type": "range",
+      "id": "quote_font_size_desktop",
+      "label": "Quote text size desktop",
+      "min": 14,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "quote_font_size_mobile",
+      "label": "Quote text size mobile",
+      "min": 12,
+      "max": 52,
+      "step": 1,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "name_font_size_desktop",
+      "label": "Author name size desktop",
+      "min": 14,
+      "max": 72,
+      "step": 1,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "name_font_size_mobile",
+      "label": "Author name size mobile",
+      "min": 12,
+      "max": 44,
+      "step": 1,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "role_font_size_desktop",
+      "label": "Author role size desktop",
+      "min": 10,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "role_font_size_mobile",
+      "label": "Author role size mobile",
+      "min": 10,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "label": "Button border radius",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "header",
+      "content": "Button font size"
+    },
+    {
+      "type": "range",
+      "id": "button_font_size_desktop",
+      "label": "Desktop",
+      "min": 12,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "button_font_size_mobile",
+      "label": "Mobile",
+      "min": 10,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Review rotation"
+    },
+    {
+      "type": "checkbox",
+      "id": "auto_rotate",
+      "label": "Enable auto rotate",
+      "default": true
+    },
+    {
+      "type": "number",
+      "id": "review_duration_seconds",
+      "label": "Auto change time (seconds)",
+      "default": 3
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top (desktop)",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom (desktop)",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top (mobile)",
+      "min": 16,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom (mobile)",
+      "min": 16,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 50
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote",
+          "default": "New sauna selections are great! They were very helpful. I recommend 100%"
+        },
+        {
+          "type": "image_picker",
+          "id": "author_image",
+          "label": "Author image"
+        },
+        {
+          "type": "text",
+          "id": "author_name",
+          "label": "Author name",
+          "default": "Dawndi McQuiddy"
+        },
+        {
+          "type": "text",
+          "id": "author_role",
+          "label": "Author role",
+          "default": "Commercial Property Manager"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "NW Happy Customers Quote",
+      "blocks": [
+        {
+          "type": "review",
+          "settings": {
+            "quote": "New sauna selections are great! They were very helpful. I recommend 100%",
+            "author_name": "Dawndi McQuiddy",
+            "author_role": "Commercial Property Manager"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "quote": "Excellent support from start to finish. We love our new setup.",
+            "author_name": "Alyssa Martin",
+            "author_role": "Business Owner"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

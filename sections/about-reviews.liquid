@@ -1,0 +1,667 @@
+{% liquid
+  assign review_blocks = section.blocks | where: 'type', 'review'
+  assign heading_blocks = section.blocks | where: 'type', 'heading'
+  assign button_blocks = section.blocks | where: 'type', 'button'
+
+  assign autoplay = false
+  if section.settings.auto_rotate and review_blocks.size > 1
+    assign autoplay = true
+  endif
+
+  assign slider_aria_label = section.settings.slider_aria_label | default: 'Client reviews'
+  assign slider_aria_label_escaped = slider_aria_label | escape
+  assign slider_attributes = 'aria-label="' | append: slider_aria_label_escaped | append: '"'
+%}
+
+{% capture slides %}
+  {% for block in review_blocks %}
+    {% liquid
+      assign reviewer_initial = block.settings.reviewer_name | default: 'A' | strip | slice: 0 | upcase
+    %}
+    {% capture slide_content %}
+      <article class="about-reviews__slide-content" {{ block.shopify_attributes }}>
+        <span class="about-reviews__quote about-reviews__quote--open" aria-hidden="true">&ldquo;</span>
+        <blockquote class="about-reviews__review">{{ block.settings.review_text | escape | newline_to_br }}</blockquote>
+        <div class="about-reviews__author">
+          <div class="about-reviews__avatar">
+            {% if block.settings.reviewer_image != blank %}
+              {{
+                block.settings.reviewer_image
+                | image_url: width: 160
+                | image_tag:
+                  alt: block.settings.reviewer_name,
+                  widths: '52,64,80,120,160',
+                  sizes: '(max-width: 749px) 52px, 64px',
+                  loading: 'lazy',
+                  class: 'about-reviews__avatar-image'
+              }}
+            {% else %}
+              <span class="about-reviews__avatar-fallback">{{ reviewer_initial }}</span>
+            {% endif %}
+          </div>
+          <div class="about-reviews__author-meta">
+            <p class="about-reviews__author-name">{{ block.settings.reviewer_name }}</p>
+            {% if block.settings.reviewer_role != blank %}
+              <p class="about-reviews__author-role">{{ block.settings.reviewer_role }}</p>
+            {% endif %}
+          </div>
+        </div>
+        <span class="about-reviews__quote about-reviews__quote--close" aria-hidden="true">&rdquo;</span>
+      </article>
+    {% endcapture %}
+
+    {% render 'slideshow-slide',
+      index: forloop.index0,
+      children: slide_content,
+      class: 'about-reviews__slide'
+    %}
+  {% endfor %}
+{% endcapture %}
+
+{% capture controls %}
+  {% if section.settings.show_pagination and review_blocks.size > 1 %}
+    {%- render 'slideshow-controls',
+      style: 'dots',
+      item_count: review_blocks.size,
+      show_arrows: false,
+      controls_on_media: false,
+      pagination_position: 'center',
+      class: 'about-reviews__controls'
+    -%}
+  {% endif %}
+{% endcapture %}
+
+<div class="section-background color-{{ section.settings.color_scheme }}"></div>
+<section
+  class="section section--{{ section.settings.section_width }} color-{{ section.settings.color_scheme }} spacing-style about-reviews"
+  style="
+    {% render 'spacing-padding', settings: section.settings %}
+    --about-reviews-background: {{ section.settings.background }};
+    --about-reviews-slide-background: {{ section.settings.slide_background }};
+    --about-reviews-heading-color: {{ section.settings.heading_color }};
+    --about-reviews-text-color: {{ section.settings.text_color }};
+    --about-reviews-meta-color: {{ section.settings.meta_color }};
+    --about-reviews-quote-color: {{ section.settings.quote_color }};
+    --about-reviews-button-text: {{ section.settings.button_text_color }};
+    --about-reviews-button-background: {{ section.settings.button_background_color }};
+    --about-reviews-button-border: {{ section.settings.button_border_color }};
+    --about-reviews-button-hover-text: {{ section.settings.button_hover_text_color }};
+    --about-reviews-button-hover-background: {{ section.settings.button_hover_background_color }};
+    --about-reviews-button-hover-border: {{ section.settings.button_hover_border_color }};
+    --about-reviews-slide-gap: {{ section.settings.slide_gap }}px;
+    --about-reviews-slide-margin-desktop: {{ section.settings.slide_margin_horizontal_desktop }}px;
+    --about-reviews-slide-margin-mobile: {{ section.settings.slide_margin_horizontal_mobile }}px;
+  "
+>
+  <div class="about-reviews__inner">
+    {% for block in heading_blocks %}
+      {% if block.settings.heading != blank %}
+        <h2 class="about-reviews__heading" {{ block.shopify_attributes }}>{{ block.settings.heading }}</h2>
+      {% endif %}
+    {% endfor %}
+
+    {% if review_blocks.size > 0 %}
+      {% render 'slideshow',
+        class: 'about-reviews__slideshow',
+        slides: slides,
+        controls: controls,
+        slide_count: review_blocks.size,
+        autoplay: autoplay,
+        autoplay_speed: section.settings.auto_rotate_speed,
+        show_arrows: false,
+        infinite: true,
+        auto_hide_controls: false,
+        attributes: slider_attributes
+      %}
+    {% endif %}
+
+    {% for block in button_blocks %}
+      {% if block.settings.button_label != blank %}
+        <a
+          {% if block.settings.button_link == blank %}
+            role="link"
+            aria-disabled="true"
+          {% else %}
+            href="{{ block.settings.button_link }}"
+          {% endif %}
+          class="button button-secondary about-reviews__cta"
+          {{ block.shopify_attributes }}
+        >
+          {{ block.settings.button_label }}
+        </a>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+{% stylesheet %}
+  .about-reviews-section .about-reviews {
+    background: var(--about-reviews-background) !important;
+  }
+
+  .about-reviews__inner {
+    width: min(100%, 1200px);
+    margin-inline: auto;
+    display: grid;
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+    text-align: center;
+  }
+
+  .about-reviews__heading {
+    margin: 0;
+    color: var(--about-reviews-heading-color);
+    font-family: var(--font-h1--family);
+    font-style: var(--font-h1--style);
+    font-weight: 700;
+    font-size: clamp(2rem, 4vw, 4rem);
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  .about-reviews__slideshow {
+    width: 100%;
+    max-width: min(100%, 1670px);
+    margin-inline: auto;
+  }
+
+  .about-reviews__slideshow slideshow-slides {
+    gap: var(--about-reviews-slide-gap, 50px);
+  }
+
+  .about-reviews__slideshow slideshow-container {
+    background: transparent;
+  }
+
+  .about-reviews__slide {
+    width: 100%;
+  }
+
+  .about-reviews__slide-content {
+    min-height: clamp(18rem, 32vw, 24rem);
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: clamp(0.75rem, 1.6vw, 1.35rem);
+    padding: clamp(1.5rem, 3vw, 3rem);
+    margin: 0 var(--about-reviews-slide-margin-desktop, 50px);
+    background-color: var(--about-reviews-slide-background);
+    border-radius: 12px;
+  }
+
+  .about-reviews__quote {
+    color: var(--about-reviews-quote-color);
+    font-family: var(--font-paragraph--family);
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 0.7;
+    opacity: 0.98;
+  }
+
+  .about-reviews__quote--close {
+    margin-top: clamp(0.25rem, 1vw, 0.5rem);
+  }
+
+  .about-reviews__review {
+    margin: 0;
+    max-width: 72ch;
+    color: var(--about-reviews-text-color);
+    font-family: var(--font-paragraph--family);
+    font-style: italic;
+    font-weight: var(--font-paragraph--weight);
+    font-size: clamp(1.1rem, 2.15vw, 2.25rem);
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  .about-reviews__author {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem;
+  }
+
+  .about-reviews__avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: rgb(255 255 255 / 14%);
+    flex-shrink: 0;
+  }
+
+  .about-reviews__avatar-image,
+  .about-reviews__avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .about-reviews__avatar-fallback {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    color: var(--about-reviews-text-color);
+    font-family: var(--font-h5--family);
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  .about-reviews__author-meta {
+    text-align: left;
+  }
+
+  .about-reviews__author-name {
+    margin: 0;
+    color: var(--about-reviews-text-color);
+    font-family: var(--font-h2--family);
+    font-style: var(--font-h2--style);
+    font-weight: var(--font-h2--weight);
+    font-size: clamp(1.4rem, 2.2vw, 3rem);
+    line-height: 1.05;
+  }
+
+  .about-reviews__author-role {
+    margin: 0.2rem 0 0;
+    color: var(--about-reviews-meta-color);
+    font-family: var(--font-paragraph--family);
+    font-style: var(--font-paragraph--style);
+    font-size: clamp(0.95rem, 1.15vw, 1.5rem);
+    line-height: 1.3;
+  }
+
+  .about-reviews__controls {
+    margin-top: 0.6rem;
+    min-height: 0;
+  }
+
+  .about-reviews__controls .slideshow-controls__dots button {
+    --color: rgb(255 255 255 / 45%);
+    --color-active: rgb(255 255 255 / 100%);
+    --color-hover: rgb(255 255 255 / 80%);
+  }
+
+  .about-reviews__cta {
+    justify-self: center;
+    min-width: clamp(12rem, 18vw, 16rem);
+    --button-color: var(--about-reviews-button-text);
+    --button-background-color: var(--about-reviews-button-background);
+    --button-border-color: var(--about-reviews-button-border);
+    --button-border-width: 2px;
+    border-radius: 14px;
+  }
+
+  .about-reviews__cta:hover {
+    --button-color: var(--about-reviews-button-hover-text);
+    --button-background-color: var(--about-reviews-button-hover-background);
+    --button-border-color: var(--about-reviews-button-hover-border);
+  }
+
+  .about-reviews__cta[aria-disabled='true'] {
+    opacity: 0.6;
+  }
+
+  @media screen and (max-width: 989px) {
+    .about-reviews__review {
+      max-width: 60ch;
+      font-size: clamp(1.1rem, 3vw, 1.6rem);
+    }
+
+    .about-reviews__author-name {
+      font-size: clamp(1.35rem, 4vw, 2rem);
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .about-reviews__inner {
+      width: 100%;
+      gap: 1.2rem;
+    }
+
+    .about-reviews__heading {
+      font-size: clamp(1.8rem, 10vw, 2.6rem);
+    }
+
+    .about-reviews__slide-content {
+      min-height: auto;
+      padding-inline: 0;
+      margin: 0 var(--about-reviews-slide-margin-mobile, 20px);
+    }
+
+    .about-reviews__quote {
+      font-size: clamp(2.5rem, 12vw, 4rem);
+    }
+
+    .about-reviews__review {
+      max-width: 34ch;
+      font-size: clamp(1rem, 5.3vw, 1.35rem);
+      line-height: 1.5;
+    }
+
+    .about-reviews__author {
+      gap: 0.7rem;
+    }
+
+    .about-reviews__avatar {
+      width: 52px;
+      height: 52px;
+    }
+
+    .about-reviews__author-name {
+      font-size: clamp(1.2rem, 6vw, 1.55rem);
+    }
+
+    .about-reviews__author-role {
+      font-size: 0.95rem;
+    }
+
+    .about-reviews__cta {
+      width: 100%;
+      max-width: 19rem;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "About reviews",
+  "tag": "section",
+  "class": "about-reviews-section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "auto_rotate",
+      "label": "Auto rotate reviews",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "auto_rotate_speed",
+      "label": "Auto rotate speed",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "unit": "sec",
+      "default": 5,
+      "visible_if": "{{ section.settings.auto_rotate == true }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pagination",
+      "label": "Show pagination dots",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "slider_aria_label",
+      "label": "Slider accessibility label",
+      "default": "Client reviews"
+    },
+    {
+      "type": "range",
+      "id": "slide_gap",
+      "label": "Slide gap",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "slide_margin_horizontal_desktop",
+      "label": "Slide horizontal margin (desktop)",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "slide_margin_horizontal_mobile",
+      "label": "Slide horizontal margin (mobile)",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "Section width",
+      "options": [
+        {
+          "value": "page-width",
+          "label": "Page"
+        },
+        {
+          "value": "full-width",
+          "label": "Full"
+        }
+      ],
+      "default": "full-width"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "slide_background",
+      "label": "Slide Background",
+      "default": "#546659"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#546659"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Review text color",
+      "default": "#f5f7f2"
+    },
+    {
+      "type": "color",
+      "id": "meta_color",
+      "label": "Reviewer role color",
+      "default": "#d8ddd5"
+    },
+    {
+      "type": "color",
+      "id": "quote_color",
+      "label": "Quote icon color",
+      "default": "#f5f7f2"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text color",
+      "default": "#546659"
+    },
+    {
+      "type": "color",
+      "id": "button_background_color",
+      "label": "Button background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_border_color",
+      "label": "Button border color",
+      "default": "#546659"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_text_color",
+      "label": "Button hover text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_background_color",
+      "label": "Button hover background color",
+      "default": "#546659"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_border_color",
+      "label": "Button hover border color",
+      "default": "#546659"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "Top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "Bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 72
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "name": "Heading",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Healthy & Happy Customers"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "Button",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label",
+          "default": "Contact Us Today!"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
+        }
+      ]
+    },
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "review_text",
+          "label": "Review text",
+          "default": "Eric is an amazing sauna builder, very professional and does high quality work with attention to detail. Michelle and Eric's passion for sauna and cold plunge really shows!"
+        },
+        {
+          "type": "text",
+          "id": "reviewer_name",
+          "label": "Reviewer name",
+          "default": "Marie McDonell"
+        },
+        {
+          "type": "text",
+          "id": "reviewer_role",
+          "label": "Reviewer role",
+          "default": "Home Builder"
+        },
+        {
+          "type": "image_picker",
+          "id": "reviewer_image",
+          "label": "Reviewer image"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "About reviews",
+      "category": "Text",
+      "blocks": [
+        {
+          "type": "heading",
+          "settings": {
+            "heading": "Healthy & Happy Customers"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "review_text": "Eric is an amazing sauna builder, very professional and does high quality work with attention to detail. Michelle and Eric's passion for sauna and cold plunge really shows! I highly recommend this company for your sauna needs.",
+            "reviewer_name": "Marie McDonell",
+            "reviewer_role": "Home Builder"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "review_text": "From design to delivery, the whole process was smooth and thoughtful. The craftsmanship is exceptional and the install team treated our home with care.",
+            "reviewer_name": "David Carlson",
+            "reviewer_role": "Architect"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "review_text": "Our sauna has become part of our daily rhythm. It looks beautiful, heats up quickly, and feels like a premium spa experience every single day.",
+            "reviewer_name": "Leah Thompson",
+            "reviewer_role": "Wellness Coach"
+          }
+        },
+        {
+          "type": "button",
+          "settings": {
+            "button_label": "Contact Us Today!"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

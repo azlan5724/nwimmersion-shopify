@@ -1,0 +1,908 @@
+
+
+<style>
+  @font-face {
+    font-family: 'Alata';
+    src: url('{{ "Alata-Regular.ttf" | asset_url }}') format('truetype');
+    font-display: swap;
+  }
+
+  .story-split {
+   background-color: {{ section.settings.section_bg_color | default: '#0b4a09' }};
+   margin-top: {{ section.settings.margin_top_desktop | default: 0 }}px;
+   margin-right: {{ section.settings.margin_right_desktop | default: 0 }}px;
+   margin-bottom: {{ section.settings.margin_bottom_desktop | default: 0 }}px;
+   margin-left: {{ section.settings.margin_left_desktop | default: 0 }}px;
+   padding-top: {{ section.settings.padding_top_desktop | default: 56 }}px;
+   padding-right: {{ section.settings.padding_right_desktop | default: 80 }}px;
+   padding-bottom: {{ section.settings.padding_bottom_desktop | default: 56 }}px;
+   padding-left: {{ section.settings.padding_left_desktop | default: 80 }}px;
+  }
+
+  #shopify-section-{{ section.id }} .story-split__inner {
+    max-width: {{ section.settings.section_max_width }}px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: start;
+    gap: 52px;
+  }
+
+  #shopify-section-{{ section.id }} .story-split__content {
+    max-width: 760px;
+  }
+
+  #shopify-section-{{ section.id }} .story-split__heading {
+    margin: 0;
+    color: {{ section.settings.heading_color }};
+    font-size: {{ section.settings.heading_size_desktop }}px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.8px;
+    font-family:
+      {% case section.settings.heading_font_family %}
+        {% when 'alata' %}
+          'Alata', sans-serif
+        {% when 'roboto' %}
+          'Roboto',sans-serif
+        {% else %}
+          var(--font-heading--family)
+      {% endcase %};
+  }
+
+  #shopify-section-{{ section.id }} .story-split__subheading {
+    margin: 18px 0 0;
+    color: {{ section.settings.subheading_color }};
+    font-size: {{ section.settings.subheading_size_desktop }}px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-family:
+      {% case section.settings.subheading_font_family %}
+        {% when 'alata' %}
+          'Alata', sans-serif
+        {% when 'roboto' %}
+          'Roboto', 'Helvetica Neue', Arial, sans-serif
+        {% else %}
+          var(--font-paragraph--family)
+      {% endcase %};
+  }
+
+  #shopify-section-{{ section.id }} .story-split__body {
+    margin-top: 40px;
+    color: {{ section.settings.body_color }};
+    font-size: {{ section.settings.body_size_desktop }}px;
+    font-weight: 400;
+    line-height: 1.5;
+    font-family:
+      {% case section.settings.body_font_family %}
+        {% when 'alata' %}
+          'Alata', sans-serif
+        {% when 'roboto' %}
+          'Roboto', 'Helvetica Neue', Arial, sans-serif
+        {% else %}
+          var(--font-paragraph--family)
+      {% endcase %};
+  }
+
+  #shopify-section-{{ section.id }} .story-split__body p {
+    margin: 0;
+  }
+
+  #shopify-section-{{ section.id }} .story-split__body > * + * {
+    margin-top: 18px;
+  }
+
+  #shopify-section-{{ section.id }} .story-split__button-wrap {
+    margin-top: 54px;
+  }
+
+  #shopify-section-{{ section.id }} .story-split__button-wrap--mobile {
+    display: none;
+    margin-top: 28px;
+  }
+
+  #shopify-section-{{ section.id }} .story-split__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 260px;
+    text-decoration: none;
+    background-color: transparent;
+    color: {{ section.settings.button_text_color }};
+    border: 2px solid {{ section.settings.button_border_color }};
+    border-radius: {{ section.settings.button_border_radius }}px;
+    padding: 16px 30px;
+    font-size: {{ section.settings.button_size_desktop }}px;
+    font-weight: 700;
+    line-height: 1.2;
+    transition: all 0.25s ease;
+    font-family:
+      {% case section.settings.button_font_family %}
+        {% when 'alata' %}
+          'Alata', sans-serif
+        {% when 'roboto' %}
+          'Roboto', 'Helvetica Neue', Arial, sans-serif
+        {% else %}
+          var(--font-paragraph--family)
+      {% endcase %};
+  }
+
+  #shopify-section-{{ section.id }} .story-split__button:hover {
+    background-color: {{ section.settings.button_hover_bg_color }};
+    color: {{ section.settings.button_hover_text_color }};
+    border-color: {{ section.settings.button_hover_border_color }};
+    transform: translateY(-2px);
+  }
+
+  #shopify-section-{{ section.id }} .story-split__media {
+    width: 100%;
+    max-width: 590px;
+    margin-left: auto;
+    position: relative;
+  }
+
+  #shopify-section-{{ section.id }} .story-split__media--rotating {
+    height: 647px;
+    overflow: hidden;
+    transition: height 0.35s ease;
+  }
+
+  #shopify-section-{{ section.id }} .story-split__image {
+    width: 100%;
+    height: 647px;
+    border-radius: 38px;
+    object-fit: cover;
+    display: block;
+  }
+
+  #shopify-section-{{ section.id }} .story-split__image--slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+
+  #shopify-section-{{ section.id }} .story-split__image--slide.is-active {
+    opacity: 1;
+  }
+
+  #shopify-section-{{ section.id }} .story-split__placeholder {
+    width: 100%;
+    height: 647px;
+    border-radius: 38px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  @media (max-width: 1024px) {
+    #shopify-section-{{ section.id }} .story-split {
+      margin-top: {{ section.settings.margin_top_mobile | default: 0 }}px;
+      margin-right: {{ section.settings.margin_right_mobile | default: 0 }}px;
+      margin-bottom: {{ section.settings.margin_bottom_mobile | default: 0 }}px;
+      margin-left: {{ section.settings.margin_left_mobile | default: 0 }}px;
+      padding-top: {{ section.settings.padding_top_mobile | default: 34 }}px;
+      padding-right: {{ section.settings.padding_right_mobile | default: 16 }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile | default: 34 }}px;
+      padding-left: {{ section.settings.padding_left_mobile | default: 16 }}px;
+    }
+
+    #shopify-section-{{ section.id }} .story-split__inner {
+      gap: 32px;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    }
+
+    #shopify-section-{{ section.id }} .story-split__heading {
+      font-size: {{ section.settings.heading_size_mobile }}px;
+    }
+
+    #shopify-section-{{ section.id }} .story-split__subheading {
+      font-size: {{ section.settings.subheading_size_mobile }}px;
+    }
+
+    #shopify-section-{{ section.id }} .story-split__body {
+      font-size: {{ section.settings.body_size_mobile }}px;
+    }
+
+    #shopify-section-{{ section.id }} .story-split__button {
+      font-size: {{ section.settings.button_size_mobile }}px;
+    }
+
+    #shopify-section-{{ section.id }} .story-split__image,
+    #shopify-section-{{ section.id }} .story-split__placeholder {
+      height: 600px;
+    }
+
+    #shopify-section-{{ section.id }} .story-split__image {
+      object-fit: cover;
+      object-position: center center;
+    }
+
+    #shopify-section-{{ section.id }} .story-split__media--rotating {
+      height: 600px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    #shopify-section-{{ section.id }} .story-split__inner {
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    #shopify-section-{{ section.id }} .story-split__button-wrap {
+      display: none;
+    }
+
+    #shopify-section-{{ section.id }} .story-split__button-wrap--mobile {
+      display: block;
+    }
+
+    #shopify-section-{{ section.id }} .story-split__heading {
+      line-height: 1.12;
+    }
+
+    #shopify-section-{{ section.id }} .story-split__subheading {
+      margin-top: 12px;
+    }
+
+    #shopify-section-{{ section.id }} .story-split__body {
+      margin-top: 20px;
+    }
+
+    #shopify-section-{{ section.id }} .story-split__button-wrap {
+      margin-top: 28px;
+    }
+
+    #shopify-section-{{ section.id }} .story-split__button {
+      min-width: 220px;
+      padding: 14px 24px;
+    }
+
+    #shopify-section-{{ section.id }} .story-split__media {
+      max-width: 100%;
+    }
+
+    #shopify-section-{{ section.id }} .story-split__image,
+    #shopify-section-{{ section.id }} .story-split__placeholder {
+      height: 460px;
+      border-radius: 28px;
+      object-fit: cover;
+      object-position: center center;
+    }
+
+    #shopify-section-{{ section.id }} .story-split__media--rotating {
+      height: 460px;
+    }
+  }
+</style>
+
+<section class="story-split" {{ section.shopify_attributes }}>
+  <div class="story-split__inner">
+    <div class="story-split__content">
+      {% if section.settings.heading != blank %}
+        <h2 class="story-split__heading">{{ section.settings.heading }}</h2>
+      {% endif %}
+
+      {% if section.settings.subheading != blank %}
+        <p class="story-split__subheading">{{ section.settings.subheading }}</p>
+      {% endif %}
+
+      {% if section.blocks.size > 0 %}
+        <div class="story-split__body">
+          {% for block in section.blocks %}
+            {% if block.type == 'paragraph' and block.settings.text != blank %}
+              <div {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% if section.settings.button_text != blank %}
+        <div class="story-split__button-wrap">
+          <a href="{{ section.settings.button_link | default: '#' }}" class="story-split__button">
+            {{ section.settings.button_text }}
+          </a>
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="story-split__media story-split__media--rotating" data-rotation-speed="{{ section.settings.image_change_speed }}">
+      {% for block in section.blocks %}
+        {% if block.type == 'slide_image' and block.settings.image != blank %}
+          <img
+            class="story-split__image story-split__image--slide story-split__image--block{% if forloop.first %} is-active{% endif %}"
+            src="{{ block.settings.image | image_url: width: 1400 }}"
+            alt="{{ block.settings.image_alt | default: section.settings.heading | escape }}"
+            loading="lazy"
+            width="{{ block.settings.image.width }}"
+            height="{{ block.settings.image.height }}"
+            {{ block.shopify_attributes }}
+          >
+        {% endif %}
+      {% endfor %}
+
+      {% if section.settings.image != blank %}
+        <img
+          class="story-split__image story-split__image--slide story-split__image--fallback"
+          src="{{ section.settings.image | image_url: width: 1400 }}"
+          alt="{{ section.settings.image_alt | default: section.settings.heading | escape }}"
+          loading="lazy"
+          width="{{ section.settings.image.width }}"
+          height="{{ section.settings.image.height }}"
+        >
+      {% endif %}
+
+      {% if section.settings.image_2 != blank %}
+        <img
+          class="story-split__image story-split__image--slide story-split__image--fallback"
+          src="{{ section.settings.image_2 | image_url: width: 1400 }}"
+          alt="{{ section.settings.image_alt | default: section.settings.heading | escape }}"
+          loading="lazy"
+          width="{{ section.settings.image_2.width }}"
+          height="{{ section.settings.image_2.height }}"
+        >
+      {% endif %}
+
+      {% if section.settings.image == blank and section.settings.image_2 == blank %}
+        <div class="story-split__placeholder"></div>
+      {% endif %}
+    </div>
+
+    {% if section.settings.button_text != blank %}
+      <div class="story-split__button-wrap story-split__button-wrap--mobile">
+        <a href="{{ section.settings.button_link | default: '#' }}" class="story-split__button">
+          {{ section.settings.button_text }}
+        </a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var rotationEnabled = {{ section.settings.enable_image_rotation | json }};
+
+    var sectionRoot = document.getElementById('shopify-section-{{ section.id }}');
+    if (!sectionRoot) return;
+
+    var rotatingMedia = sectionRoot.querySelector('.story-split__media--rotating');
+    if (!rotatingMedia) return;
+
+    var blockSlides = rotatingMedia.querySelectorAll('.story-split__image--block');
+    if (blockSlides && blockSlides.length > 0) {
+      var fallbackSlides = rotatingMedia.querySelectorAll('.story-split__image--fallback');
+      fallbackSlides.forEach(function (slide) {
+        slide.remove();
+      });
+    }
+
+    var slides = rotatingMedia.querySelectorAll('.story-split__image--slide');
+    if (!slides || slides.length === 0) return;
+
+    slides.forEach(function (slide) {
+      slide.classList.remove('is-active');
+    });
+    slides[0].classList.add('is-active');
+
+    function getActiveSlide() {
+      return rotatingMedia.querySelector('.story-split__image--slide.is-active') || slides[0];
+    }
+
+    function syncMediaHeightByImageRatio() {
+      if (window.innerWidth > 1024) {
+        rotatingMedia.style.removeProperty('height');
+        slides.forEach(function (slide) {
+          slide.style.removeProperty('height');
+        });
+        return;
+      }
+
+      var activeSlide = getActiveSlide();
+      if (!activeSlide || !activeSlide.naturalWidth || !activeSlide.naturalHeight) return;
+
+      var mediaWidth = rotatingMedia.clientWidth;
+      if (!mediaWidth) return;
+
+      var nextHeight = Math.round(mediaWidth * (activeSlide.naturalHeight / activeSlide.naturalWidth));
+      rotatingMedia.style.height = nextHeight + 'px';
+
+      slides.forEach(function (slide) {
+        slide.style.height = nextHeight + 'px';
+      });
+    }
+
+    slides.forEach(function (slide) {
+      if (!slide.complete) {
+        slide.addEventListener('load', syncMediaHeightByImageRatio);
+      }
+    });
+
+    window.addEventListener('resize', syncMediaHeightByImageRatio);
+    syncMediaHeightByImageRatio();
+
+    if (!rotationEnabled || slides.length < 2) return;
+
+    var speed = parseInt(rotatingMedia.getAttribute('data-rotation-speed'), 10);
+    if (!speed || speed < 1000) speed = 2000;
+
+    var current = 0;
+    setInterval(function () {
+      slides[current].classList.remove('is-active');
+      current = (current + 1) % slides.length;
+      slides[current].classList.add('is-active');
+      syncMediaHeightByImageRatio();
+    }, speed);
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Custom Story Split",
+  "tag": "section",
+  "class": "custom-story-split-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Michelle & Eric's Story"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "OUR ROAD TO A HEALTHY LIFESTYLE"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Contact Us Today!"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Image Rotation"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_image_rotation",
+      "label": "Enable image auto change",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "image_change_speed",
+      "label": "Image change speed",
+      "default": "2000",
+      "options": [
+        { "value": "1000", "label": "1 Second" },
+        { "value": "2000", "label": "2 Seconds" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_desktop",
+      "label": "Heading size desktop",
+      "min": 24,
+      "max": 90,
+      "step": 1,
+      "unit": "px",
+      "default": 65
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Heading size mobile",
+      "min": 20,
+      "max": 70,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "select",
+      "id": "heading_font_family",
+      "label": "Heading font family",
+      "default": "alata",
+      "options": [
+        { "value": "alata", "label": "Alata" },
+        { "value": "roboto", "label": "Roboto Sans Serif" }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "subheading_color",
+      "label": "Subheading color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "subheading_size_desktop",
+      "label": "Subheading size desktop",
+      "min": 12,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "subheading_size_mobile",
+      "label": "Subheading size mobile",
+      "min": 10,
+      "max": 36,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "select",
+      "id": "subheading_font_family",
+      "label": "Subheading font family",
+      "default": "alata",
+      "options": [
+        { "value": "alata", "label": "Alata" },
+        { "value": "roboto", "label": "Roboto Sans Serif" }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "body_color",
+      "label": "Body color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "body_size_desktop",
+      "label": "Body size desktop",
+      "min": 12,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "body_size_mobile",
+      "label": "Body size mobile",
+      "min": 12,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "body_font_family",
+      "label": "Body font family",
+      "default": "roboto",
+      "options": [
+        { "value": "alata", "label": "Alata" },
+        { "value": "roboto", "label": "Roboto Sans Serif" }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_border_color",
+      "label": "Button border color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "label": "Button border radius",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "button_hover_bg_color",
+      "label": "Button hover background",
+      "default": "#ffffff00"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_text_color",
+      "label": "Button hover text color",
+      "default": "#00FF20"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_border_color",
+      "label": "Button hover border color",
+      "default": "#00FF20"
+    },
+    {
+      "type": "range",
+      "id": "button_size_desktop",
+      "label": "Button size desktop",
+      "min": 12,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "button_size_mobile",
+      "label": "Button size mobile",
+      "min": 12,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 15
+    },
+    {
+      "type": "select",
+      "id": "button_font_family",
+      "label": "Button font family",
+      "default": "roboto",
+      "options": [
+        { "value": "alata", "label": "Alata" },
+        { "value": "roboto", "label": "Roboto Sans Serif" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "color",
+      "id": "section_bg_color",
+      "label": "Section background color",
+      "default": "#1F310E"
+    },
+    {
+      "type": "range",
+      "id": "section_max_width",
+      "label": "Section max width",
+      "min": 1000,
+      "max": 1900,
+      "step": 10,
+      "unit": "px",
+      "default": 1540
+    },
+    {
+      "type": "range",
+      "id": "margin_top_desktop",
+      "label": "Desktop margin top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_right_desktop",
+      "label": "Desktop margin right",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_desktop",
+      "label": "Desktop margin bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_left_desktop",
+      "label": "Desktop margin left",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "label": "Desktop padding top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 75
+    },
+    {
+      "type": "range",
+      "id": "padding_right_desktop",
+      "label": "Desktop padding right",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "label": "Desktop padding bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 75
+    },
+    {
+      "type": "range",
+      "id": "padding_left_desktop",
+      "label": "Desktop padding left",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+
+    },
+    {
+      "type": "range",
+      "id": "margin_top_mobile",
+      "label": "Mobile margin top",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_right_mobile",
+      "label": "Mobile margin right",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_mobile",
+      "label": "Mobile margin bottom",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_left_mobile",
+      "label": "Mobile margin left",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Mobile padding top",
+      "min": 0,
+      "max": 180,
+      "step": 2,
+      "unit": "px",
+      "default": 34
+    },
+    {
+      "type": "range",
+      "id": "padding_right_mobile",
+      "label": "Mobile padding right",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Mobile padding bottom",
+      "min": 0,
+      "max": 180,
+      "step": 2,
+      "unit": "px",
+      "default": 34
+    },
+    {
+      "type": "range",
+      "id": "padding_left_mobile",
+      "label": "Mobile padding left",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    }
+  ],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "name": "Paragraph",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>NW Immersion Co was founded on the belief that taking charge of your health is essential for living a long, active, and fulfilling life. We are passionate about helping others achieve the same by providing access to wellness practices that enhance both physical and mental well-being.</p>"
+        }
+      ]
+    },
+    {
+      "type": "slide_image",
+      "name": "Slide Image",
+      "limit": 8,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Image alt text",
+          "default": "Story image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Story Split",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>NW Immersion Co was founded on the belief that taking charge of your health is essential for living a long, active, and fulfilling life. We are passionate about helping others achieve the same by providing access to wellness practices that enhance both physical and mental well-being.</p>"
+          }
+        },
+        {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>For Eric, this commitment led to a transformative change. His experience reinforced our belief in the effects of sauna and cold plunge therapy, and our mission is to make these wellness practices more accessible to our community.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

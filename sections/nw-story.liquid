@@ -1,0 +1,264 @@
+{% comment %}
+  NW Story — Full-width background image with gradient overlay + text
+  Extracted from nw-landing-page.html design
+{% endcomment %}
+
+{%- style -%}
+  /* ========== THE STORY ========== */
+  .nw-story {
+    position: relative;
+    height: calc(100vh - 100px);
+    overflow: hidden;
+    font-family: var(--font-heading--family);
+  }
+
+  .nw-story__bg {
+    position: absolute;
+    inset: 0;
+  }
+
+  .nw-story__bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top ;
+  }
+
+  .nw-story__gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(0,0,0,1) 22.766%, rgba(0,0,0,0) 82.611%);
+    z-index: 1;
+  }
+
+  .nw-story__content-outer {
+    max-width: 1670px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    height:100%;
+    padding:60px 0;
+  }
+  .nw-story__content {
+    position: relative;
+    z-index: 2;
+    padding: 0px 50px;
+    max-width: 764px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .nw-story__top-text {
+    font-family: 'Articulat CF', sans-serif;
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    color: #FFFFFF;
+    margin-bottom: 10px;
+  }
+
+  .nw-story__title {
+    font-size: 40px;
+    font-weight: 700;
+    color: {{ section.settings.text_color }};
+    line-height: 1.25;
+  }
+
+  .nw-story__text {
+    font-size: 18px;
+    font-weight: 400;
+    color: {{ section.settings.text_color }};
+    line-height: 28px;
+    padding-bottom: {{ section.settings.text_padding_bottom | default: 70 }}px;
+  }
+
+  .nw-story__text p + p {
+    margin-top: 14px;
+  }
+
+  .nw-story__btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 40px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: transform 0.2s, box-shadow 0.2s;
+    align-self: flex-start;
+    text-decoration: none;
+  }
+
+  .nw-story__btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  /* ===== Responsive ===== */
+
+
+  @media (max-width: 768px) {
+    .nw-story { height: 646px; }
+    .nw-story__content-outer { min-height: 646px; align-items: flex-end; }
+    .nw-story__gradient { background: linear-gradient(to bottom, rgba(0,0,0,0.8), rgba(0,0,0,0.4)); }
+    .nw-story__content { max-width: 100%; padding: 30px 20px; }
+    .nw-story__top-text { font-size: 16px; }
+    .nw-story__title { font-size: 28px; }
+    .nw-story__text { font-size: 16px; line-height: 26px; }
+  }
+
+  @media (max-width: 480px) {
+    .nw-story__title { font-size: 24px; }
+    .nw-story__text { font-size: 14px; line-height: 24px; padding-bottom: 20px;}
+    .nw-story__bg img { object-position: var(--nw-story-mobile-object-position, top); }
+
+    }
+  
+
+  
+
+  @media (max-width: 375px) {
+    .nw-story__title { font-size: 20px; }
+  }
+{%- endstyle -%}
+
+<section class="nw-story">
+  <div class="nw-story__bg">
+    {%- if section.settings.background_image != blank -%}
+      <img src="{{ section.settings.background_image | image_url: width: 1920 }}" alt="{{ section.settings.heading }}" loading="lazy" style="--nw-story-mobile-object-position: {{ section.settings.mobile_object_position_480 | default: '-301px 0px' }};">
+    {%- else -%}
+      <img src="{{ section.settings.background_image_url }}" alt="{{ section.settings.heading }}" loading="lazy" style="--nw-story-mobile-object-position: {{ section.settings.mobile_object_position_480 | default: '-301px 0px' }};">
+    {%- endif -%}
+  </div>
+  <div class="nw-story__gradient"></div>
+  <div class="nw-story__content-outer">
+    <div class="nw-story__content">
+      {%- if section.settings.top_text != blank -%}
+        <p class="nw-story__top-text">{{ section.settings.top_text }}</p>
+      {%- endif -%}
+      <h2 class="nw-story__title">{{ section.settings.heading }}</h2>
+      <div class="nw-story__text">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'paragraph' -%}
+            <p {{ block.shopify_attributes }}>{{ block.settings.text }}</p>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+      {%- if section.settings.button_text != blank -%}
+        <a href="{{ section.settings.button_link }}" class="nw-story__btn" style="background: {{ section.settings.button_bg }}; color: {{ section.settings.button_text_color }};">{{ section.settings.button_text }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NW Story",
+  "tag": "section",
+  "class": "nw-story-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The Story That Sparked NW Immersion"
+    },
+    {
+      "type": "text",
+      "id": "top_text", 
+      "label": "Top Text",
+      "default": "Our Story"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background image"
+    },
+    {
+      "type": "text",
+      "id": "background_image_url",
+      "label": "Background image URL (fallback)"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#FCFCFC"
+    },
+    {
+      "type": "range",
+      "id": "text_padding_bottom",
+      "label": "Text Bottom Padding",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "default": 70
+    },
+    {
+      "type": "text",
+      "id": "mobile_object_position_480",
+      "label": "Mobile image position (<=480px)",
+      "default": "-301px 0px",
+      "info": "Example: -301px 0px or -618px 0px"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Our Story"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "color",
+      "id": "button_bg",
+      "label": "Button background",
+      "default": "#546659"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text color",
+      "default": "#ffffff"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "name": "Paragraph",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>NW Immersion began with a personal journey.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "NW Story",
+      "settings": {
+        "heading": "The Story That Sparked NW Immersion",
+        "background_image_url": "https://www.figma.com/api/mcp/asset/720077e1-8bae-471c-8625-2ea9443864c7"
+      },
+      "blocks": [
+        { "type": "paragraph", "settings": { "text": "<p>NW Immersion began with a personal journey. In 2010, founders Michelle and Eric installed their first home sauna. What started as a wellness practice soon became a way of life. For Eric, the change was transformative.</p>" } },
+        { "type": "paragraph", "settings": { "text": "<p>Through regular sauna use, he lost 100 pounds and kept it off – a lasting reminder of the power of heat and cold immersion. Together, Michelle and Eric built NW Immersion on the belief that wellness should be accessible, enjoyable, and deeply rewarding.</p>" } },
+        { "type": "paragraph", "settings": { "text": "<p>Today, every sauna we build carries that same commitment: helping you discover health and renewal one session at a time.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

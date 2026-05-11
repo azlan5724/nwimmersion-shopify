@@ -1,0 +1,623 @@
+<section class="beyond-section">
+  <div class="page-width">
+    <div class="beyond-header">
+      <p class="beyond-top">{{ section.settings.top_text }}</p>
+      <h2 style="color:{{ section.settings.heading_color }};">
+        {{ section.settings.heading }}
+      </h2>
+      <p class="beyond-desc" style="color:{{ section.settings.text_color }};">
+        {{ section.settings.description }}
+      </p>
+    </div>
+    <div class="beyond-grid" id="beyond-grid-{{ section.id }}">
+      {% for block in section.blocks %}
+        <div
+          class="beyond-card"
+          id="beyond-card-{{ block.id }}"
+          data-card-toggle
+          style="border-radius:{{ section.settings.card_radius }}px;"
+          {{ block.shopify_attributes }}
+        >
+          {% if block.settings.image %}
+            <img
+              src="{{ block.settings.image | image_url: width: 900 }}"
+              alt="{{ block.settings.title | escape }}"
+              class="beyond-card__image"
+            >
+          {% endif %}
+          <div
+            class="overlay"
+            style="background:{{ block.settings.overlay_color }}; opacity:{{ block.settings.overlay_opacity | divided_by: 100.0 }};"
+          ></div>
+          <button
+            type="button"
+            class="plus beyond-toggle"
+            aria-expanded="false"
+            aria-controls="content-{{ block.id }}"
+            data-target="beyond-card-{{ block.id }}"
+            style="--toggle-icon-size: {{ block.settings.plus_size }}px;"
+          >
+            <span class="icon">
+              {% if block.settings.plus_icon %}
+                <img src="{{ block.settings.plus_icon | image_url: width: 80 }}" alt="Toggle">
+              {% else %}
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              {% endif %}
+            </span>
+          </button>
+          <div class="card-content" id="content-{{ block.id }}">
+            <h3 style="font-size:{{ block.settings.card_title_size }}px; font-weight:{{ block.settings.card_title_weight }};">
+              {{ block.settings.title }}
+            </h3>
+            <div class="card-text-wrap">
+              <p style="font-size:{{ block.settings.card_text_size }}px; font-weight:{{ block.settings.card_text_weight }}; line-height:{{ block.settings.card_text_line_height }};">
+                {{ block.settings.text }}
+              </p>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<style>
+.beyond-section {
+  margin-top: {{ section.settings.margin_top | default: 100 }}px;
+  margin-bottom: {{ section.settings.margin_bottom | default: 100 }}px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: {{ section.settings.padding_top | default: 0 }}px {{ section.settings.padding_right | default: 50 }}px {{ section.settings.padding_bottom | default: 0 }}px {{ section.settings.padding_left | default: 50 }}px;
+  max-width: 1670px;
+}
+
+
+.beyond-header{
+  text-align:center;
+  max-width:700px;
+  margin:0 auto 50px;
+}
+.beyond-top{
+  font-size:{{ section.settings.top_text_size }}px;
+  font-weight:{{ section.settings.top_text_weight }};
+  margin-bottom:10px;
+}
+.beyond-header h2{
+  font-size:{{ section.settings.heading_size }}px;
+  font-weight:{{ section.settings.heading_weight }};
+  margin:25px 0px;
+}
+.beyond-desc{
+  font-size:{{ section.settings.desc_size }}px;
+  font-weight:{{ section.settings.desc_weight }};
+  line-height:{{ section.settings.desc_line_height }};
+}
+.beyond-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:22px;
+}
+.beyond-card,
+.plus{
+  -webkit-tap-highlight-color:transparent;
+}
+.beyond-card{
+  position:relative;
+  overflow:hidden;
+  height:360px;
+  border-radius:{{ section.settings.card_radius }}px;
+  cursor:pointer;
+  isolation:isolate;
+  transform:translateZ(0);
+  backface-visibility:hidden;
+  -webkit-font-smoothing:antialiased;
+  will-change:transform;
+}
+.beyond-card,
+.beyond-card *{
+  user-select:none;
+  -webkit-user-select:none;
+}
+.beyond-card__image,
+.overlay,
+.card-content{
+  backface-visibility:hidden;
+  transform:translateZ(0);
+}
+.beyond-card__image{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .8s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change:transform;
+}
+.beyond-card:hover .beyond-card__image{
+  transform:scale(1.03);
+}
+.overlay{
+  position:absolute;
+  inset:0;
+  transition:opacity .55s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index:1;
+  will-change:opacity;
+}
+.card-content{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  padding:22px 22px 22px;
+  color:#fff;
+  z-index:2;
+  transition:padding-bottom .55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change:padding-bottom;
+}
+.card-content h3{
+  margin:0 0 8px;
+  color:#fff;
+  transform:translateY(0);
+  transition:transform .55s cubic-bezier(0.22, 1, 0.36, 1), margin-bottom .55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change:transform;
+   font-family: var(--font-h3--family);
+}
+.card-text-wrap{
+  overflow:hidden;
+  max-height:3.4em;
+  opacity:1;
+  transform:translateY(0);
+  transition:
+    max-height .7s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity .45s ease,
+    transform .55s cubic-bezier(0.22, 1, 0.36, 1),
+    margin-top .55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change:max-height, transform, opacity;
+}
+.card-text-wrap p{
+  {% comment %} margin:0; {% endcomment %}
+  color:#fff;
+  opacity:.92;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+  font-family: var(--font-paragraph--family);
+  margin-top:10px;
+}
+.beyond-card.is-open .card-content{
+  padding-bottom:46px;
+}
+.beyond-card.is-open .card-content h3{
+  transform:translateY(-2px);
+  margin-bottom:12px;
+}
+.beyond-card.is-open .card-text-wrap{
+  max-height:260px;
+  transform:translateY(0);
+  margin-top:0;
+}
+.beyond-card.is-open .card-text-wrap p{
+  display:block;
+  -webkit-line-clamp:unset;
+  -webkit-box-orient:unset;
+  overflow:visible;
+}
+.plus{
+  position:absolute;
+  top:22px;
+  left:22px;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  background:rgba(0,0,0,.45);
+  border:none;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:3;
+  cursor:pointer;
+  transition:background .3s ease;
+  padding:0;
+}
+.plus:hover{
+  background:rgba(0,0,0,.62);
+}
+.plus .icon{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  height:100%;
+  transition:transform .75s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change:transform;
+}
+.plus .icon img,
+.plus .icon svg{
+  width:var(--toggle-icon-size, 20px);
+  height:var(--toggle-icon-size, 20px);
+  min-width:var(--toggle-icon-size, 20px);
+  min-height:var(--toggle-icon-size, 20px);
+  max-width:var(--toggle-icon-size, 20px);
+  max-height:var(--toggle-icon-size, 20px);
+  object-fit:contain;
+  display:block;
+  flex:0 0 var(--toggle-icon-size, 20px);
+}
+.plus .icon svg{
+  color:#fff;
+}
+.beyond-card.is-open .plus .icon{
+  transform:rotate(45deg);
+}
+.beyond-card.is-open .overlay{
+  opacity:.55 !important;
+}
+.beyond-card.is-open .beyond-card__image{
+  transform:scale(1.05);
+}
+.beyond-card.is-open .plus{
+  background:rgba(0,0,0,.58);
+}
+@media(max-width:1024px){
+  .beyond-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .beyond-section {
+    padding: 50px 20px 50px 20px;
+    margin: 0px;
+  }
+}
+
+@media(max-width:640px){
+  .beyond-grid{
+    grid-template-columns:1fr;
+  }
+  .beyond-header h2{
+    font-size:32px;
+  }
+  .beyond-card{
+    height:360px;
+  }
+}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const section = document.getElementById('beyond-grid-{{ section.id }}');
+  if (!section) return;
+  function closeAllCards() {
+    section.querySelectorAll('.beyond-card').forEach((item) => {
+      item.classList.remove('is-open');
+      const btn = item.querySelector('.beyond-toggle');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    });
+  }
+  function toggleCard(card) {
+    if (!card) return;
+    const isOpen = card.classList.contains('is-open');
+    closeAllCards();
+    if (!isOpen) {
+      card.classList.add('is-open');
+      const btn = card.querySelector('.beyond-toggle');
+      if (btn) {
+        btn.setAttribute('aria-expanded', 'true');
+        btn.blur();
+      }
+    }
+  }
+  section.querySelectorAll('.beyond-card').forEach((card) => {
+    card.addEventListener('click', function (e) {
+      const clickedButton = e.target.closest('.beyond-toggle');
+      if (clickedButton) {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleCard(card);
+        return;
+      }
+      toggleCard(card);
+    });
+  });
+});
+</script>
+{% schema %}
+{
+  "name": "Beyond Standards",
+  "settings": [
+    {
+      "type": "text",
+      "id": "top_text",
+      "label": "Top Text",
+      "default": "The NW Immersion Difference"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Beyond Standards"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "You've earned the best. We make sure you get it through high-caliber materials and a Vancouver, WA sauna builder's obsession with the fine details."
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#444444"
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Card Border Radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Section Margin Top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Section Margin Bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Section Padding Top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_right",
+      "label": "Section Padding Right",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Section Padding Bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_left",
+      "label": "Section Padding Left",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 50
+    },
+    {
+      "type": "header",
+      "content": "Header Typography"
+    },
+    {
+      "type": "range",
+      "id": "top_text_size",
+      "label": "Top Text Size",
+      "min": 10,
+      "max": 30,
+      "step": 1,
+      "default": 24
+    },
+    {
+      "type": "select",
+      "id": "top_text_weight",
+      "label": "Top Text Weight",
+      "default": "500",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi Bold" },
+        { "value": "700", "label": "Bold" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading Size",
+      "min": 20,
+      "max": 80,
+      "step": 2,
+      "default": 48
+    },
+    {
+      "type": "select",
+      "id": "heading_weight",
+      "label": "Heading Weight",
+      "default": "700",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi Bold" },
+        { "value": "700", "label": "Bold" },
+        { "value": "800", "label": "Extra Bold" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "desc_size",
+      "label": "Description Size",
+      "min": 12,
+      "max": 30,
+      "step": 1,
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "desc_weight",
+      "label": "Description Weight",
+      "default": "400",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi Bold" },
+        { "value": "700", "label": "Bold" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "desc_line_height",
+      "label": "Description Line Height",
+      "min": 1,
+      "max": 2,
+      "step": 0.1,
+      "default": 1.5
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Feature Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Card Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Card Title",
+          "default": "Feature Title"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Card Description",
+          "default": "Short feature description goes here."
+        },
+        {
+          "type": "image_picker",
+          "id": "plus_icon",
+          "label": "Plus Icon"
+        },
+        {
+          "type": "header",
+          "content": "Card Typography"
+        },
+        {
+          "type": "range",
+          "id": "card_title_size",
+          "label": "Card Title Size",
+          "min": 12,
+          "max": 36,
+          "step": 1,
+          "default": 14
+        },
+        {
+          "type": "select",
+          "id": "card_title_weight",
+          "label": "Card Title Weight",
+          "default": "600",
+          "options": [
+            { "value": "400", "label": "Regular" },
+            { "value": "500", "label": "Medium" },
+            { "value": "600", "label": "Semi Bold" },
+            { "value": "700", "label": "Bold" },
+            { "value": "800", "label": "Extra Bold" }
+          ]
+        },
+        {
+          "type": "range",
+          "id": "card_text_size",
+          "label": "Card Description Size",
+          "min": 11,
+          "max": 24,
+          "step": 1,
+          "default": 12
+        },
+        {
+          "type": "select",
+          "id": "card_text_weight",
+          "label": "Card Description Weight",
+          "default": "400",
+          "options": [
+            { "value": "400", "label": "Regular" },
+            { "value": "500", "label": "Medium" },
+            { "value": "600", "label": "Semi Bold" },
+            { "value": "700", "label": "Bold" }
+          ]
+        },
+        {
+          "type": "range",
+          "id": "card_text_line_height",
+          "label": "Card Description Line Height",
+          "min": 1,
+          "max": 2,
+          "step": 0.1,
+          "default": 1.7
+        },
+        {
+          "type": "range",
+          "id": "plus_size",
+          "label": "Plus Icon Size",
+          "min": 14,
+          "max": 32,
+          "step": 1,
+          "default": 20
+        },
+        {
+          "type": "color",
+          "id": "overlay_color",
+          "label": "Overlay Color",
+          "default": "#000000"
+        },
+        {
+          "type": "range",
+          "id": "overlay_opacity",
+          "label": "Overlay Opacity",
+          "min": 0,
+          "max": 80,
+          "step": 5,
+          "default": 35
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Beyond Standards",
+      "blocks": [
+        { "type": "card" },
+        { "type": "card" },
+        { "type": "card" },
+        { "type": "card" }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,449 @@
+{% comment %}
+  NW Benefits — Tabbed content card (Warranty, Support, Simple Care, Quality)
+  Extracted from nw-landing-page.html design
+{% endcomment %}
+
+{%- style -%}
+  /* ========== BENEFITS OF PRODUCTS ========== */
+  .nw-benefits-wrapper {
+    width: 100%;
+    background: linear-gradient(165deg, #546659 60%, #ffffff 0%)
+  }
+
+  .nw-benefits {
+    padding: 100px;
+    max-width: 1670px;
+    margin: 0 auto;
+    font-family: var(--font-paragraph--family);
+    box-sizing: border-box;
+  }
+
+  .nw-benefits__top-heading {
+    font-family: var(--font-heading--family);
+    font-weight: 500;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 100%;
+    letter-spacing: 0;
+    text-align: center;
+    color: #fff;
+    margin-bottom: 24px;
+  }
+
+  .nw-benefits__main-heading {
+    font-family: var(--font-h1--family);
+    font-weight: 700;
+    font-style: normal;
+    font-size: 48px;
+    line-height: 60px;
+    letter-spacing: 0;
+    text-align: center;
+    color: #fff;
+    margin-bottom: 18px;
+  }
+
+  .nw-benefits__subheading {
+    font-family: var(--font-paragraph--family);
+    font-weight: 400;
+    font-style: normal;
+    font-size: 14px;
+    line-height: 28px;
+    letter-spacing: 0;
+    text-align: center;
+    color: #fff;
+    margin-bottom: 48px;
+  }
+
+  .nw-benefits__tabs {
+    position: relative;
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 32px;
+    justify-content: flex-start;
+    border-bottom: 1px solid #aab6a7;
+    border-top: 1px solid #aab6a7;
+    margin-bottom: 36px;
+    background: transparent;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none;  /* IE 10+ */
+  }
+  @media (min-width: 648px) {
+    .nw-benefits__tabs {
+      overflow-x: visible;
+      justify-content: space-between;
+      padding-left: 32px;
+      padding-right: 32px;
+    }
+  }
+  .nw-benefits__tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nw-benefits__tab-underline {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    background: #fff;
+    border-radius: 2px 2px 0 0;
+    transition: left 0.3s cubic-bezier(0.22, 1, 0.36, 1), width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .nw-benefits__tab {
+    flex: 0 0 auto;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 600;
+    color: #aab6a7;
+    padding: 18px 0 14px 0;
+    cursor: pointer;
+    background: none;
+    border: none;
+    outline: none;
+    transition: color 0.18s;
+    position: relative;
+    font-family: inherit;
+  }
+
+  .nw-benefits__tab.active {
+    color: #fff;
+  }
+
+  .nw-benefits__tab.active::after {
+    /* underline handled by .nw-benefits__tab-underline */
+  }
+
+  .nw-benefits__card {
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 4px 32px rgba(0,0,0,0.08);
+    display: none;
+    align-items: stretch;
+    overflow: hidden;
+    margin-top: 36px;
+    height: 480px;
+    min-height: 480px;
+    max-height: 480px;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 0;
+  }
+
+  .nw-benefits__card.active {
+    display: grid;
+  }
+
+  .nw-benefits__card-image {
+    width: 100%;
+    min-width: 0;
+    background: #222;
+    display: flex;
+    align-items: stretch;
+    justify-content: stretch;
+    height: 480px;
+  }
+
+  .nw-benefits__card-image img {
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    object-fit: cover;
+    border-radius: 18px 0 0 18px;
+    display: block;
+  }
+
+  .nw-benefits__card-content {
+    width: 100%;
+    padding: 48px 24px 40px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .nw-benefits__card-content h3 {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0 0 18px 0;
+    color: #222;
+  }
+
+  .nw-benefits__card-content p {
+    font-size: 18px;
+    color: #222;
+    margin: 0 0 32px 0;
+    line-height: 1.6;
+  }
+
+  .nw-benefits__card-btn {
+    background: #546659;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 38px;
+    cursor: pointer;
+    transition: background 0.18s;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    text-decoration: none;
+    display: inline-block;
+    letter-spacing: 0.01em;
+    width: auto;
+    min-width: 0;
+    text-align: center;
+    margin-top: 0;
+    margin-left: 0;
+    align-self: flex-start;
+  }
+
+  .nw-benefits__card-btn:hover {
+    background: #4e5a4e;
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 1024px) {
+    .nw-benefits {
+      padding-left:50px;
+      padding-right:50px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .nw-benefits {
+      padding: 50px 20px;
+    }
+    .nw-benefits__headings {
+      padding-left: 50px;
+      padding-right: 50px;
+    }
+    .nw-benefits__top-heading { font-size:16px; }
+    .nw-benefits__main-heading { font-size:32px; }
+  }
+
+  @media (max-width: 600px) {
+    .nw-benefits__main-heading {
+      font-size: 28px;
+    }
+    .nw-benefits__card-content h3 {
+      font-size: 20px;
+    }
+    .nw-benefits__card-content p {
+      font-size: 15px;
+    }
+    .nw-benefits__card-btn {
+      font-size: 15px;
+      padding: 10px 18px;
+    }
+  }
+
+   @media (max-width: 480px) {
+    .nw-benefits__card {
+      grid-template-columns: 1fr;
+      height: 480px;
+      min-height: 480px;
+      max-height: 480px;
+    }
+    .nw-benefits__card-image,
+    .nw-benefits__card-content {
+      width: 100%;
+    }
+    .nw-benefits__card-image {
+      border-radius: 18px 18px 0 0;
+      height: 240px;
+    }
+    .nw-benefits__card-image img {
+      border-radius: 18px 18px 0 0;
+      min-height: 220px;
+      max-height: 240px;
+    }
+    .nw-benefits__card-content {
+      padding: 32px 18px 28px 18px;
+      height: 240px;
+      overflow: auto;
+    }
+  }
+{%- endstyle -%}
+
+<div class="nw-benefits-wrapper">
+  <div class="nw-benefits">
+    <div class="nw-benefits__headings">
+      {%- if section.settings.top_heading != blank -%}
+        <div class="nw-benefits__top-heading">{{ section.settings.top_heading }}</div>
+      {%- endif -%}
+      <div class="nw-benefits__main-heading">{{ section.settings.main_heading }}</div>
+      {%- if section.settings.subheading != blank -%}
+        <div class="nw-benefits__subheading">{{ section.settings.subheading }}</div>
+      {%- endif -%}
+    </div>
+
+  {%- if section.blocks.size > 0 -%}
+    <div class="nw-benefits__tabs">
+        <div class="nw-benefits__tab-underline"></div>
+      {%- for block in section.blocks -%}
+        <button
+          class="nw-benefits__tab{% if forloop.first %} active{% endif %}"
+          data-tab-index="{{ forloop.index0 }}"
+          {{ block.shopify_attributes }}
+        >
+          <span class="nw-benefits__tab-label">{{ block.settings.tab_label }}</span>
+        </button>
+      {%- endfor -%}
+    </div>
+
+    {%- for block in section.blocks -%}
+      <div class="nw-benefits__card{% if forloop.first %} active{% endif %}" data-card-index="{{ forloop.index0 }}">
+        <div class="nw-benefits__card-image">
+          {%- if block.settings.image != blank -%}
+            <img src="{{ block.settings.image | image_url: width: 800 }}" alt="{{ block.settings.card_title }}" loading="lazy">
+          {%- else -%}
+            <img src="{{ block.settings.image_url }}" alt="{{ block.settings.card_title }}" loading="lazy">
+          {%- endif -%}
+        </div>
+        <div class="nw-benefits__card-content">
+          <h3>{{ block.settings.card_title }}</h3>
+          <p>{{ block.settings.card_text }}</p>
+          <a href="{{ block.settings.button_link | default: '#' }}" class="nw-benefits__card-btn">
+            {{ block.settings.button_text | default: 'SHOP SAUNAS' }}
+          </a>
+        </div>
+      </div>
+    {%- endfor -%}
+  {%- endif -%}
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const section = document.querySelector('.nw-benefits');
+    if (!section) return;
+
+    const tabs = section.querySelectorAll('.nw-benefits__tab');
+    const cards = section.querySelectorAll('.nw-benefits__card');
+    const underline = section.querySelector('.nw-benefits__tab-underline');
+
+    function updateUnderline() {
+      const activeTab = section.querySelector('.nw-benefits__tab.active');
+      if (!activeTab || !underline) return;
+      const label = activeTab.querySelector('.nw-benefits__tab-label');
+      if (!label) return;
+      const labelRect = label.getBoundingClientRect();
+      const parentRect = activeTab.parentElement.getBoundingClientRect();
+      const tabsContainer = section.querySelector('.nw-benefits__tabs');
+      const scrollLeft = tabsContainer ? tabsContainer.scrollLeft : 0;
+      const width = labelRect.width * 0.8;
+      const left = labelRect.left - parentRect.left + (labelRect.width - width) / 2 + scrollLeft;
+      underline.style.width = width + 'px';
+      underline.style.left = left + 'px';
+    }
+
+    // Initial position
+    updateUnderline();
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        const idx = this.getAttribute('data-tab-index');
+
+        tabs.forEach(function (t) { t.classList.remove('active'); });
+        cards.forEach(function (c) { c.classList.remove('active'); });
+
+        this.classList.add('active');
+        const target = section.querySelector('.nw-benefits__card[data-card-index="' + idx + '"]');
+        if (target) target.classList.add('active');
+
+        updateUnderline();
+      });
+    });
+
+    // Recalculate on window resize
+    window.addEventListener('resize', updateUnderline);
+  });
+</script>
+
+{% schema %}
+{
+  "name": "NW Benefits",
+  "tag": "section",
+  "class": "nw-benefits-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "top_heading",
+      "label": "Top heading",
+      "default": "An Investment in Integrity"
+    },
+    {
+      "type": "text",
+      "id": "main_heading",
+      "label": "Main heading",
+      "default": "The Peace of Mind You've Earned"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "You invest in the best. We make sure it stays that way. Your focus should be on the ritual, not the maintenance"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "benefit_tab",
+      "name": "Benefit Tab",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "text",
+          "id": "tab_label",
+          "label": "Tab label",
+          "default": "Warranty"
+        },
+        {
+          "type": "text",
+          "id": "card_title",
+          "label": "Card title",
+          "default": "Warranty of Saunas"
+        },
+        {
+          "type": "textarea",
+          "id": "card_text",
+          "label": "Card text",
+          "default": "Our saunas are built with premium-quality wood, advanced heating systems, and durable components to ensure long-lasting performance."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Card image"
+        },
+        {
+          "type": "text",
+          "id": "image_url",
+          "label": "Image URL (fallback)"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button text"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "NW Benefits",
+      "blocks": [
+        { "type": "benefit_tab", "settings": { "tab_label": "Warranty", "card_title": "Warranty of Saunas", "card_text": "Our saunas are built with premium-quality wood, advanced heating systems, and durable components to ensure long-lasting performance. We stand behind the craftsmanship of our products by offering a comprehensive warranty for your peace of mind.", "image_url": "https://www.figma.com/api/mcp/asset/d6bf860b-6acf-4a31-a066-136cc095c333" } },
+        { "type": "benefit_tab", "settings": { "tab_label": "Support", "card_title": "Customer Support", "card_text": "Our dedicated support team is available to help you every step of the way — from choosing the right sauna to installation and maintenance.", "image_url": "https://www.figma.com/api/mcp/asset/d6bf860b-6acf-4a31-a066-136cc095c333" } },
+        { "type": "benefit_tab", "settings": { "tab_label": "Simple Care", "card_title": "Simple Care & Maintenance", "card_text": "Our saunas are designed for easy upkeep with minimal maintenance required, so you can focus on enjoying your wellness experience.", "image_url": "https://www.figma.com/api/mcp/asset/d6bf860b-6acf-4a31-a066-136cc095c333" } },
+        { "type": "benefit_tab", "settings": { "tab_label": "Quality Materials", "card_title": "Premium Quality Materials", "card_text": "We use only the finest locally sourced cedar and premium components to ensure your sauna delivers exceptional quality for years to come.", "image_url": "https://www.figma.com/api/mcp/asset/d6bf860b-6acf-4a31-a066-136cc095c333" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

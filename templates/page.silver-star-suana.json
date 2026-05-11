@@ -1,0 +1,969 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "content_direction": "column",
+        "gap": 32,
+        "color_scheme": "",
+        "padding-block-start": 40,
+        "padding-block-end": 80
+      }
+    },
+    "hero_banner_XEfMtT": {
+      "type": "hero-banner",
+      "blocks": {
+        "feature_XV4AFW": {
+          "type": "feature",
+          "settings": {
+            "feature_text": "12+ Years Of Craftsmanship"
+          }
+        },
+        "feature_J6gp7w": {
+          "type": "feature",
+          "settings": {
+            "feature_text": "Continental US Shipping"
+          }
+        },
+        "feature_HHmibJ": {
+          "type": "feature",
+          "settings": {
+            "feature_text": "Same-Day Parts Shipping"
+          }
+        }
+      },
+      "block_order": [
+        "feature_XV4AFW",
+        "feature_J6gp7w",
+        "feature_HHmibJ"
+      ],
+      "name": "Hero Banner",
+      "settings": {
+        "bg_image": "shopify://shop_images/lowitsa-suana-hero.webp",
+        "bg_color": "#f3f1ee",
+        "overlay_color": "#000000",
+        "overlay_opacity": 45,
+        "min_height": 380,
+        "padding_top": 100,
+        "padding_bottom": 150,
+        "text_alignment": "center",
+        "title": "Silver Star Sauna Model Handcrafted Luxury Saunas",
+        "title_color": "#ffffff",
+        "title_font_size": 40,
+        "description": "Our most popular model, the Silver Star is built by hand, each cedar board carrying the scent of the Northwest forest. Step inside and you’ll find a place to slow down, let go, and share moments that matter, whether it’s your nightly reset, time with family, or a quiet retreat in your own backyard.",
+        "text_color": "#ffffff",
+        "text_font_size": 18,
+        "feature_color": "#ffffff",
+        "feature_font_size": 20,
+        "divider_color": "#ffffff8c",
+        "show_button": false,
+        "button_text": "Shop Now",
+        "button_url": "",
+        "button_style": "filled",
+        "button_alignment": "center",
+        "button_bg_color": "#ffffff",
+        "button_text_color": "#000000",
+        "button_border_color": "#ffffff",
+        "button_hover_bg_color": "#f0f0f0",
+        "button_hover_text_color": "#000000",
+        "button_font_size": 16,
+        "button_padding_horizontal": 32,
+        "button_padding_vertical": 16,
+        "button_border_radius": 4
+      }
+    },
+    "lowitsasuana_sec2_Upg9KT": {
+      "type": "lowitsasuana-sec2",
+      "name": "Video With Text",
+      "settings": {
+        "heading": "Reserve Your Sauna Today - Selling Out for Mid 2026",
+        "text": "Our saunas are built in limited numbers each year, which means availability is already filling fast. We’re now scheduling Silver Star builds for mid 2026. To secure your place in line, a 25% non-refundable deposit holds your spot, with 50% due when your build begins and 25% prior to shipping. \n\nOur team will work with you to design your perfect Silver Star sauna and confirm all details; we will send your contract to sign and issue your invoice- signing of contract and completion of 25% down holds your Build Spot. Click ‘Reserve My Sauna’ below to start designing!",
+        "upload_image": "shopify://shop_images/silver-star-exterior.jpg",
+        "button_label": "Reserve My Sauna",
+        "button_link": "",
+        "heading_size": 32,
+        "text_size": 18,
+        "heading_color": "#111111",
+        "text_color": "#333333",
+        "button_color": "#4a5a4a",
+        "button_text_color": "#ffffff",
+        "button_border_color": "rgba(0,0,0,0)",
+        "button_border_hover": "#000000",
+        "button_hover": "#ffffff",
+        "button_hover_text": "#000000",
+        "padding_top": 120,
+        "padding_bottom": 120
+      }
+    },
+    "loowit_interior_section_KLQjFJ": {
+      "type": "loowit-interior-section",
+      "blocks": {
+        "feature_MG3j9j": {
+          "type": "feature",
+          "settings": {
+            "feature_text": "Two 6'2\" clear western red cedar benches, seating up to six"
+          }
+        },
+        "feature_y3PjLY": {
+          "type": "feature",
+          "settings": {
+            "feature_text": "Seating for up to six people"
+          }
+        },
+        "feature_jbdgqN": {
+          "type": "feature",
+          "settings": {
+            "feature_text": "Entire interior finished in clear western red cedar treated with all-natural Livos oil"
+          }
+        },
+        "feature_iL74d6": {
+          "type": "feature",
+          "settings": {
+            "feature_text": "Subtle warm LED lighting"
+          }
+        },
+        "feature_84EkQ9": {
+          "type": "feature",
+          "settings": {
+            "feature_text": "HUUM heater (electric or wood, your choice)"
+          }
+        },
+        "feature_tDCjHa": {
+          "type": "feature",
+          "settings": {
+            "feature_text": "Toxin-free construction: no rubber floors, no glue, no hidden materials—your sauna is a true wellness sanctuary"
+          }
+        },
+        "feature_MAHVat": {
+          "type": "feature",
+          "settings": {
+            "feature_text": "Dimensions: 8' x 13' footprint"
+          }
+        }
+      },
+      "block_order": [
+        "feature_MG3j9j",
+        "feature_y3PjLY",
+        "feature_jbdgqN",
+        "feature_iL74d6",
+        "feature_84EkQ9",
+        "feature_tDCjHa",
+        "feature_MAHVat"
+      ],
+      "name": "Loowit Interior Features",
+      "settings": {
+        "main_heading": "Experience the Silver Star Interior",
+        "main_description": "Step inside and you’re met with the warmth of cedar, soft light, and a space that feels like it was made for you.",
+        "secondary_heading": "Crafted for Comfort and Wellness",
+        "secondary_description": "Your sauna should feel like it belongs to you. That’s why every NW Immersion build can be customized to match your lifestyle:",
+        "features_heading": "Key Interior Features",
+        "pricing_text": "Starting at $54,999 — now accepting HSA/FSA payments to help you save 30–40% on your custom sauna.",
+        "button_text": "See The Silver Star At Our Showroom",
+        "button_url": "#",
+        "media_type": "video",
+        "video_file": "shopify://files/videos/image_picker_13C8263B-DF09-4B71-A3E4-FC40661FE861-31837-00000F12C95DBB8AIMG_6667 (1).mov",
+        "layout_direction": "video_left",
+        "column_gap": 70,
+        "padding_top": 130,
+        "padding_bottom": 0,
+        "padding_horizontal": 50,
+        "main_heading_size": 40,
+        "subheading_size": 24,
+        "text_size": 18,
+        "background_color": "rgba(0,0,0,0)",
+        "heading_color": "#252220",
+        "text_color": "#252220",
+        "icon_background_color": "#5c6f63",
+        "divider_color": "#f6e8d1",
+        "button_background_color": "#5c6f61",
+        "button_hover_background": "#4a5a52",
+        "button_text_color": "#ffffff",
+        "button_hover_text_color": "#ffffff",
+        "button_font_size": 14,
+        "button_font_weight": "700",
+        "button_font_family": "Roboto, sans-serif",
+        "button_padding_vertical": 12,
+        "button_padding_horizontal": 32,
+        "button_border_radius": 20,
+        "button_border_width": 0,
+        "button_border_color": "#5c6f61",
+        "button_hover_border_color": "#4a5a52",
+        "video_border_radius": 18,
+        "video_max_height": 770
+      }
+    },
+    "loowit_interior_section_DyKp93": {
+      "type": "loowit-interior-section",
+      "blocks": {
+        "feature_HEeifj": {
+          "type": "feature",
+          "settings": {
+            "feature_text": "Standing seam metal roof"
+          }
+        },
+        "feature_83dgcU": {
+          "type": "feature",
+          "settings": {
+            "feature_text": "Western red cedar deck sealed with Livos deck sealer"
+          }
+        },
+        "feature_jPWzMU": {
+          "type": "feature",
+          "settings": {
+            "feature_text": "Pressure-treated lumber foundation"
+          }
+        },
+        "feature_rPCHYA": {
+          "type": "feature",
+          "settings": {
+            "feature_text": "Foam insulation under sauna"
+          }
+        },
+        "feature_WhL9FL": {
+          "type": "feature",
+          "settings": {
+            "feature_text": "R14 Rockwool insulation in walls"
+          }
+        },
+        "feature_JXPVMY": {
+          "type": "feature",
+          "settings": {
+            "feature_text": "R17 Rockwool insulation in ceiling"
+          }
+        },
+        "feature_TiTWFR": {
+          "type": "feature",
+          "settings": {
+            "feature_text": "5’x6’ window for natural light"
+          }
+        },
+        "feature_KwjbUR": {
+          "type": "feature",
+          "settings": {
+            "feature_text": "Nightlight halo LED exterior lighting"
+          }
+        },
+        "feature_6QgW8H": {
+          "type": "feature",
+          "settings": {
+            "feature_text": "Default exterior finish: Behr Carbon Black paint"
+          }
+        },
+        "feature_AkFXJ7": {
+          "type": "feature",
+          "settings": {
+            "feature_text": "Custom cedar door with window"
+          }
+        }
+      },
+      "block_order": [
+        "feature_HEeifj",
+        "feature_83dgcU",
+        "feature_jPWzMU",
+        "feature_rPCHYA",
+        "feature_WhL9FL",
+        "feature_JXPVMY",
+        "feature_TiTWFR",
+        "feature_KwjbUR",
+        "feature_6QgW8H",
+        "feature_AkFXJ7"
+      ],
+      "name": "Loowit Interior Features",
+      "settings": {
+        "main_heading": "Silver Star Sauna Exterior Built to Last",
+        "main_description": "Every Silver Star is built to handle rain, sun, and years of use without losing the beauty of its first day.",
+        "secondary_heading": "Durability Meets Design",
+        "secondary_description": "The Silver Star is built with the Pacific Northwest in mind. From wet winters to hot summers, it’s designed to endure while looking beautiful year after year.",
+        "features_heading": "",
+        "pricing_text": "",
+        "button_text": "Explore The Exterior In Person",
+        "button_url": "#",
+        "media_type": "image",
+        "video_file": "shopify://files/videos/image_picker_9A042D92-3D17-482C-9CB0-83FFE186F628-31837-00000F06EEE1EF8BIMG_1005.mov",
+        "media_image": "shopify://shop_images/silver-star-exterior_4b478f49-fd3e-4a2f-9c5a-fdd0e137e5d9.jpg",
+        "layout_direction": "content_left",
+        "column_gap": 70,
+        "padding_top": 130,
+        "padding_bottom": 0,
+        "padding_horizontal": 50,
+        "main_heading_size": 40,
+        "subheading_size": 24,
+        "text_size": 18,
+        "background_color": "rgba(0,0,0,0)",
+        "heading_color": "#252220",
+        "text_color": "#252220",
+        "icon_background_color": "#5c6f63",
+        "divider_color": "#f6e8d1",
+        "button_background_color": "#5c6f61",
+        "button_hover_background": "#4a5a52",
+        "button_text_color": "#ffffff",
+        "button_hover_text_color": "#ffffff",
+        "button_font_size": 14,
+        "button_font_weight": "700",
+        "button_font_family": "Roboto, sans-serif",
+        "button_padding_vertical": 12,
+        "button_padding_horizontal": 32,
+        "button_border_radius": 20,
+        "button_border_width": 0,
+        "button_border_color": "#5c6f61",
+        "button_hover_border_color": "#4a5a52",
+        "video_border_radius": 18,
+        "video_max_height": 770
+      }
+    },
+    "bespoke_section_yUMFMz": {
+      "type": "bespoke-section",
+      "blocks": {
+        "feature_card_PXVLEr": {
+          "type": "feature_card",
+          "settings": {
+            "card_title": "",
+            "card_background": "#fbefdb",
+            "feature_1": "Rock mosaic tile under and behind heater (+$1,500)",
+            "feature_2": "Shower on the porch (+$750)",
+            "feature_3": "HUUM WiFi control panel (+$500)",
+            "feature_4": "",
+            "feature_5": ""
+          }
+        },
+        "feature_card_MnWyTD": {
+          "type": "feature_card",
+          "settings": {
+            "card_title": "",
+            "card_background": "#fbefdb",
+            "feature_1": "120 outlet for cold tub on porch (+$300)",
+            "feature_2": "Bench face upgrade (+$300)",
+            "feature_3": "Custom exterior paint color (+$500)",
+            "feature_4": "",
+            "feature_5": ""
+          }
+        }
+      },
+      "block_order": [
+        "feature_card_PXVLEr",
+        "feature_card_MnWyTD"
+      ],
+      "name": "Bespoke Upgrades",
+      "settings": {
+        "main_heading": "Bespoke Upgrades",
+        "description_1": "Little touches make a big difference. Add the details that fit your routine and turn the sauna into your own retreat.",
+        "sub_heading": "Make Your Silver Star Truly Yours",
+        "description_2": "Your sauna can be way more than a space to sit and sweat. It can be a retreat tailored to your lifestyle. Choose from upgrades that add comfort, function, and a touch of luxury:",
+        "background_image": "shopify://shop_images/Mask-group43445.webp",
+        "button_text": "Customize My Sauna",
+        "button_url": "#",
+        "button_alignment": "flex-end",
+        "button_bg_color": "#546659",
+        "button_text_color": "#ffffff",
+        "button_hover_bg": "#ffffff",
+        "button_hover_text": "#546659",
+        "main_heading_size": 40,
+        "heading_color": "#ffffff",
+        "subheading_size": 24,
+        "subheading_color": "#ffffff",
+        "text_size": 18,
+        "text_color": "#ffffff",
+        "button_text_size": 18,
+        "card_heading_color": "#252220",
+        "feature_text_color": "#252220",
+        "feature_border_color": "#f6e8d1",
+        "icon_bg_color": "#5c6f63",
+        "icon_color": "#ffffff",
+        "card_border_radius": 20,
+        "feature_gap": 30,
+        "content_bottom_margin": 30,
+        "padding_top": 130,
+        "padding_bottom": 0,
+        "padding_horizontal": 50,
+        "card_padding_vertical": 75,
+        "card_padding_horizontal": 40,
+        "button_padding_vertical": 10,
+        "button_padding_horizontal": 30,
+        "mobile_padding_horizontal": 20,
+        "mobile_padding_vertical": 80,
+        "mobile_card_padding": 25,
+        "accent_color": "#546659"
+      }
+    },
+    "lowitsuana_sec6_dqBgA3": {
+      "type": "lowitsuana-sec6",
+      "blocks": {
+        "step_zAmetA": {
+          "type": "step",
+          "settings": {
+            "step_number": "01",
+            "step_label": "STEP",
+            "title": "Choose Your Loowit Online",
+            "description": "Select the Loowit model and upgrades you'd like. Everything is ready to order online, so your sauna journey can start right away.",
+            "is_tall_card": false,
+            "button_text": "",
+            "button_link": ""
+          }
+        },
+        "step_49CJXL": {
+          "type": "step",
+          "settings": {
+            "step_number": "02",
+            "step_label": "STEP",
+            "title": "Decide On Your Package Options",
+            "description": "Want a little extra help? We offer virtual and in-person consultations to walk through the options and ensure you're confident about your choice.",
+            "is_tall_card": false,
+            "button_text": "",
+            "button_link": ""
+          }
+        },
+        "step_FxBeiD": {
+          "type": "step",
+          "settings": {
+            "step_number": "03",
+            "step_label": "STEP",
+            "title": "Secure Your Build With A Deposit",
+            "description": "A 25% deposit locks in your place on our build calendar. From here, your sauna begins to move into production.",
+            "is_tall_card": false,
+            "button_text": "",
+            "button_link": ""
+          }
+        },
+        "step_A89Jt6": {
+          "type": "step",
+          "settings": {
+            "step_number": "04",
+            "step_label": "STEP",
+            "title": "Watch Your Sauna Take Shape 50% Payment",
+            "description": "As we build, we'll keep you informed at every stage. Cedar is cut, details are added, and your Loowit begins to look more like the retreat you've imagined.",
+            "is_tall_card": false,
+            "button_text": "",
+            "button_link": ""
+          }
+        },
+        "step_RUWRdp": {
+          "type": "step",
+          "settings": {
+            "step_number": "05",
+            "step_label": "STEP",
+            "title": "Delivery Day, Step Into Your Sauna",
+            "description": "The best part: your Silver Star arrives! Once the final balance is complete, we coordinate delivery and installation support. For local customers, that can include site prep and hookups so you’re ready to step inside and enjoy your first session.",
+            "is_tall_card": true,
+            "button_text": "Bring My Silver Star Home",
+            "button_link": "#"
+          }
+        }
+      },
+      "block_order": [
+        "step_zAmetA",
+        "step_49CJXL",
+        "step_FxBeiD",
+        "step_A89Jt6",
+        "step_RUWRdp"
+      ],
+      "name": "Journey Steps",
+      "settings": {
+        "section_bg_color": "#f3f1ee",
+        "container_width": 1670,
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "title": "Your Journey Into Heat And Stillness",
+        "description": "Bringing a sauna home shouldn't feel complicated. We walk with you through each step so you always know what comes next.",
+        "text_alignment": "left",
+        "title_color": "#252220",
+        "title_font_size": 40,
+        "title_margin_bottom": 18,
+        "description_color": "#2b1c14",
+        "description_font_size": 18,
+        "header_margin_bottom": 50,
+        "card_bg_color": "#efe5d1",
+        "card_border_radius": 12,
+        "grid_gap": 20,
+        "card_padding_vertical": 60,
+        "card_padding_horizontal": 40,
+        "tall_card_padding_top": 180,
+        "tall_card_padding_bottom": 80,
+        "step_number_color": "#546659",
+        "step_number_font_size": 60,
+        "step_label_color": "#546659",
+        "step_label_font_size": 13,
+        "step_title_color": "#252220",
+        "step_title_font_size": 19,
+        "step_title_margin_bottom": 12,
+        "step_desc_color": "#1f1f1f",
+        "step_desc_font_size": 18,
+        "step_desc_line_height": 1.4,
+        "logo_width": 100,
+        "button_bg_color": "#556659",
+        "button_text_color": "#ffffff",
+        "button_min_width": 220,
+        "button_height": 44,
+        "button_padding_horizontal": 32,
+        "button_font_size": 12,
+        "button_border_radius": 25,
+        "button_margin_top": 28
+      }
+    },
+    "lowitsasuana_sec2_rkNrpR": {
+      "type": "lowitsasuana-sec2",
+      "name": "Video With Text",
+      "settings": {
+        "heading": "Warranty and Peace of Mind",
+        "text": "Every Silver Star sauna includes a 12-month limited warranty covering structural components and workmanship. Built by hand in the USA, licensed in Washington State, and supported by a dedicated local team, your sauna is backed with the kind of trust only handcrafted quality can offer.",
+        "upload_image": "shopify://shop_images/Frame-218-1.webp",
+        "button_label": "View Warrenty Details",
+        "button_link": "",
+        "heading_size": 32,
+        "text_size": 18,
+        "heading_color": "#111111",
+        "text_color": "#333333",
+        "button_color": "#4a5a4a",
+        "button_text_color": "#ffffff",
+        "button_border_color": "rgba(0,0,0,0)",
+        "button_border_hover": "#000000",
+        "button_hover": "#ffffff",
+        "button_hover_text": "#000000",
+        "padding_top": 120,
+        "padding_bottom": 120
+      }
+    },
+    "showroom_section_JkHWGQ": {
+      "type": "showroom-section",
+      "blocks": {
+        "schedule_item_LPmRzx": {
+          "type": "schedule_item",
+          "settings": {
+            "schedule_text": "Thur-Sat 10am-6pm"
+          }
+        },
+        "schedule_item_zCz4rQ": {
+          "type": "schedule_item",
+          "settings": {
+            "schedule_text": "Sundays 11am-5pm"
+          }
+        },
+        "address_HrawiY": {
+          "type": "address",
+          "settings": {
+            "address_text": "5305 NE 121st Ave Ste 216 Vancouver, WA 98682",
+            "address_weight": 400
+          }
+        }
+      },
+      "block_order": [
+        "schedule_item_LPmRzx",
+        "schedule_item_zCz4rQ",
+        "address_HrawiY"
+      ],
+      "name": "Showroom Visit Section",
+      "settings": {
+        "heading": "Visit Our Vancouver, WA Showroom",
+        "description": "There's no substitute for stepping into a sauna and feeling the warmth for yourself. If you're local, come experience the craftsmanship firsthand!!",
+        "button_text": "View Our Warranty",
+        "button_url": "",
+        "button_alignment": "center",
+        "button_bg_color": "#546659",
+        "button_text_color": "#ffffff",
+        "button_hover_bg": "#ffffff",
+        "button_hover_text": "#546659",
+        "button_border_radius": 50,
+        "show_phone_highlight": true,
+        "highlight_title": "Call Or Text",
+        "phone_number": "(360) 360-6968",
+        "phone_clickable": true,
+        "highlight_description": "to schedule your appointment.",
+        "heading_size": 40,
+        "heading_color": "#252220",
+        "text_size": 16,
+        "text_color": "#252220",
+        "button_text_size": 18,
+        "highlight_text_size": 16,
+        "background_color": "#fbefdb",
+        "highlight_title_color": "#252220",
+        "highlight_text_color": "#252220",
+        "phone_number_color": "#546659",
+        "icon_bg_color": "#5f7468",
+        "icon_color": "#ffffff",
+        "content_width": 70,
+        "border_radius": 22,
+        "icon_size": 56,
+        "highlight_max_width": 600,
+        "padding_top": 130,
+        "padding_bottom": 0,
+        "padding_horizontal": 50,
+        "card_padding_vertical": 80,
+        "card_padding_horizontal": 50,
+        "button_padding_vertical": 10,
+        "button_padding_horizontal": 30,
+        "heading_margin_bottom": 12,
+        "text_margin_vertical": 32,
+        "highlight_margin_top": 20,
+        "highlight_title_margin": 20,
+        "mobile_gap": 30,
+        "mobile_padding_vertical": 60,
+        "mobile_padding_horizontal": 25,
+        "mobile_padding_vertical_small": 40,
+        "mobile_padding_horizontal_small": 20,
+        "mobile_text_size": 14,
+        "mobile_heading_center": false,
+        "mobile_text_center": false,
+        "mobile_highlight_center": false
+      }
+    },
+    "reviews_pigUkT": {
+      "type": "reviews",
+      "blocks": {
+        "review_PGEkyP": {
+          "type": "review",
+          "settings": {
+            "review_text": "Eric's skill at building custom saunas is\nunmatched. He works hard to make\nsure the sauna is exactly what the\ncustomer needs!\nThe saunas are extremely high quality\nand their selection of all sizes of sauna\nand cold plunge options is unmatched. I\nwas so happy to work with them and\ncouldn't recommend them enough!",
+            "profile_image": "shopify://shop_images/243434.png",
+            "reviewer_name": "Jillian Davis",
+            "reviewer_title": "Home Owner",
+            "stars": 5
+          }
+        },
+        "review_hQq33U": {
+          "type": "review",
+          "settings": {
+            "review_text": "Eric's skill at building custom saunas is\nunmatched. He works hard to make\nsure the sauna is exactly what the\ncustomer needs!\nThe saunas are extremely high quality\nand their selection of all sizes of sauna\nand cold plunge options is unmatched. I\nwas so happy to work with them and\ncouldn't recommend them enough!",
+            "profile_image": "shopify://shop_images/Mask-group353.png",
+            "reviewer_name": "Jillian Davis",
+            "reviewer_title": "Home Owner",
+            "stars": 5
+          }
+        },
+        "review_dPGGNy": {
+          "type": "review",
+          "settings": {
+            "review_text": "Eric's skill at building custom saunas is\nunmatched. He works hard to make\nsure the sauna is exactly what the\ncustomer needs!\nThe saunas are extremely high quality\nand their selection of all sizes of sauna\nand cold plunge options is unmatched. I\nwas so happy to work with them and\ncouldn't recommend them enough!",
+            "profile_image": "shopify://shop_images/Mask-group353.png",
+            "reviewer_name": "Jillian Davis",
+            "reviewer_title": "Home Owner",
+            "stars": 5
+          }
+        },
+        "review_9mczrw": {
+          "type": "review",
+          "settings": {
+            "review_text": "Eric's skill at building custom saunas is\nunmatched. He works hard to make\nsure the sauna is exactly what the\ncustomer needs!\nThe saunas are extremely high quality\nand their selection of all sizes of sauna\nand cold plunge options is unmatched. I\nwas so happy to work with them and\ncouldn't recommend them enough!",
+            "profile_image": "shopify://shop_images/Mask-group353.png",
+            "reviewer_name": "Jillian Davis",
+            "reviewer_title": "Home Owner",
+            "stars": 5
+          }
+        },
+        "review_A6igki": {
+          "type": "review",
+          "settings": {
+            "review_text": "Eric's skill at building custom saunas is\nunmatched. He works hard to make\nsure the sauna is exactly what the\ncustomer needs!\nThe saunas are extremely high quality\nand their selection of all sizes of sauna\nand cold plunge options is unmatched. I\nwas so happy to work with them and\ncouldn't recommend them enough!",
+            "profile_image": "shopify://shop_images/Mask-group353.png",
+            "reviewer_name": "Jillian Davis",
+            "reviewer_title": "Home Owner",
+            "stars": 5
+          }
+        }
+      },
+      "block_order": [
+        "review_PGEkyP",
+        "review_hQq33U",
+        "review_dPGGNy",
+        "review_9mczrw",
+        "review_A6igki"
+      ],
+      "name": "Reviews Slider",
+      "settings": {
+        "heading": "Stories From The Steam",
+        "subheading": "Our greatest pride comes from the people who use our saunas every day.",
+        "background_color": "#FFFCF6",
+        "section_padding": "80px 50px"
+      }
+    },
+    "loowit_way_features_XBmUda": {
+      "type": "loowit-way-features",
+      "blocks": {
+        "feature_RWEp7e": {
+          "type": "feature",
+          "settings": {
+            "feature_title": "Handcrafted With Local Cedar",
+            "feature_description": "Each sauna begins with cedar sourced from the Pacific Northwest. The wood carries the scent and warmth of the region. It makes every session feel rooted in home."
+          }
+        },
+        "feature_wHzgMp": {
+          "type": "feature",
+          "settings": {
+            "feature_title": "Built for the Northwest Climate",
+            "feature_description": "From heavy rain to scorching summer heat, the Silver Star is designed to hold up. Solid construction and natural finishes mean it looks as good years from now as it does on day one."
+          }
+        },
+        "feature_rFFWXk": {
+          "type": "feature",
+          "settings": {
+            "feature_title": "Personalized With Accessories and Finishes",
+            "feature_description": "No two saunas have to be alike. Choose details like lighting, heaters, or even a cold tub setup to make the space yours."
+          }
+        },
+        "feature_f3epbi": {
+          "type": "feature",
+          "settings": {
+            "feature_title": "Complete Wellness Experience",
+            "feature_description": "Pairing your sauna with a cold plunge transforms the routine into a daily reset. Heat, chill, and clarity all in one place."
+          }
+        }
+      },
+      "block_order": [
+        "feature_RWEp7e",
+        "feature_wHzgMp",
+        "feature_rFFWXk",
+        "feature_f3epbi"
+      ],
+      "name": "Loowit Way Features",
+      "settings": {
+        "main_heading": "The Silver Star Sauna, Rooted in Northwest Tradition",
+        "main_description": "A sauna should feel like home and stand up to the weather. The Silver Star does both warm cedar inside, durable build outside, and details you can make your own.",
+        "button_text": "See Who's Behind The Craft",
+        "button_url": "",
+        "media_type": "image",
+        "image": "shopify://shop_images/image_picker_0FE97AF4-37CF-472E-9CE7-5BE38CD48F44-31837-00000F10CCBF0218-scaled-1.webp",
+        "image_alt_text": "Loowit Sauna",
+        "video_autoplay": false,
+        "video_loop": true,
+        "video_muted": true,
+        "video_controls": true,
+        "image_position": "left",
+        "max_width": 1670,
+        "column_gap": 70,
+        "padding_top": 130,
+        "padding_bottom": 0,
+        "padding_horizontal": 50,
+        "feature_spacing": 0,
+        "main_heading_size": 40,
+        "feature_title_size": 24,
+        "text_size": 18,
+        "background_color": "#fcf9f4",
+        "heading_color": "#252220",
+        "text_color": "#252220",
+        "button_background_color": "#546659",
+        "button_text_color": "#ffffff",
+        "button_hover_background": "#ffffff",
+        "button_hover_text_color": "#546659",
+        "button_text_size": 18,
+        "button_padding_vertical": 6,
+        "button_padding_horizontal": 30,
+        "button_margin_top": 0,
+        "button_border_radius": 20,
+        "image_border_radius": 18,
+        "image_max_height": 600,
+        "card_background": "#ffffff",
+        "card_gap": 35,
+        "card_border_radius": 12,
+        "card_shadow": "0 4px 12px rgba(0,0,0,0.1)",
+        "card_image_height": 200,
+        "card_padding": 24,
+        "card_title_size": 20,
+        "card_text_size": 16,
+        "card_button_background": "#546659",
+        "card_button_text_color": "#ffffff",
+        "card_button_hover_background": "#ffffff",
+        "card_button_hover_text_color": "#546659",
+        "card_button_text_size": 14,
+        "card_button_padding_vertical": 10,
+        "card_button_padding_horizontal": 20,
+        "card_button_border_radius": 6
+      }
+    },
+    "customize_section_QUMXm4": {
+      "type": "customize-section",
+      "name": "Customize Section",
+      "settings": {
+        "background_image": "shopify://shop_images/Frame-7545.webp",
+        "section_title": "Customize Your Silver Star Sauna",
+        "section_description": "Whether you already have a vision in mind or you're just beginning to explore, we're here to help shape the project. Contact us to discuss your ideas, request pricing, or plan a consultation.",
+        "phone_number": "(360) 360-6968",
+        "email_address": "info@nwimmersion.com",
+        "button_text": "Send Me My Silver Star Quote",
+        "button_link": "",
+        "accent_color": "#546659",
+        "section_padding_top": 130,
+        "section_padding_bottom": 0
+      }
+    },
+    "faq_section_gHayjc": {
+      "type": "faq-section",
+      "blocks": {
+        "faq_item_AdwWGL": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How much does a custom sauna cost?",
+            "answer": "Custom saunas vary based on size, features, and upgrades. The Silver Star starts at $39,990, with options like mosaic tile, WiFi controls, and showers available to personalize your build."
+          }
+        },
+        "faq_item_YzkWpT": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I see a sauna before ordering?",
+            "answer": "Yes. We welcome visitors to our Vancouver, WA showroom to step inside a finished Silver Star, see the craftsmanship up close, and talk through options in person."
+          }
+        },
+        "faq_item_z3TVrA": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Is it cheaper to build a sauna or buy one?",
+            "answer": "It depends on what you value. A DIY sauna kit can sometimes save on labor, but a handcrafted sauna like the Silver Star is built for decades of use with materials and finishes that last. Many customers find the long-term investment pays off in durability and experience."
+          }
+        },
+        "faq_item_QBEcBL": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do saunas cost a lot of electricity?",
+            "answer": "Not as much as you'd think. A typical electric heater runs for short sessions and is designed for efficiency. Wood-burning heaters are also available if you prefer a more traditional option."
+          }
+        },
+        "faq_item_qUbHCw": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What is the average lifespan of a sauna?",
+            "answer": "A well-built sauna can last 20–30 years or more. With the Silver Star's cedar construction and careful finishing, many customers pass theirs down as part of the home."
+          }
+        },
+        "faq_item_Nmz6qM": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do you help with delivery and installation?",
+            "answer": "Yes. For local customers, we help coordinate delivery, electrical hookup, and site preparation with trusted subcontractors so the setup is smooth and straightforward."
+          }
+        },
+        "faq_item_yECy3i": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How long is the wait for a new sauna build?",
+            "answer": "We're currently booking into mid 2026. Each sauna is handcrafted, so we schedule builds carefully to make sure every project gets the time and attention it deserves."
+          }
+        },
+        "faq_item_7qXYFf": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do saunas need plumbing?",
+            "answer": "No plumbing is required for a sauna itself. However, you can add upgrades like a cold tub outlet or a shower on the porch if you'd like water features nearby."
+          }
+        },
+        "faq_item_K6jQhT": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How do I order a pre-built sauna from you?",
+            "answer": "Ordering your sauna is quick and easy! Just click Reserve Now or reach out to us via phone: 360-360-6968 or email: info@nwimmersion.com and we will schedule a discovery consultation to walk through all details. Once that is all set up then we will send your contract to reserve your build spot with 25% nonrefundable deposit."
+          }
+        }
+      },
+      "block_order": [
+        "faq_item_AdwWGL",
+        "faq_item_YzkWpT",
+        "faq_item_z3TVrA",
+        "faq_item_QBEcBL",
+        "faq_item_qUbHCw",
+        "faq_item_Nmz6qM",
+        "faq_item_yECy3i",
+        "faq_item_7qXYFf",
+        "faq_item_K6jQhT"
+      ],
+      "name": "FAQ Section",
+      "settings": {
+        "main_heading": "Frequently Asked Questions (FAQs)",
+        "single_open": true,
+        "max_width": 1670,
+        "padding_top": 130,
+        "padding_bottom": 0,
+        "padding_horizontal": 50,
+        "columns_gap": 20,
+        "items_gap": 20,
+        "heading_margin_bottom": 40,
+        "heading_size": 36,
+        "heading_weight": 700,
+        "question_font_size": 18,
+        "question_font_weight": 700,
+        "answer_font_size": 18,
+        "background_color": "#fcf9f4",
+        "heading_color": "#222222",
+        "text_color": "#252220",
+        "question_background_color": "#fbefdb",
+        "question_text_color": "#252220",
+        "answer_background_color": "#fbefdb",
+        "answer_text_color": "#252220",
+        "item_border_color": "#e5e5e5",
+        "icon_background_color": "#546659",
+        "icon_text_color": "#ffffff",
+        "item_border_radius": 8,
+        "question_padding_vertical": 16,
+        "question_padding_horizontal": 20
+      }
+    },
+    "showroom_section_copy_4MEmPh": {
+      "type": "showroom-section-copy",
+      "name": "Showroom Section",
+      "settings": {
+        "heading": "Come Visit Our Showroom in Vancouver, WA",
+        "thursday_friday_saturday": "Thurs – Sat: 10 AM – 6 PM",
+        "sunday_hours": "Sun: 11 AM- 5 PM",
+        "monday_wednesday": "Mon-Wed: By Appointment – call/text: 360-360-6968 to schedule",
+        "address": "5305 NE 121st Ave, Ste 216<br>Vancouver, WA 98682",
+        "background_image": "shopify://shop_images/Frame-7545.webp",
+        "background_color": "#252220",
+        "overlay_opacity": 20,
+        "border_radius": 22,
+        "heading_font": "sans-serif",
+        "heading_size": 40,
+        "heading_weight": 700,
+        "heading_line_height": 50,
+        "heading_color": "#ffffff",
+        "body_font": "\"Roboto\", sans-serif",
+        "text_size": 18,
+        "text_weight": 400,
+        "text_line_height": 29,
+        "text_color": "#ffffff",
+        "section_margin_top": 0,
+        "section_margin_right": 0,
+        "section_margin_bottom": 30,
+        "section_margin_left": 0,
+        "section_padding_top": 130,
+        "section_padding_right": 70,
+        "section_padding_bottom": 50,
+        "section_padding_left": 70,
+        "content_width": 70,
+        "content_margin_top": 0,
+        "content_margin_right": 0,
+        "content_margin_bottom": 50,
+        "content_margin_left": 0,
+        "content_padding_top": 0,
+        "content_padding_right": 0,
+        "content_padding_bottom": 0,
+        "content_padding_left": 0,
+        "text_indent": 30,
+        "text_margin": 17,
+        "address_margin_top": 60,
+        "mobile_heading_alignment": "center",
+        "mobile_text_alignment": "center"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "hero_banner_XEfMtT",
+    "lowitsasuana_sec2_Upg9KT",
+    "loowit_interior_section_KLQjFJ",
+    "loowit_interior_section_DyKp93",
+    "bespoke_section_yUMFMz",
+    "lowitsuana_sec6_dqBgA3",
+    "lowitsasuana_sec2_rkNrpR",
+    "showroom_section_JkHWGQ",
+    "reviews_pigUkT",
+    "loowit_way_features_XBmUda",
+    "customize_section_QUMXm4",
+    "faq_section_gHayjc",
+    "showroom_section_copy_4MEmPh"
+  ]
+}

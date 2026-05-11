@@ -1,0 +1,530 @@
+{% comment %}
+  Warranty & Showroom Section
+  Displays warranty and showroom information with customizable content
+{% endcomment %}
+
+<section class="warranty-showroom-section" 
+         style="background-color: {{ section.settings.background_color }}; 
+                padding-top: {{ section.settings.padding_top }}px; 
+                padding-bottom: {{ section.settings.padding_bottom }}px;"
+         id="{{ section.id }}">
+  
+  <div class="custom-a-section1">
+    <div class="custom-section-row">
+      {% for block in section.blocks %}
+        <div class="custom-section-col" {{ block.shopify_attributes }}>
+          {% if block.settings.heading != blank %}
+            <h2 style="color: {{ section.settings.heading_color }};">
+              {{ block.settings.heading }}
+            </h2>
+          {% endif %}
+          
+          {% if block.settings.text != blank %}
+            <p style="color: {{ section.settings.text_color }};">
+              {{ block.settings.text }}
+            </p>
+          {% endif %}
+          
+          {% if block.settings.button_text != blank %}
+            <div class="custom-section-btn-align">
+              <a href="{{ block.settings.button_link }}" 
+                 class="custom-btn medium"
+                 style="background-color: {{ section.settings.button_background }}; 
+                        color: {{ section.settings.button_text_color }};"
+                 {% if block.settings.button_link contains 'mailto:' %}
+                   aria-label="Email for {{ block.settings.button_text | downcase }}"
+                 {% else %}
+                   aria-label="{{ block.settings.button_text }}"
+                 {% endif %}>
+                {{ block.settings.button_text }}
+              </a>
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+  .warranty-showroom-section * {
+    box-sizing: border-box;
+  }
+
+  .warranty-showroom-section .custom-a-section1 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: {{ section.settings.max_width }}px;
+    margin: 0 auto;
+    min-height: 400px;
+    overflow: hidden;
+  }
+
+  .warranty-showroom-section .custom-section-row {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    width: 100%;
+    gap: {{ section.settings.columns_gap }}px;
+    padding: 50px;
+  }
+
+  .warranty-showroom-section .custom-section-col {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+
+  .warranty-showroom-section .custom-section-col h2 {
+    margin: 0 0 {{ section.settings.heading_margin_bottom }}px 0;
+    line-height: 1.2;
+    text-align: left;
+    font-size: {{ section.settings.heading_font_size }}px;
+    font-weight: {{ section.settings.heading_font_weight }};
+    font-family: {{ section.settings.heading_font_family }};
+  }
+
+  .warranty-showroom-section .custom-section-col p {
+    font-size: {{ section.settings.text_font_size }}px;
+    font-weight: {{ section.settings.text_font_weight }};
+    text-align: left;
+    margin-bottom: {{ section.settings.text_margin_bottom }}px;
+    line-height: 1.6;
+    font-family: {{ section.settings.text_font_family }};
+  }
+
+  .warranty-showroom-section .custom-section-btn-align {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 0;
+    align-items: flex-start;
+    text-align: center;
+    min-height: 48px;
+  }
+
+  /* Button styling */
+  .warranty-showroom-section .custom-btn {
+    display: inline-block;
+    padding: {{ section.settings.button_padding_top }}px {{ section.settings.button_padding_sides }}px;
+    text-decoration: none;
+    border-radius: {{ section.settings.button_border_radius }}px;
+    font-weight: {{ section.settings.button_font_weight }};
+    font-size: {{ section.settings.button_font_size }}px;
+    transition: all 0.3s ease;
+    border: {{ section.settings.button_border_width }}px solid {{ section.settings.button_border_color }};
+    cursor: pointer;
+    font-family: {{ section.settings.button_font_family }};
+  }
+
+  .warranty-showroom-section .custom-btn:hover {
+    background-color: {{ section.settings.button_hover_background }} !important;
+    color: {{ section.settings.button_text_color_hover }} !important;
+    border-color: {{ section.settings.button_border_color_hover }} !important;
+    transform: translateY(-1px);
+    opacity: 0.9;
+  }
+
+  /* Responsive design */
+  @media (max-width: 768px) {
+    .warranty-showroom-section .custom-a-section1 {
+      padding: 40px 20px;
+      margin: 30px 0;
+    }
+
+    .warranty-showroom-section .custom-section-row {
+      flex-direction: column;
+      gap: 30px;
+      padding: 20px;
+    }
+
+    .warranty-showroom-section .custom-section-col {
+      width: 100%;
+      align-items: center;
+      text-align: center;
+      padding: 0;
+    }
+
+    .warranty-showroom-section .custom-section-col h2 {
+      font-size: {{ section.settings.heading_font_size | divided_by: 1.4 }}px;
+      text-align: center;
+    }
+
+    .warranty-showroom-section .custom-section-col p {
+      text-align: center;
+      font-size: {{ section.settings.text_font_size | divided_by: 1.1 }}px;
+    }
+
+    .warranty-showroom-section .custom-section-btn-align {
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .warranty-showroom-section .custom-a-section1 {
+      max-width: 90%;
+      margin: 20px auto;
+      padding: 32px 16px 24px 16px;
+      border-radius: 20px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+      min-height: unset;
+    }
+
+    .warranty-showroom-section .custom-section-col {
+      margin-bottom: 24px;
+    }
+
+    .warranty-showroom-section .custom-section-col:last-child {
+      margin-bottom: 0;
+    }
+
+    .warranty-showroom-section .custom-section-col h2 {
+      font-size: {{ section.settings.heading_font_size | divided_by: 1.6 }}px;
+    }
+
+    .warranty-showroom-section .custom-section-col p {
+      font-size: {{ section.settings.text_font_size | divided_by: 1.3 }}px;
+      margin-bottom: 20px;
+    }
+
+    .warranty-showroom-section .custom-section-btn-align {
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .warranty-showroom-section .custom-btn {
+      padding: {{ section.settings.button_padding_top | divided_by: 1.2 }}px {{ section.settings.button_padding_sides }}px;
+      font-size: {{ section.settings.button_font_size | divided_by: 1.1 }}px;
+      width: 100%;
+      max-width: 320px;
+      margin: 0 auto;
+      display: block;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Warranty & Showroom",
+  "tag": "section",
+  "class": "warranty-showroom-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Settings"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#fcf9f4"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "min": 1200,
+      "max": 1920,
+      "step": 10,
+      "unit": "px",
+      "label": "Maximum Width",
+      "default": 1670
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "columns_gap",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Gap Between Columns",
+      "default": 50
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#252220"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size",
+      "min": 24,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading Font Size",
+      "default": 40
+    },
+    {
+      "type": "select",
+      "id": "heading_font_weight",
+      "label": "Heading Font Weight",
+      "options": [
+        {"value": "400", "label": "Normal"},
+        {"value": "500", "label": "Medium"},
+        {"value": "600", "label": "Semi-bold"},
+        {"value": "700", "label": "Bold"}
+      ],
+      "default": "600"
+    },
+    {
+      "type": "text",
+      "id": "heading_font_family",
+      "label": "Heading Font Family",
+      "default": "articulatcf-bold, sans-serif",
+      "info": "Use font family available in your theme"
+    },
+    {
+      "type": "range",
+      "id": "heading_margin_bottom",
+      "min": 10,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading Bottom Margin",
+      "default": 20
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#252220"
+    },
+    {
+      "type": "range",
+      "id": "text_font_size",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Text Font Size",
+      "default": 18
+    },
+    {
+      "type": "select",
+      "id": "text_font_weight",
+      "label": "Text Font Weight",
+      "options": [
+        {"value": "300", "label": "Light"},
+        {"value": "400", "label": "Normal"},
+        {"value": "500", "label": "Medium"}
+      ],
+      "default": "400"
+    },
+    {
+      "type": "text",
+      "id": "text_font_family",
+      "label": "Text Font Family",
+      "default": "Quando",
+      "info": "Use font family available in your theme"
+    },
+    {
+      "type": "range",
+      "id": "text_margin_bottom",
+      "min": 16,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "Text Bottom Margin",
+      "default": 28
+    },
+    {
+      "type": "header",
+      "content": "Button Styling"
+    },
+    {
+      "type": "color",
+      "id": "button_background",
+      "label": "Button Background Color",
+      "default": "#5C6F61"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_background",
+      "label": "Button Hover Background Color",
+      "default": "#5B3023"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color_hover",
+      "label": "Button Text Hover Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "button_font_size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Button Font Size",
+      "default": 18
+    },
+    {
+      "type": "select",
+      "id": "button_font_weight",
+      "label": "Button Font Weight",
+      "options": [
+        {"value": "400", "label": "Normal"},
+        {"value": "500", "label": "Medium"},
+        {"value": "600", "label": "Semi-bold"},
+        {"value": "700", "label": "Bold"}
+      ],
+      "default": "700"
+    },
+    {
+      "type": "text",
+      "id": "button_font_family",
+      "label": "Button Font Family",
+      "default": "articulatcf-bold, sans-serif",
+      "info": "Use font family available in your theme"
+    },
+    {
+      "type": "range",
+      "id": "button_padding_top",
+      "min": 8,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "label": "Button Top/Bottom Padding",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "button_padding_sides",
+      "min": 16,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Button Left/Right Padding",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Button Border Radius",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "button_border_width",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "unit": "px",
+      "label": "Button Border Width",
+      "default": 0
+    },
+    {
+      "type": "color",
+      "id": "button_border_color",
+      "label": "Button Border Color",
+      "default": "#5C6F61"
+    },
+    {
+      "type": "color",
+      "id": "button_border_color_hover",
+      "label": "Button Border Hover Color",
+      "default": "#5B3023"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Your Heading Here"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description Text",
+          "default": "Add your description text here. This will be displayed below the heading."
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text",
+          "default": "Learn More"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link",
+          "info": "Use mailto: for email links (e.g., mailto:info@example.com)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Warranty & Showroom",
+      "blocks": [
+        {
+          "type": "column",
+          "settings": {
+            "heading": "Warranty That Gives You Peace of Mind",
+            "text": "Every Loowit sauna includes a 12-month limited warranty covering structural components and workmanship. Handbuilt in the USA and licensed in Washington State, it's backed by local accountability and care.",
+            "button_text": "Learn About Our Warranty",
+            "button_link": "#warranty-details"
+          }
+        },
+        {
+          "type": "column",
+          "settings": {
+            "heading": "Visit Our Vancouver WA Showroom",
+            "text": "Nothing compares to stepping inside a sauna before it's yours. Visit our Vancouver showroom to experience the Loowit firsthand, see the sliding bench in action, and feel the cedar that makes this model so unique.",
+            "button_text": "Email Us For Full Details",
+            "button_link": "mailto:info@loowitsauna.com"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

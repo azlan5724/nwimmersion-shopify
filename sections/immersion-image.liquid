@@ -1,0 +1,92 @@
+<section class="immersion-image-section">
+  <div class="immersion-image-container"
+       style="max-width: {{ section.settings.max_width }}px;">
+
+    {% if section.settings.image != blank %}
+      <img
+        src="{{ section.settings.image | image_url: width: 2000 }}"
+        alt="Image"
+        class="immersion-image"
+        loading="lazy"
+      >
+    {% endif %}
+
+  </div>
+</section>
+
+<style>
+
+.immersion-image-section{
+  width:100%;
+  {% comment %} background:#eaeaea; {% endcomment %}
+  padding-top: {{ section.settings.padding_top }}px;
+  padding-bottom: {{ section.settings.padding_bottom }}px;
+}
+
+.immersion-image-container{
+  margin:0 auto;
+}
+
+.immersion-image{
+  width:100%;
+   height: {{ section.settings.image_height }}px;
+  {% comment %} height:auto; {% endcomment %}
+  display:block;
+  {% comment %} object-fit:cover; {% endcomment %}
+}
+
+</style>
+
+{% schema %}
+{
+  "name": "Immersion Image",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Container Max Width",
+      "min": 800,
+      "max": 2000,
+      "step": 20,
+      "default": 1600
+    },
+    {
+  "type": "range",
+  "id": "image_height",
+  "label": "Image Height",
+  "min": 200,
+  "max": 900,
+  "step": 20,
+  "default": 500
+},
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "default": 40
+    }
+  ],
+  "presets": [
+    {
+      "name": "Immersion Image Section"
+    }
+  ]
+}
+{% endschema %}

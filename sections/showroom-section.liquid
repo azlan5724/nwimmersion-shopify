@@ -1,0 +1,866 @@
+<!-- Showroom Section - Shopify Liquid Template -->
+<div class="showroom-section" 
+     style="padding-top: {{ section.settings.padding_top }}px; 
+            padding-bottom: {{ section.settings.padding_bottom }}px;
+            padding-left: {{ section.settings.padding_horizontal }}px;
+            padding-right: {{ section.settings.padding_horizontal }}px;">
+  
+  <div class="contact-section-yellow" 
+       style="background-color: {{ section.settings.background_color }}; 
+              border-radius: {{ section.settings.border_radius }}px;
+              padding: {{ section.settings.card_padding_vertical }}px {{ section.settings.card_padding_horizontal }}px;">
+    
+    <div class="contact-layout">
+      <!-- Main Content Area -->
+      <div class="contact-content" 
+           style="width: {{ section.settings.content_width }}%;">
+        
+        {% comment %} Main Heading {% endcomment %}
+        {% if section.settings.heading != blank %}
+          <h2 style="color: {{ section.settings.heading_color }}; 
+                     margin-bottom: {{ section.settings.heading_margin_bottom }}px;">
+            {{ section.settings.heading }}
+          </h2>
+        {% endif %}
+        
+        {% comment %} Description and Schedule Information {% endcomment %}
+        <div class="timing-text">
+          {% if section.settings.description != blank %}
+            <p style="color: {{ section.settings.text_color }};">{{ section.settings.description }}</p>
+          {% endif %}
+          
+          {% comment %} Schedule/Hours Blocks {% endcomment %}
+          {% if section.blocks.size > 0 %}
+            {% for block in section.blocks %}
+              {% case block.type %}
+                {% when 'schedule_item' %}
+                  <p style="color: {{ section.settings.text_color }};" {{ block.shopify_attributes }}>
+                    {{ block.settings.schedule_text }}
+                  </p>
+                {% when 'address' %}
+                  <p style="color: {{ section.settings.text_color }}; 
+                            font-weight: {{ block.settings.address_weight }};" {{ block.shopify_attributes }}>
+                    {{ block.settings.address_text }}
+                  </p>
+              {% endcase %}
+            {% endfor %}
+          {% else %}
+            <!-- Default content if no blocks -->
+            <p style="color: {{ section.settings.text_color }};">Thur-Sat 10am-6pm</p>
+            <p style="color: {{ section.settings.text_color }};">Sundays 11am-5pm</p>
+            <p style="color: {{ section.settings.text_color }};">5305 NE 121st Ave Ste 216 Vancouver, WA 98682</p>
+          {% endif %}
+        </div>
+      </div>
+      
+      {% comment %} Button Area {% endcomment %}
+      {% if section.settings.button_text != blank and section.settings.button_url != blank %}
+        <div class="timing-text-btn" 
+             style="width: {{ 100 | minus: section.settings.content_width }}%;">
+          <a href="{{ section.settings.button_url }}" 
+             class="custom-btn medium"
+             style="background-color: {{ section.settings.button_bg_color }}; 
+                    color: {{ section.settings.button_text_color }};">
+            {{ section.settings.button_text }}
+          </a>
+        </div>
+      {% endif %}
+    </div>
+    
+    {% comment %} Contact Highlight Box {% endcomment %}
+    {% if section.settings.show_phone_highlight and section.settings.phone_number != blank %}
+      <div class="contact-highlight" 
+           style="margin-top: {{ section.settings.highlight_margin_top }}px;">
+        
+        <div class="highlight-icon" 
+             style="background-color: {{ section.settings.icon_bg_color }};">
+          {% if section.settings.custom_icon != blank %}
+            <img src="{{ section.settings.custom_icon | img_url: '48x48' }}" 
+                 alt="Contact Icon" 
+                 style="width: 24px; height: 24px;" />
+          {% else %}
+            <!-- Default Phone Icon -->
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="{{ section.settings.icon_color }}" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.11.37 2.3.57 3.58.57a1 1 0 011 1v3.5a1 1 0 01-1 1C10.07 22 2 13.93 2 3.5a1 1 0 011-1H6.5a1 1 0 011 1c0 1.28.2 2.47.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z" />
+            </svg>
+          {% endif %}
+        </div>
+        
+        <div class="highlight-text">
+          <strong style="color: {{ section.settings.highlight_title_color }};">
+            {{ section.settings.highlight_title | default: 'Call Or Text' }}
+          </strong>
+          <div class="highlight-details" style="color: {{ section.settings.highlight_text_color }};">
+            {% if section.settings.phone_clickable %}
+              <a href="tel:{{ section.settings.phone_number | replace: ' ', '' | replace: '(', '' | replace: ')', '' | replace: '-', '' }}" 
+                 class="phone-number" 
+                 style="color: {{ section.settings.phone_number_color }}; text-decoration: none;">
+                {{ section.settings.phone_number }}
+              </a>
+            {% else %}
+              <span class="phone-number" style="color: {{ section.settings.phone_number_color }};">
+                {{ section.settings.phone_number }}
+              </span>
+            {% endif %}
+            {{ section.settings.highlight_description | default: 'to schedule your appointment.' }}
+          </div>
+        </div>
+      </div>
+    {% endif %}
+    
+  </div>
+</div>
+
+<style>
+  /* Google Fonts Import */
+  @import url('https://fonts.googleapis.com/css2?family=Quando&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+  /* CSS Variables - Dynamic from Shopify Settings */
+  .showroom-section {
+    --font-heading: {{ section.settings.heading_font | default: 'sans-serif' }};
+    --font-body: {{ section.settings.body_font | default: '"Quando", serif' }};
+    --font-button: {{ section.settings.button_font | default: '"Roboto", sans-serif' }};
+    --section-heading-size: {{ section.settings.heading_size }}px;
+    --section-text-size: {{ section.settings.text_size }}px;
+    --btn-medium-size: {{ section.settings.button_text_size }}px;
+    --highlight-icon-size: {{ section.settings.icon_size }}px;
+  }
+
+  /* Section Styles */
+  .showroom-section {
+    width: 100%;
+    box-sizing: border-box;
+    max-width: 1670px;
+    justify-self: center;
+  }
+
+  .contact-section-yellow {
+    background-color: #fbefdb;
+    width: 100%;
+    border-radius: 22px;
+    overflow: hidden;
+    padding: 80px 50px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    color: black;
+  }
+
+  .contact-layout {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .contact-content {
+    width: 70%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .contact-layout h2 {
+    font-family: var(--font-heading);
+    font-size: var(--section-heading-size);
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 12px;
+  }
+
+  .timing-text {
+    width: 100%;
+  }
+
+  .timing-text p {
+    font-size: var(--section-text-size);
+    display: block;
+    font-family: var(--font-button);
+    font-weight: 400;
+    line-height: 1.61;
+    margin: {{ section.settings.text_margin_vertical }}px 0;
+  }
+
+  .timing-text p:first-child {
+    margin-top: 0;
+  }
+
+  .timing-text-btn {
+    display: flex;
+    justify-content: {{ section.settings.button_alignment }};
+    align-items: center;
+    width: 30%;
+  }
+
+  /* Button Styles */
+  .custom-btn {
+    width: fit-content;
+    background: #546659;
+    color: white;
+    border-radius: {{ section.settings.button_border_radius }}px;
+    text-decoration: none;
+    font-family: var(--font-button);
+    font-weight: 700;
+    font-size: var(--btn-medium-size);
+    transition: 0.3s ease;
+    display: inline-block;
+    border: 1px solid #546659;
+    line-height: 1.22;
+    padding: {{ section.settings.button_padding_vertical }}px {{ section.settings.button_padding_horizontal }}px;
+  }
+
+  .custom-btn:hover {
+    background: {{ section.settings.button_hover_bg | default: '#ffffff' }} !important;
+    color: {{ section.settings.button_hover_text | default: '#546659' }} !important;
+  }
+
+  /* Contact Highlight Box */
+  .contact-highlight {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+    max-width: {{ section.settings.highlight_max_width }}px;
+  }
+
+  .contact-highlight .highlight-icon {
+    width: var(--highlight-icon-size);
+    height: var(--highlight-icon-size);
+    background: #5f7468;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .contact-highlight .highlight-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .contact-highlight .highlight-text strong {
+    display: block;
+    font-weight: 700;
+    font-size: var(--section-text-size);
+    font-family: var(--font-button);
+    margin-bottom: {{ section.settings.highlight_title_margin }}px;
+  }
+
+  .highlight-details {
+    font-size: {{ section.settings.highlight_text_size }}px;
+    font-family: var(--font-button);
+    line-height: 1.4;
+  }
+
+  .phone-number {
+    font-weight: 600;
+  }
+
+  .phone-number:hover {
+    text-decoration: underline;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 992px) {
+    .contact-layout {
+      flex-direction: column;
+      gap: {{ section.settings.mobile_gap }}px;
+    }
+
+    .contact-content,
+    .timing-text-btn {
+      width: 100% !important;
+    }
+
+    .timing-text-btn {
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .contact-section-yellow {
+      padding: {{ section.settings.mobile_padding_vertical }}px {{ section.settings.mobile_padding_horizontal }}px;
+    }
+
+    .showroom-section {
+      padding: calc(130px * 0.7) calc(50px * 0.6) 0;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .contact-layout h2 {
+      font-size: calc(var(--section-heading-size) * 0.8);
+      text-align: {% if section.settings.mobile_heading_center %}center{% else %}left{% endif %};
+    }
+
+    .timing-text p {
+      font-size: {{ section.settings.mobile_text_size }}px;
+      text-align: {% if section.settings.mobile_text_center %}center{% else %}left{% endif %};
+    }
+
+    .contact-section-yellow {
+      padding: {{ section.settings.mobile_padding_vertical_small }}px {{ section.settings.mobile_padding_horizontal_small }}px;
+    }
+
+    .contact-highlight {
+      {% if section.settings.mobile_highlight_center %}
+        align-self: center;
+        text-align: center;
+      {% endif %}
+    }
+
+    .highlight-details {
+      font-size: calc({{ section.settings.highlight_text_size }}px * 0.9);
+    }
+  }
+
+  /* Animation */
+  .contact-highlight {
+    animation: fadeInUp 0.6s ease-out;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Showroom Visit Section",
+  "tag": "section", 
+  "class": "section-showroom",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content Settings"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Main Heading",
+      "default": "Visit Our Vancouver, WA Showroom"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "There's no substitute for stepping into a sauna and feeling the warmth for yourself. If you're local, come experience the craftsmanship firsthand!!"
+    },
+    {
+      "type": "header",
+      "content": "Button Settings"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "View Our Warranty"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button URL"
+    },
+    {
+      "type": "select",
+      "id": "button_alignment",
+      "label": "Button Alignment",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "flex-end",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "Button Background Color",
+      "default": "#546659"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_bg",
+      "label": "Button Hover Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_text",
+      "label": "Button Hover Text Color",
+      "default": "#546659"
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "label": "Button Border Radius", 
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "default": 50,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Contact Highlight Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_phone_highlight",
+      "label": "Show Contact Highlight Box",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "highlight_title",
+      "label": "Highlight Title",
+      "default": "Call Or Text"
+    },
+    {
+      "type": "text",
+      "id": "phone_number",
+      "label": "Phone Number",
+      "default": "(360) 360-6968"
+    },
+    {
+      "type": "checkbox",
+      "id": "phone_clickable",
+      "label": "Make Phone Number Clickable",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "highlight_description",
+      "label": "Highlight Description",
+      "default": "to schedule your appointment."
+    },
+    {
+      "type": "image_picker",
+      "id": "custom_icon",
+      "label": "Custom Contact Icon (Optional)",
+      "info": "Leave blank to use default phone icon"
+    },
+    {
+      "type": "header",
+      "content": "Typography Settings"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading Font Size",
+      "min": 24,
+      "max": 60,
+      "step": 1,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#252220"
+    },
+    {
+      "type": "range",
+      "id": "text_size",
+      "label": "Text Font Size",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#252220"
+    },
+    {
+      "type": "range",
+      "id": "button_text_size",
+      "label": "Button Text Size",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "default": 18,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "highlight_text_size",
+      "label": "Highlight Text Size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Color Settings"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Section Background Color",
+      "default": "#fbefdb"
+    },
+    {
+      "type": "color",
+      "id": "highlight_title_color",
+      "label": "Highlight Title Color",
+      "default": "#252220"
+    },
+    {
+      "type": "color",
+      "id": "highlight_text_color",
+      "label": "Highlight Text Color",
+      "default": "#252220"
+    },
+    {
+      "type": "color",
+      "id": "phone_number_color",
+      "label": "Phone Number Color",
+      "default": "#546659"
+    },
+    {
+      "type": "color",
+      "id": "icon_bg_color",
+      "label": "Icon Background Color",
+      "default": "#5f7468"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Icon Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "label": "Content Width",
+      "info": "Percentage of total width for text content",
+      "min": 50,
+      "max": 85,
+      "step": 5,
+      "default": 70,
+      "unit": "%"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "Section Border Radius",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 22,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "label": "Contact Icon Size", 
+      "min": 40,
+      "max": 80,
+      "step": 2,
+      "default": 56,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "highlight_max_width",
+      "label": "Highlight Box Max Width",
+      "min": 400,
+      "max": 800,
+      "step": 10,
+      "default": 600,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Spacing Settings"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Section Top Padding",
+      "min": 50,
+      "max": 200,
+      "step": 10,
+      "default": 130,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Section Bottom Padding",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_horizontal",
+      "label": "Horizontal Padding (Desktop)",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "default": 50,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "card_padding_vertical",
+      "label": "Card Vertical Padding",
+      "min": 40,
+      "max": 120,
+      "step": 5,
+      "default": 80,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "card_padding_horizontal",
+      "label": "Card Horizontal Padding",
+      "min": 25,
+      "max": 80,
+      "step": 5,
+      "default": 50,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "button_padding_vertical",
+      "label": "Button Vertical Padding",
+      "min": 8,
+      "max": 20,
+      "step": 1,
+      "default": 10,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "button_padding_horizontal",
+      "label": "Button Horizontal Padding",
+      "min": 20,
+      "max": 50,
+      "step": 2,
+      "default": 30,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "heading_margin_bottom",
+      "label": "Heading Bottom Margin",
+      "min": 5,
+      "max": 30,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range", 
+      "id": "text_margin_vertical",
+      "label": "Text Vertical Margin",
+      "min": 15,
+      "max": 50,
+      "step": 1,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "highlight_margin_top",
+      "label": "Highlight Box Top Margin",
+      "min": 10,
+      "max": 40,
+      "step": 1,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "highlight_title_margin",
+      "label": "Highlight Title Bottom Margin", 
+      "min": 5,
+      "max": 30,
+      "step": 1,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Mobile Settings"
+    },
+    {
+      "type": "range",
+      "id": "mobile_gap",
+      "label": "Mobile Layout Gap", 
+      "min": 15,
+      "max": 50,
+      "step": 5,
+      "default": 30,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_vertical",
+      "label": "Mobile Card Vertical Padding", 
+      "min": 40,
+      "max": 80,
+      "step": 5,
+      "default": 60,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_horizontal",
+      "label": "Mobile Card Horizontal Padding",
+      "min": 15,
+      "max": 40,
+      "step": 1,
+      "default": 25,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_vertical_small",
+      "label": "Small Mobile Vertical Padding",
+      "min": 20,
+      "max": 60,
+      "step": 5,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_horizontal_small",
+      "label": "Small Mobile Horizontal Padding",
+      "min": 10,
+      "max": 30,
+      "step": 1,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_text_size",
+      "label": "Mobile Text Size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "mobile_heading_center",
+      "label": "Center Heading on Mobile",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "mobile_text_center",
+      "label": "Center Text on Mobile",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "mobile_highlight_center",
+      "label": "Center Highlight Box on Mobile",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "schedule_item",
+      "name": "Schedule Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "schedule_text",
+          "label": "Schedule Text",
+          "default": "Thur-Sat 10am-6pm"
+        }
+      ]
+    },
+    {
+      "type": "address",
+      "name": "Address",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "address_text",
+          "label": "Address Text",
+          "default": "5305 NE 121st Ave Ste 216 Vancouver, WA 98682"
+        },
+        {
+          "type": "range",
+          "id": "address_weight",
+          "label": "Address Font Weight",
+          "min": 300,
+          "max": 700,
+          "step": 100,
+          "default": 400
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Showroom Visit Section",
+      "blocks": [
+        {
+          "type": "schedule_item",
+          "settings": {
+            "schedule_text": "Thur-Sat 10am-6pm"
+          }
+        },
+        {
+          "type": "schedule_item",
+          "settings": {
+            "schedule_text": "Sundays 11am-5pm"
+          }
+        },
+        {
+          "type": "address",
+          "settings": {
+            "address_text": "5305 NE 121st Ave Ste 216 Vancouver, WA 98682"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

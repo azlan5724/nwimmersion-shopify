@@ -1,0 +1,662 @@
+{% liquid
+	assign max_items = section.settings.post_limit
+%}
+
+<div class="section-background color-{{ section.settings.color_scheme }}"></div>
+
+<div
+	class="
+		section
+		section--{{ section.settings.section_width }}
+		color-{{ section.settings.color_scheme }}
+		section-resource-list
+		recent-posts-section
+		spacing-style
+		gap-style
+	"
+	style="
+		{%- render 'spacing-style', settings: section.settings -%}
+		{%- render 'gap-style', value: section.settings.gap -%}
+		--recent-posts-accent: {{ section.settings.top_background }};
+        display: block;
+	"
+>
+	{% if section.settings.blog != blank and section.settings.blog.articles_count > 0 %}
+		{% paginate section.settings.blog.articles by max_items %}
+			{% assign section_articles = section.settings.blog.articles %}
+		{% endpaginate %}
+	{% else %}
+		{% assign section_articles = '' %}
+		{% for i in (1..max_items) %}
+			{% assign section_articles = section_articles | append: ', ' %}
+		{% endfor %}
+		{% assign section_articles = section_articles | split: ',' %}
+	{% endif %}
+
+	{% capture list_items %}
+		{% for article in section_articles limit: max_items %}
+			<div class="resource-list__item">
+				{% content_for 'block', id: 'static-blog-post-card', type: '_featured-blog-posts-card', article: article, closest.article: article %}
+			</div>
+			{% unless forloop.last %}
+				<!--@list/split-->
+			{% endunless %}
+		{% endfor %}
+	{% endcapture %}
+
+	{% liquid
+		assign list_items_array = list_items | strip | split: '<!--@list/split-->'
+	%}
+
+	<div class="recent-posts-section__surface">
+		<div class="recent-posts-section__layout">
+			<div class="recent-posts-section__intro">
+				{% content_for 'block', id: 'static-blog-title', type: '_featured-blog-posts-title' %}
+			</div>
+
+			<div class="recent-posts-section__list">
+				{% render 'resource-list',
+					list_items: list_items,
+					list_items_array: list_items_array,
+					settings: section.settings,
+					carousel_ref: 'recentPosts',
+					slide_count: max_items,
+					content_type: 'articles',
+					test_id: 'recent-posts'
+				%}
+			</div>
+		</div>
+	</div>
+</div>
+
+{% stylesheet %}
+	.recent-posts-section {
+		--recent-posts-intro-width: clamp(180px, 21vw, 280px);
+		--recent-posts-layout-gap: clamp(24px, 3.5vw, 56px);
+	}
+
+	.recent-posts-section__surface {
+		width: 100%;
+		padding: clamp(24px, 3vw, 40px);
+		background: linear-gradient(
+			to bottom,
+			var(--recent-posts-accent, #556b5e) 0,
+			var(--recent-posts-accent, #556b5e) clamp(168px, 34%, 250px),
+			rgb(var(--color-background-rgb)) clamp(168px, 34%, 250px),
+			rgb(var(--color-background-rgb)) 100%
+		);
+	}
+
+	.recent-posts-section__layout {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 24px;
+		align-items: start;
+        max-width: 1440px;
+        margin: auto;
+	}
+
+	.recent-posts-section__intro {
+		position: relative;
+		z-index: var(--layer-flat);
+	}
+
+	.recent-posts-section__intro .text-block,
+	.recent-posts-section__intro .text-block > * {
+		width: 100%;
+		max-inline-size: 100%;
+	}
+
+	.recent-posts-section__intro :is(h1, h2, h3, h4, h5, h6) {
+		margin: 0;
+		color: rgb(var(--color-background-rgb));
+		font-size: clamp(1.8rem, 1.4rem + 1.15vw, 2.8rem);
+		line-height: 1.1;
+		font-weight: 600;
+	}
+
+	.recent-posts-section__list {
+		min-width: 0;
+		position: relative;
+		z-index: var(--layer-flat);
+	}
+
+	.recent-posts-section__list .resource-list__carousel {
+		--peek-next-slide-size: 0px;
+		--column-count: 2;
+	}
+
+	.recent-posts-section__list .resource-list__carousel slideshow-slides {
+		--gutter-slide-width: 0px;
+	}
+
+	.recent-posts-section__list .resource-list__item {
+		height: auto;
+	}
+
+	.recent-posts-section__list .featured-blog-posts-card__inner {
+		gap: 16px;
+	}
+
+	.recent-posts-section__list .featured-blog-posts-card__image {
+		border-radius: 12px;
+		overflow: hidden;
+	}
+
+	.recent-posts-section__list .featured-blog-posts-card__content {
+		gap: 12px;
+	}
+
+	.recent-posts-section__list .featured-blog-posts-card__content :is(h1, h2, h3, h4, h5, h6) {
+		margin: 0;
+		color: var(--color-foreground-heading);
+		font-size: clamp(1.25rem, 1.08rem + 0.48vw, 1.75rem);
+		line-height: 1.3;
+		font-weight: 600;
+	}
+
+	.recent-posts-section__list .blog-post-details {
+		display: none;
+	}
+
+	.recent-posts-section__list .blog-post-card__content-text {
+		margin: 0;
+		color: rgb(var(--color-foreground-rgb) / var(--opacity-80));
+		font-size: clamp(0.875rem, 0.84rem + 0.18vw, 0.98rem);
+		line-height: 1.7;
+	}
+
+	.recent-posts-section__list .blog-post-card__content-text a {
+		display: none;
+	}
+
+	.recent-posts-section__list .featured-blog-posts-card__content::after {
+		content: '{{ 'content.read_more' | t }}';
+		color: var(--color-foreground-heading);
+		font-size: 0.95rem;
+		font-weight: 600;
+		letter-spacing: 0;
+	}
+
+	.recent-posts-section__list .resource-list__carousel .slideshow-control[disabled] {
+		display: flex;
+		opacity: 0.35;
+		pointer-events: none;
+	}
+
+	.recent-posts-section__list .resource-list__carousel slideshow-arrows .slideshow-control {
+		opacity: 1;
+		min-width: 40px;
+		min-height: 40px;
+		width: 40px;
+		height: 40px;
+		padding: 0;
+		border: 1px solid rgb(var(--color-background-rgb) / 0.65);
+		border-radius: 10px;
+		background: rgb(var(--color-background-rgb) / 0.02);
+		color: rgb(var(--color-background-rgb));
+		animation: none !important;
+		transform: none !important;
+		transition: background-color var(--hover-transition-duration) var(--hover-transition-timing);
+	}
+
+	.recent-posts-section__list .resource-list__carousel slideshow-arrows .slideshow-control:hover {
+		background: rgb(var(--color-background-rgb) / 0.12);
+	}
+
+	.recent-posts-section__list .resource-list__carousel slideshow-arrows .slideshow-control .svg-wrapper,
+	.recent-posts-section__list .resource-list__carousel slideshow-arrows .slideshow-control svg {
+		width: 14px;
+		height: 14px;
+	}
+
+	@media screen and (min-width: 990px) {
+		.recent-posts-section__layout {
+			grid-template-columns: var(--recent-posts-intro-width) minmax(0, 1fr);
+			gap: var(--recent-posts-layout-gap);
+		}
+
+		.recent-posts-section__list .resource-list:not(.hidden--desktop) > .resource-list__carousel > slideshow-component > slideshow-container {
+			overflow: visible;
+		}
+
+		.recent-posts-section__list .resource-list:not(.hidden--desktop) > .resource-list__carousel > slideshow-component > slideshow-container > slideshow-arrows {
+			inset: auto auto auto calc(-1 * (var(--recent-posts-intro-width) + var(--recent-posts-layout-gap)));
+			top: 80px;
+			bottom: auto;
+			width: 92px;
+			height: 40px;
+			justify-content: space-between;
+			align-items: center;
+			mix-blend-mode: normal;
+			pointer-events: none;
+		}
+
+		.recent-posts-section__list
+			.resource-list:not(.hidden--desktop)
+			> .resource-list__carousel
+			> slideshow-component
+			> slideshow-container
+			> slideshow-arrows
+			.slideshow-control {
+			pointer-events: auto;
+		}
+	}
+
+	@media screen and (max-width: 989px) {
+		.recent-posts-section__surface {
+			padding: 24px 16px 32px;
+			background: linear-gradient(
+				to bottom,
+				var(--recent-posts-accent, #556b5e) 0,
+				var(--recent-posts-accent, #556b5e) 150px,
+				rgb(var(--color-background-rgb)) 150px,
+				rgb(var(--color-background-rgb)) 100%
+			);
+		}
+
+		.recent-posts-section__intro :is(h1, h2, h3, h4, h5, h6) {
+			font-size: clamp(1.55rem, 1.22rem + 1.5vw, 2.1rem);
+		}
+
+		.recent-posts-section__list .resource-list:not(.hidden--desktop) > .resource-list__carousel > slideshow-component > slideshow-container {
+			overflow: visible;
+		}
+
+		.recent-posts-section__list .resource-list:not(.hidden--desktop) > .resource-list__carousel > slideshow-component > slideshow-container > slideshow-arrows {
+			inset-inline-start: auto;
+			inset-inline-end: 0;
+			top: -64px;
+			bottom: auto;
+			width: 92px;
+			height: 40px;
+			justify-content: space-between;
+			align-items: center;
+			mix-blend-mode: normal;
+		}
+	}
+
+	@media screen and (max-width: 749px) {
+		.recent-posts-section__surface {
+			padding: 22px 14px 28px;
+		}
+
+		.recent-posts-section__list .resource-list__carousel {
+			--column-count: 1;
+		}
+
+		.recent-posts-section__list .featured-blog-posts-card__content :is(h1, h2, h3, h4, h5, h6) {
+			font-size: 1.25rem;
+		}
+
+		.recent-posts-section__list .blog-post-card__content-text {
+			font-size: 0.9rem;
+		}
+
+		.recent-posts-section__list .resource-list:not(.hidden--desktop) > .resource-list__carousel > slideshow-component > slideshow-container > slideshow-arrows {
+			top: -58px;
+			width: 86px;
+		}
+
+		.recent-posts-section__list .resource-list__carousel slideshow-arrows .slideshow-control {
+			min-width: 36px;
+			min-height: 36px;
+			width: 36px;
+			height: 36px;
+			border-radius: 8px;
+		}
+	}
+{% endstylesheet %}
+
+<script>
+	(() => {
+		const sectionId = 'shopify-section-{{ section.id }}';
+
+		const applyStep = () => {
+			const sectionRoot = document.getElementById(sectionId);
+			if (!sectionRoot) return;
+
+			sectionRoot.querySelectorAll('.recent-posts-section__list slideshow-component').forEach((slideshow) => {
+				slideshow.setAttribute('step', '1');
+			});
+		};
+
+		applyStep();
+
+		document.addEventListener('shopify:section:load', (event) => {
+			if (event.detail?.sectionId === '{{ section.id }}') {
+				applyStep();
+			}
+		});
+	})();
+</script>
+
+{% schema %}
+{
+	"name": "Recent posts carousel",
+	"tag": "section",
+	"disabled_on": {
+		"groups": ["header", "footer"]
+	},
+	"class": "recent-posts",
+	"blocks": [
+		{
+			"type": "_featured-blog-posts-title"
+		},
+		{
+			"type": "_featured-blog-posts-card"
+		},
+		{
+			"type": "_featured-blog-posts-image"
+		}
+	],
+	"settings": [
+		{
+			"type": "blog",
+			"id": "blog",
+			"label": "t:settings.blog"
+		},
+		{
+			"type": "header",
+			"content": "t:content.cards_layout"
+		},
+		{
+			"type": "select",
+			"id": "layout_type",
+			"label": "t:settings.layout_type",
+			"options": [
+				{
+					"value": "grid",
+					"label": "t:options.grid"
+				},
+				{
+					"value": "carousel",
+					"label": "t:options.carousel"
+				},
+				{
+					"value": "editorial",
+					"label": "t:options.editorial"
+				}
+			],
+			"default": "carousel"
+		},
+		{
+			"type": "checkbox",
+			"id": "carousel_on_mobile",
+			"label": "t:settings.carousel_on_mobile",
+			"default": true,
+			"visible_if": "{{ section.settings.layout_type != 'carousel' }}"
+		},
+		{
+			"type": "range",
+			"id": "post_limit",
+			"label": "t:settings.post_count",
+			"min": 2,
+			"max": 10,
+			"step": 1,
+			"default": 5
+		},
+		{
+			"type": "range",
+			"id": "columns",
+			"label": "t:settings.columns",
+			"min": 1,
+			"max": 8,
+			"step": 1,
+			"default": 2,
+			"visible_if": "{{ section.settings.layout_type == 'grid' or section.settings.layout_type == 'carousel' }}"
+		},
+		{
+			"type": "select",
+			"id": "mobile_columns",
+			"label": "t:settings.mobile_columns",
+			"options": [
+				{
+					"value": "1",
+					"label": "t:options.one_number"
+				},
+				{
+					"value": "2",
+					"label": "t:options.two_number"
+				}
+			],
+			"default": "2",
+			"visible_if": "{{ section.settings.layout_type == 'grid' and section.settings.carousel_on_mobile == false }}"
+		},
+		{
+			"type": "select",
+			"id": "mobile_card_size",
+			"label": "t:settings.mobile_card_size",
+			"options": [
+				{
+					"value": "60cqw",
+					"label": "t:options.one_number"
+				},
+				{
+					"value": "44cqw",
+					"label": "t:options.two_number"
+				}
+			],
+			"default": "60cqw",
+			"visible_if": "{{ section.settings.layout_type == 'carousel' or section.settings.carousel_on_mobile == true }}"
+		},
+		{
+			"type": "range",
+			"id": "columns_gap",
+			"label": "t:settings.horizontal_gap",
+			"min": 0,
+			"max": 100,
+			"step": 1,
+			"unit": "px",
+			"default": 12,
+			"visible_if": "{{ section.settings.layout_type == 'grid' or section.settings.layout_type == 'carousel' }}"
+		},
+		{
+			"type": "range",
+			"id": "rows_gap",
+			"label": "t:settings.vertical_gap",
+			"min": 0,
+			"max": 100,
+			"step": 1,
+			"unit": "px",
+			"default": 16,
+			"visible_if": "{{ section.settings.layout_type == 'grid' }}"
+		},
+		{
+			"type": "header",
+			"content": "t:content.carousel_navigation",
+			"visible_if": "{{ section.settings.layout_type == 'carousel' or section.settings.carousel_on_mobile == true }}"
+		},
+		{
+			"type": "select",
+			"id": "icons_style",
+			"label": "t:settings.icon",
+			"options": [
+				{
+					"value": "arrow",
+					"label": "t:options.arrows"
+				},
+				{
+					"value": "chevron",
+					"label": "t:options.chevrons"
+				},
+				{
+					"value": "arrows_large",
+					"label": "t:options.arrows_large"
+				},
+				{
+					"value": "chevron_large",
+					"label": "t:options.chevron_large"
+				},
+				{
+					"value": "none",
+					"label": "t:options.none"
+				}
+			],
+			"default": "arrow",
+			"visible_if": "{{ section.settings.layout_type == 'carousel' or section.settings.carousel_on_mobile == true }}"
+		},
+		{
+			"type": "select",
+			"id": "icons_shape",
+			"label": "t:settings.icon_background",
+			"options": [
+				{
+					"value": "none",
+					"label": "t:options.none"
+				},
+				{
+					"value": "circle",
+					"label": "t:options.circle"
+				},
+				{
+					"value": "square",
+					"label": "t:options.square"
+				}
+			],
+			"default": "none",
+			"visible_if": "{{ section.settings.icons_style != 'none' and section.settings.layout_type == 'carousel' or section.settings.carousel_on_mobile == true }}"
+		},
+		{
+			"type": "header",
+			"content": "Section style"
+		},
+		{
+			"type": "color",
+			"id": "top_background",
+			"label": "Top background",
+			"default": "#556b5e"
+		},
+		{
+			"type": "header",
+			"content": "t:content.section_layout"
+		},
+		{
+			"type": "select",
+			"id": "section_width",
+			"label": "t:settings.width",
+			"options": [
+				{
+					"value": "page-width",
+					"label": "t:options.page"
+				},
+				{
+					"value": "full-width",
+					"label": "t:options.full"
+				}
+			],
+			"default": "page-width"
+		},
+		{
+			"type": "range",
+			"id": "gap",
+			"label": "t:settings.gap",
+			"min": 0,
+			"max": 100,
+			"step": 1,
+			"unit": "px",
+			"default": 12
+		},
+		{
+			"type": "color_scheme",
+			"id": "color_scheme",
+			"label": "t:settings.color_scheme",
+			"default": "scheme-1"
+		},
+		{
+			"type": "header",
+			"content": "t:content.padding"
+		},
+		{
+			"type": "range",
+			"id": "padding-block-start",
+			"label": "t:settings.top",
+			"min": 0,
+			"max": 100,
+			"step": 1,
+			"unit": "px",
+			"default": 48
+		},
+		{
+			"type": "range",
+			"id": "padding-block-end",
+			"label": "t:settings.bottom",
+			"min": 0,
+			"max": 100,
+			"step": 1,
+			"unit": "px",
+			"default": 48
+		}
+	],
+	"presets": [
+		{
+			"name": "Recent posts carousel",
+			"category": "t:categories.storytelling",
+			"blocks": {
+				"static-blog-title": {
+					"type": "_featured-blog-posts-title",
+					"name": "t:names.title",
+					"static": true,
+					"settings": {
+						"text": "<h3>Recent Posts</h3>",
+						"type_preset": "rte"
+					}
+				},
+				"static-blog-post-card": {
+					"type": "_featured-blog-posts-card",
+					"name": "t:names.blog_card",
+					"static": true,
+					"settings": {
+						"gap": 12
+					},
+					"blocks": {
+						"title": {
+							"type": "_heading",
+							"name": "t:names.title",
+							"static": true,
+							"settings": {
+								"text": "<h4>{{ closest.article.title }}</h4>",
+								"show_alignment": false
+							}
+						},
+						"blog-post-info-text": {
+							"type": "_blog-post-info-text",
+							"name": "t:names.details",
+							"static": true,
+							"settings": {
+								"show_date": false,
+								"show_author": false,
+								"padding-block-start": 0,
+								"padding-block-end": 0,
+								"show_alignment": false
+							}
+						},
+						"blog-post-description": {
+							"type": "_blog-post-description",
+							"name": "t:names.excerpt",
+							"static": true,
+							"settings": {
+								"padding-block-start": 8,
+								"padding-block-end": 0
+							}
+						}
+					}
+				}
+			},
+			"settings": {
+				"layout_type": "carousel",
+				"post_limit": 5,
+				"columns": 2,
+				"columns_gap": 12,
+				"mobile_card_size": "60cqw",
+				"icons_style": "chevron",
+				"icons_shape": "square",
+				"top_background": "#556b5e",
+				"gap": 12,
+				"padding-block-start": 48,
+				"padding-block-end": 48
+			}
+		}
+	]
+}
+{% endschema %}

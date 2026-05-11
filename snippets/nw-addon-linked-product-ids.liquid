@@ -1,0 +1,59 @@
+{%- comment -%}
+  Outputs a delimiter-wrapped list of normalized product titles that are referenced
+  as add-on products by custom.addon_groups or legacy nwp.addon_groups.
+
+  Example output:
+  ||saunalife-model-g11-up-to-8-persons||||saunalife-sauna-paraffin-oil||
+{%- endcomment -%}
+{%- for parent_product in collections.all.products limit: 1000 -%}
+  {%- assign addon_groups = parent_product.metafields.custom.addon_groups.value -%}
+  {%- if addon_groups != blank and addon_groups.size > 0 -%}
+    {%- for group in addon_groups -%}
+      {%- assign addon_items = group.items.value -%}
+      {%- if addon_items != blank -%}
+        {%- for item in addon_items -%}
+          {%- assign addon_linked_product = item.product.value -%}
+          {%- assign addon_linked_product_title = addon_linked_product.title | default: item.title | handleize -%}
+          {%- if addon_linked_product_title != blank -%}
+            ||{{- addon_linked_product_title -}}||
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+
+  {%- assign legacy_addon_meta = parent_product.metafields.nwp.addon_groups -%}
+  {%- assign legacy_addon_val = legacy_addon_meta.value -%}
+  {%- if legacy_addon_val == blank -%}
+    {%- assign legacy_addon_val = legacy_addon_meta -%}
+  {%- endif -%}
+
+  {%- if legacy_addon_val != blank and legacy_addon_val.groups != blank -%}
+    {%- for legacy_group in legacy_addon_val.groups -%}
+      {%- if legacy_group.options != blank -%}
+        {%- for legacy_option in legacy_group.options -%}
+          {%- assign legacy_option_sku = legacy_option.sku | default: '' | strip -%}
+          {%- assign matched_legacy_product_title = legacy_option.title | default: '' | handleize -%}
+          {%- if legacy_option_sku != blank -%}
+            {%- for candidate_product in collections.all.products limit: 1000 -%}
+              {%- assign matched_legacy_product_id = '' -%}
+              {%- for candidate_variant in candidate_product.variants -%}
+                {%- if candidate_variant.sku == legacy_option_sku -%}
+                  {%- assign matched_legacy_product_id = candidate_product.id -%}
+                  {%- assign matched_legacy_product_title = candidate_product.title | handleize -%}
+                  {%- break -%}
+                {%- endif -%}
+              {%- endfor -%}
+              {%- if matched_legacy_product_id != blank -%}
+                {%- break -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+          {%- if matched_legacy_product_title != blank -%}
+            ||{{- matched_legacy_product_title -}}||
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endfor -%}

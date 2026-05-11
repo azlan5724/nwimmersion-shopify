@@ -1,0 +1,697 @@
+{% comment %}
+  Contact Details section
+  - Left side: contact detail blocks
+  - Right side: map embed or map image fallback
+{% endcomment %}
+
+<div class="section-background color-{{ section.settings.color_scheme }}"></div>
+<section
+  class="section section--{{ section.settings.section_width }} spacing-style color-{{ section.settings.color_scheme }} contact-details contact-details--{{ section.id }}"
+  style="{% render 'spacing-padding', settings: section.settings %}"
+>
+  <div class="contact-details__inner">
+    {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
+      <header class="contact-details__header">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="contact-details__heading">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+        {%- if section.settings.subheading != blank -%}
+          <p class="contact-details__subheading">{{ section.settings.subheading }}</p>
+        {%- endif -%}
+      </header>
+    {%- endif -%}
+
+    <div class="contact-details__layout{% if section.settings.mobile_map_first %} contact-details__layout--mobile-map-first{% endif %}">
+      <div class="contact-details__panel contact-details__panel--details">
+        <div class="contact-details__items" role="list">
+          {%- if section.blocks.size > 0 -%}
+            {%- for block in section.blocks -%}
+              {% liquid
+                assign block_link = block.settings.link_custom | strip
+                if block_link == blank and block.settings.link_url != blank
+                  assign block_link = block.settings.link_url
+                endif
+              %}
+
+              <article class="contact-details__item" role="listitem" {{ block.shopify_attributes }}>
+                <div class="contact-details__icon" aria-hidden="true">
+                  {% render 'icon-or-image',
+                    icon: block.settings.icon,
+                    image_upload: block.settings.icon_image,
+                    width: section.settings.icon_size,
+                    class_name: 'contact-details__icon-media'
+                  %}
+                </div>
+
+                <div class="contact-details__item-content">
+                  {%- if block.settings.title != blank -%}
+                    <h3 class="contact-details__item-title">{{ block.settings.title }}</h3>
+                  {%- endif -%}
+
+                  {%- if block.settings.description != blank -%}
+                    <p class="contact-details__item-description">{{ block.settings.description }}</p>
+                  {%- endif -%}
+
+                  {%- if block.settings.primary_text != blank -%}
+                    {%- if block_link != blank -%}
+                      <a
+                        class="contact-details__item-link"
+                        href="{{ block_link }}"
+                        {% if block.settings.open_in_new_tab %}
+                          target="_blank" rel="noopener noreferrer"
+                        {% endif %}
+                      >
+                        {{- block.settings.primary_text -}}
+                      </a>
+                    {%- else -%}
+                      <p class="contact-details__item-value">{{ block.settings.primary_text }}</p>
+                    {%- endif -%}
+                  {%- endif -%}
+
+                  {%- if block.settings.secondary_text != blank -%}
+                    <p class="contact-details__item-secondary">{{ block.settings.secondary_text }}</p>
+                  {%- endif -%}
+                </div>
+              </article>
+            {%- endfor -%}
+          {%- else -%}
+            <article class="contact-details__item contact-details__item--empty" role="listitem">
+              <div class="contact-details__item-content">
+                <h3 class="contact-details__item-title">Add contact items</h3>
+                <p class="contact-details__item-description">
+                  Add blocks in the section settings to display your contact methods and showroom details.
+                </p>
+              </div>
+            </article>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="contact-details__panel contact-details__panel--map">
+        <div class="contact-details__map-frame">
+          {%- if section.settings.map_embed_url != blank -%}
+            <iframe
+              src="{{ section.settings.map_embed_url }}"
+              title="{{ section.settings.map_title | escape }}"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          {%- elsif section.settings.map_image != blank -%}
+            {%- if section.settings.map_link != blank -%}
+              <a href="{{ section.settings.map_link }}" class="contact-details__map-link" aria-label="Open map">
+            {%- endif -%}
+            {{
+              section.settings.map_image
+              | image_url: width: 1600
+              | image_tag:
+                loading: 'lazy',
+                class: 'contact-details__map-image',
+                alt: section.settings.map_title
+            }}
+            {%- if section.settings.map_link != blank -%}
+              </a>
+            {%- endif -%}
+          {%- else -%}
+            <div class="contact-details__map-placeholder">
+              <p>Add a map embed URL or map image in this section.</p>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{%- style -%}
+  .contact-details--{{ section.id }} {
+    --contact-panel-bg: {{ section.settings.panel_background }};
+    --contact-panel-border: {{ section.settings.panel_border_color }};
+    --contact-icon-bg: {{ section.settings.icon_background }};
+    --contact-icon-color: {{ section.settings.icon_color }};
+    --contact-heading-color: {{ section.settings.heading_color }};
+    --contact-text-color: {{ section.settings.text_color }};
+    --contact-subtle-text: {{ section.settings.subtle_text_color }};
+    --contact-map-radius: {{ section.settings.map_radius }}px;
+  }
+
+  .contact-details--{{ section.id }} .contact-details__inner {
+    width: 100%;
+    max-width: 1550px;
+    margin-inline: auto;
+    padding-inline: 50px;
+  }
+
+  .contact-details--{{ section.id }} .contact-details__header {
+    max-width: 780px;
+    margin: 0 0 24px;
+  }
+
+  .contact-details--{{ section.id }} .contact-details__heading {
+    margin: 0;
+    color: var(--contact-heading-color);
+    font-family: var(--font-heading--family);
+    font-style: var(--font-heading--style);
+    font-weight: var(--font-heading--weight);
+    font-size: clamp(2.2rem, 3.4vw, 3rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+
+  .contact-details--{{ section.id }} .contact-details__subheading {
+    margin: 10px 0 0;
+    color: var(--contact-subtle-text);
+    font-size: 1.05rem;
+    line-height: 1.55;
+    max-width: 60ch;
+  }
+
+  .contact-details--{{ section.id }} .contact-details__layout {
+    display: grid;
+    grid-template-columns: minmax(320px, 0.92fr) minmax(420px, 1.08fr);
+    gap: clamp(18px, 2.2vw, 32px);
+    align-items: stretch;
+  }
+
+  .contact-details--{{ section.id }} .contact-details__panel {
+    background: var(--contact-panel-bg);
+    border-radius: 20px;
+  }
+
+  .contact-details--{{ section.id }} .contact-details__panel--details {
+    padding: clamp(20px, 2vw, 28px);
+  }
+
+  .contact-details--{{ section.id }} .contact-details__items {
+    display: grid;
+    gap: 0;
+  }
+
+  .contact-details--{{ section.id }} .contact-details__item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 16px;
+    align-items: flex-start;
+    padding-block: 20px;
+    border-bottom: 1px solid var(--contact-panel-border);
+  }
+
+  .contact-details--{{ section.id }} .contact-details__item:first-child {
+    padding-top: 0;
+  }
+
+  .contact-details--{{ section.id }} .contact-details__item:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .contact-details--{{ section.id }} .contact-details__item--empty {
+    grid-template-columns: 1fr;
+    padding: 0;
+    border-bottom: 0;
+  }
+
+  .contact-details--{{ section.id }} .contact-details__icon {
+    width: {{ section.settings.icon_size }}px;
+    height: {{ section.settings.icon_size }}px;
+    border-radius: 999px;
+    background: var(--contact-icon-bg);
+    color: var(--contact-icon-color);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .contact-details--{{ section.id }} .contact-details__icon-media {
+    width: calc({{ section.settings.icon_size }}px * 0.46);
+    height: calc({{ section.settings.icon_size }}px * 0.46);
+    max-width: 24px;
+    max-height: 24px;
+    color: currentColor;
+    fill: currentColor;
+    stroke: currentColor;
+  }
+
+  .contact-details--{{ section.id }} .contact-details__item-content {
+    display: grid;
+    gap: 8px;
+  }
+
+  .contact-details--{{ section.id }} .contact-details__item-title {
+    margin: 0;
+    color: var(--contact-text-color);
+    font-family: var(--font-heading--family);
+    font-style: var(--font-heading--style);
+    font-weight: 700;
+    font-size: clamp(1.35rem, 1.5vw, 1.7rem);
+    line-height: 1.12;
+  }
+
+  .contact-details--{{ section.id }} .contact-details__item-description {
+    margin: 0;
+    color: var(--contact-subtle-text);
+    line-height: 1.55;
+    max-width: 42ch;
+  }
+
+  .contact-details--{{ section.id }} .contact-details__item-link,
+  .contact-details--{{ section.id }} .contact-details__item-value,
+  .contact-details--{{ section.id }} .contact-details__item-secondary {
+    margin: 0;
+    color: var(--contact-text-color);
+    font-weight: 700;
+    font-size: clamp(1rem, 1.18vw, 1.2rem);
+    line-height: 1.35;
+    text-decoration: none;
+  }
+
+  .contact-details--{{ section.id }} .contact-details__item-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .contact-details--{{ section.id }} .contact-details__item-secondary {
+    font-weight: 600;
+  }
+
+  .contact-details--{{ section.id }} .contact-details__panel--map {
+    overflow: hidden;
+  }
+
+  .contact-details--{{ section.id }} .contact-details__map-frame {
+    width: 100%;
+    min-height: 100%;
+    border-radius: var(--contact-map-radius);
+    overflow: hidden;
+    background: rgb(var(--color-foreground-rgb) / 0.05);
+  }
+
+  .contact-details--{{ section.id }} .contact-details__map-frame iframe,
+  .contact-details--{{ section.id }} .contact-details__map-image,
+  .contact-details--{{ section.id }} .contact-details__map-placeholder {
+    width: 100%;
+    height: 100%;
+    min-height: 540px;
+    border: 0;
+    display: block;
+  }
+
+  .contact-details--{{ section.id }} .contact-details__map-image {
+    object-fit: cover;
+  }
+
+  .contact-details--{{ section.id }} .contact-details__map-link {
+    display: block;
+    height: 100%;
+  }
+
+  .contact-details--{{ section.id }} .contact-details__map-placeholder {
+    display: grid;
+    place-items: center;
+    padding: 28px;
+    text-align: center;
+    color: var(--contact-subtle-text);
+  }
+
+  @media (max-width: 1200px) {
+    .contact-details--{{ section.id }} .contact-details__inner {
+      padding-inline: 36px;
+    }
+
+    .contact-details--{{ section.id }} .contact-details__map-frame iframe,
+    .contact-details--{{ section.id }} .contact-details__map-image,
+    .contact-details--{{ section.id }} .contact-details__map-placeholder {
+      min-height: 500px;
+    }
+  }
+
+  @media (max-width: 992px) {
+    .contact-details--{{ section.id }} .contact-details__inner {
+      padding-inline: 24px;
+    }
+
+    .contact-details--{{ section.id }} .contact-details__layout {
+      grid-template-columns: 1fr;
+    }
+
+    .contact-details--{{ section.id }} .contact-details__layout--mobile-map-first .contact-details__panel--map {
+      order: -1;
+    }
+
+    .contact-details--{{ section.id }} .contact-details__map-frame iframe,
+    .contact-details--{{ section.id }} .contact-details__map-image,
+    .contact-details--{{ section.id }} .contact-details__map-placeholder {
+      min-height: 420px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .contact-details--{{ section.id }} .contact-details__inner {
+      padding-inline: 16px;
+    }
+
+    .contact-details--{{ section.id }} .contact-details__header {
+      margin-bottom: 18px;
+    }
+
+    .contact-details--{{ section.id }} .contact-details__panel {
+      border-radius: 16px;
+    }
+
+    .contact-details--{{ section.id }} .contact-details__panel--details {
+      padding: 0px;
+    }
+
+    .contact-details--{{ section.id }} .contact-details__items {
+      gap: 12px;
+    }
+
+    .contact-details--{{ section.id }} .contact-details__item {
+      border: 1px solid var(--contact-panel-border);
+      border-radius: 14px;
+      padding: 16px;
+      background: rgb(var(--color-foreground-rgb) / 0.02);
+    }
+
+    .contact-details--{{ section.id }} .contact-details__item:first-child,
+    .contact-details--{{ section.id }} .contact-details__item:last-child {
+      padding: 16px;
+    }
+
+    .contact-details--{{ section.id }} .contact-details__icon {
+      width: max(46px, calc({{ section.settings.icon_size }}px * 0.9));
+      height: max(46px, calc({{ section.settings.icon_size }}px * 0.9));
+    }
+
+    .contact-details--{{ section.id }} .contact-details__item-title {
+      font-size: 1.4rem;
+    }
+
+    .contact-details--{{ section.id }} .contact-details__item-link,
+    .contact-details--{{ section.id }} .contact-details__item-value,
+    .contact-details--{{ section.id }} .contact-details__item-secondary {
+      font-size: 1.08rem;
+    }
+
+    .contact-details--{{ section.id }} .contact-details__map-frame iframe,
+    .contact-details--{{ section.id }} .contact-details__map-image,
+    .contact-details--{{ section.id }} .contact-details__map-placeholder {
+      min-height: 330px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .contact-details--{{ section.id }} .contact-details__map-frame iframe,
+    .contact-details--{{ section.id }} .contact-details__map-image,
+    .contact-details--{{ section.id }} .contact-details__map-placeholder {
+      min-height: 280px;
+    }
+  }
+{%- endstyle -%}
+
+{% schema %}
+{
+  "name": "Contact Details",
+  "tag": "section",
+  "class": "contact-details-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Contact Details"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Get in touch with us to learn more about our products and services, or visit our showroom."
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "Section width",
+      "options": [
+        {
+          "value": "page-width",
+          "label": "Page"
+        },
+        {
+          "value": "full-width",
+          "label": "Full"
+        }
+      ],
+      "default": "full-width"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 72
+    },
+    {
+      "type": "header",
+      "content": "Appearance"
+    },
+    {
+      "type": "color",
+      "id": "panel_background",
+      "label": "Panel background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "panel_border_color",
+      "label": "Panel border",
+      "default": "#e7e9e6"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Primary text color",
+      "default": "#141414"
+    },
+    {
+      "type": "color",
+      "id": "subtle_text_color",
+      "label": "Secondary text color",
+      "default": "#525b54"
+    },
+    {
+      "type": "color",
+      "id": "icon_background",
+      "label": "Icon background",
+      "default": "#5f7468"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Icon color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "label": "Icon circle size",
+      "min": 36,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 54
+    },
+    {
+      "type": "range",
+      "id": "map_radius",
+      "label": "Map corner radius",
+      "min": 0,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "checkbox",
+      "id": "mobile_map_first",
+      "label": "Show map first on mobile",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Map"
+    },
+    {
+      "type": "text",
+      "id": "map_title",
+      "label": "Map title",
+      "default": "NW Immersion Co map"
+    },
+    {
+      "type": "text",
+      "id": "map_embed_url",
+      "label": "Map embed URL",
+      "default": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2788.4114002834867!2d-122.55048142338488!3d45.66264082017598!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5495b004a395bf0d%3A0x5b9636a022c021e1!2s5305%20NE%20121st%20Ave%20suite%20216%2C%20Vancouver%2C%20WA%2098682%2C%20USA!5e0!3m2!1sen!2s!4v1776363270075!5m2!1sen!2s",
+      "info": "Paste a Google Maps embed URL."
+    },
+    {
+      "type": "image_picker",
+      "id": "map_image",
+      "label": "Map image fallback"
+    },
+    {
+      "type": "url",
+      "id": "map_link",
+      "label": "Map image link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "contact_item",
+      "name": "Contact item",
+      "limit": 8,
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "chat_bubble",
+              "label": "Chat bubble"
+            },
+            {
+              "value": "silhouette",
+              "label": "Profile"
+            },
+            {
+              "value": "question_mark",
+              "label": "Question mark"
+            },
+            {
+              "value": "map_pin",
+              "label": "Map pin"
+            },
+            {
+              "value": "heart",
+              "label": "Heart"
+            }
+          ],
+          "default": "chat_bubble"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon_image",
+          "label": "Custom icon image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Contact Us"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Get in touch with us today to learn more about our products and services."
+        },
+        {
+          "type": "text",
+          "id": "primary_text",
+          "label": "Primary text",
+          "default": "(360) 360-6968"
+        },
+        {
+          "type": "text",
+          "id": "secondary_text",
+          "label": "Secondary text"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Link"
+        },
+        {
+          "type": "text",
+          "id": "link_custom",
+          "label": "Custom link",
+          "info": "Use tel:, mailto:, or https://. Overrides Link when set."
+        },
+        {
+          "type": "checkbox",
+          "id": "open_in_new_tab",
+          "label": "Open link in new tab",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact Details",
+      "blocks": [
+        {
+          "type": "contact_item",
+          "settings": {
+            "icon": "chat_bubble",
+            "title": "Contact Us",
+            "description": "Get in touch with us today to learn more about our products and services to learn how we can help you!",
+            "primary_text": "(360) 360-6968",
+            "link_custom": "tel:+13603606968"
+          }
+        },
+        {
+          "type": "contact_item",
+          "settings": {
+            "icon": "question_mark",
+            "title": "Support",
+            "description": "Reach out to our support team for quick assistance and expert help!",
+            "primary_text": "info@nwimmersion.com",
+            "link_custom": "mailto:info@nwimmersion.com"
+          }
+        },
+        {
+          "type": "contact_item",
+          "settings": {
+            "icon": "map_pin",
+            "title": "Our Showroom",
+            "description": "",
+            "primary_text": "5305 NE 121st Avenue, Suite 216",
+            "secondary_text": "Vancouver, WA 98682"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

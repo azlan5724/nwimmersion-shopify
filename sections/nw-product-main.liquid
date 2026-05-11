@@ -1,0 +1,956 @@
+{{ 'nw-product-page.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign product_image   = current_variant.featured_image | default: product.featured_image
+
+  assign nw_shipping_text  = product.metafields.nwp.shipping_badge_text.value | default: section.settings.shipping_text
+  assign nw_hsa_text       = product.metafields.nwp.hsa_badge_text.value | default: section.settings.hsa_text
+  assign nw_dealer_text    = product.metafields.nwp.dealer_text.value | default: section.settings.dealer_text
+  assign nw_dealer_logo    = product.metafields.nwp.dealer_logo.value | default: section.settings.dealer_logo
+  assign nw_financing_text = product.metafields.nwp.financing_text.value | default: section.settings.financing_text
+  assign nw_financing_logo = product.metafields.nwp.financing_logo.value | default: section.settings.financing_logo
+  assign nw_financing_link = product.metafields.nwp.financing_link.value | default: section.settings.financing_link
+
+
+  assign nw_show_savings = false
+  if current_variant.compare_at_price > current_variant.price
+    assign nw_show_savings = true
+  endif
+-%}
+
+<section class="nw-pdp-section nw-pdp-main" id="nw-product-main-{{ section.id }}">
+  <div class="nw-pdp-main__inner">
+
+
+    <!-- ═══════════════════════════════════════
+         GALLERY COLUMN
+    ════════════════════════════════════════ -->
+    <div class="nw-pdp-gallery">
+      <div class="nw-pdp-gallery__main" role="img" aria-label="{{ product.title | escape }}">
+        <img
+          class="nw-pdp-gallery__main-img"
+          src="{{ product_image | img_url: 'master' }}"
+          alt="{{ product_image.alt | default: product.title | escape }}"
+          width="923"
+          height="914"
+          loading="eager"
+          fetchpriority="high"
+        >
+        <video
+          class="nw-pdp-gallery__main-video"
+          playsinline
+          muted
+          loop
+          preload="metadata"
+        ></video>
+
+        <!-- NW: Play overlay on main media (visible when a video is showing) -->
+        <button class="nw-pdp-gallery__play-overlay" aria-label="Play video" type="button" style="display:none;">
+          <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="rgba(37,34,32,0.55)"/><path d="M26 20v24l20-12z" fill="#FCFCFC"/></svg>
+        </button>
+
+        <!-- Zoom button -->
+        <button class="nw-pdp-gallery__zoom" aria-label="Zoom image" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            <line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>
+          </svg>
+        </button>
+
+        <!-- Prev / Next nav inside main image -->
+        {%- if product.media.size > 1 -%}
+        <div class="nw-pdp-gallery__nav">
+          <button class="nw-pdp-gallery__nav-btn nw-pdp-gallery__prev" aria-label="Previous image" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </button>
+          <button class="nw-pdp-gallery__nav-btn nw-pdp-gallery__next" aria-label="Next image" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </button>
+        </div>
+        {%- endif -%}
+      </div><!-- /.nw-pdp-gallery__main -->
+
+      <!-- Thumbnails -->
+      {%- if product.media.size > 1 -%}
+      <div class="nw-pdp-gallery__thumbs-wrap">
+        <button class="nw-pdp-gallery__thumbs-arrow nw-pdp-gallery__thumbs-arrow--left" aria-label="Scroll thumbnails left" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="nw-pdp-gallery__thumbs" role="list" aria-label="Product media">
+          {%- for media in product.media limit: 12 -%}
+          <button
+            class="nw-pdp-gallery__thumb{% if forloop.first %} is-active{% endif %}"
+            type="button"
+            role="listitem"
+            aria-label="{{ media.alt | default: product.title | escape }} – media {{ forloop.index }}"
+            data-index="{{ forloop.index0 }}"
+            data-media-type="{{ media.media_type }}"
+            data-full-size="{{ media.preview_image | img_url: '1800x1800' }}"
+            {%- if media.media_type == 'video' -%}
+              data-video-url="{{ media.sources[1].url | default: media.sources[0].url }}"
+            {%- elsif media.media_type == 'external_video' -%}
+              data-video-url="{{ media.external_id }}"
+              data-video-host="{{ media.host }}"
+            {%- endif -%}
+          >
+            <img
+              src="{{ media.preview_image | img_url: 'master' }}"
+              alt="{{ media.alt | default: product.title | escape }}"
+              width="168"
+              height="147"
+              loading="lazy"
+            >
+            {%- if media.media_type == 'video' or media.media_type == 'external_video' -%}
+            <span class="nw-pdp-gallery__thumb-play">
+              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </span>
+            {%- endif -%}
+          </button>
+          {%- endfor -%}
+        </div>
+        <button class="nw-pdp-gallery__thumbs-arrow nw-pdp-gallery__thumbs-arrow--right" aria-label="Scroll thumbnails right" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+      {%- endif -%}
+    </div><!-- /.nw-pdp-gallery -->
+
+
+
+    <!-- ═══════════════════════════════════════
+         DETAILS COLUMN
+    ════════════════════════════════════════ -->
+    <div class="nw-pdp-details">
+
+      <!-- Breadcrumb -->
+      <nav class="nw-pdp-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a> / 
+        <a href="/collections/{{ product.type | handle }}">
+           {{ product.type }}
+        </a> /
+        <span> {{ product.title }}</span>
+      </nav>
+
+      <!-- Meta block -->
+      <div class="nw-pdp-meta">
+        <div class="nw-pdp-meta__top">
+          <!-- Title -->
+          <h1 class="nw-pdp-title">{{ product.title }}</h1>
+          
+<!-- Mobile Product Image (Duplicate - shows on mobile only) -->
+          <div class="nw-pdp-mobile-image">
+            <div class="nw-pdp-mobile-image__container">
+              <img
+                src="{{ product_image | img_url: 'master' }}"
+                alt="{{ product_image.alt | default: product.title | escape }}"
+                width="923"
+                height="914"
+                loading="eager"
+                fetchpriority="high"
+                id="nw-mobile-main-img"
+              >
+               <!-- Mobile Play Overlay (for videos) -->
+              <button class="nw-pdp-mobile-play-overlay" aria-label="Play video" type="button" style="display:none;">
+                <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="rgba(37,34,32,0.55)"/><path d="M26 20v24l20-12z" fill="#FCFCFC"/></svg>
+              </button>
+              <!-- Mobile Navigation Arrows -->
+              {%- if product.media.size > 1 -%}
+              <div class="nw-pdp-mobile-nav">
+                <button class="nw-pdp-mobile-nav-btn nw-pdp-mobile-prev" aria-label="Previous image" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"/>
+                  </svg>
+                </button>
+                <button class="nw-pdp-mobile-nav-btn nw-pdp-mobile-next" aria-label="Next image" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"/>
+                  </svg>
+                </button>
+              </div>
+              {%- endif -%}
+            </div>
+               <!-- Mobile Thumbnail Gallery -->
+            {%- if product.media.size > 1 -%}
+            <div class="nw-pdp-mobile-thumbs-wrap">
+              <div class="nw-pdp-mobile-thumbs" role="list" aria-label="Product media thumbnails">
+                {%- for media in product.media limit: 12 -%}
+                <button
+                  class="nw-pdp-mobile-thumb{% if forloop.first %} is-active{% endif %}"
+                  type="button"
+                  role="listitem"
+                  aria-label="{{ media.alt | default: product.title | escape }} – media {{ forloop.index }}"
+                  data-index="{{ forloop.index0 }}"
+                  data-media-type="{{ media.media_type }}"
+                  data-full-size="{{ media.preview_image | img_url: '1800x1800' }}"
+                  {%- if media.media_type == 'video' -%}
+                    data-video-url="{{ media.sources[1].url | default: media.sources[0].url }}"
+                  {%- elsif media.media_type == 'external_video' -%}
+                    data-video-url="{{ media.external_id }}"
+                    data-video-host="{{ media.host }}"
+                  {%- endif -%}
+                >
+                  <img
+                    src="{{ media.preview_image | img_url: '150x150' }}"
+                    alt="{{ media.alt | default: product.title | escape }}"
+                    width="60"
+                    height="60"
+                    loading="lazy"
+                  >
+                  {%- if media.media_type == 'video' or media.media_type == 'external_video' -%}
+                  <span class="nw-pdp-mobile-thumb-play">
+                    <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  </span>
+                  {%- endif -%}
+                </button>
+                {%- endfor -%}
+              </div>
+            </div>
+            {%- endif -%}
+          </div>
+
+          <!-- Price -->
+          
+          <span class="nw-pdp-price-current" id="nw-price-current">
+              {{ current_variant.price | money }}
+            </span>
+          <div class="nw-pdp-price-wrap">
+            {%- if current_variant.compare_at_price > current_variant.price -%}
+            <span class="nw-pdp-price-compare" id="nw-price-compare">
+              {{ current_variant.compare_at_price | money }}
+            </span>
+            {%- endif -%}
+            {%- if nw_show_savings -%}
+            <span class="nw-pdp-price-save" id="nw-price-save">
+              Save {{ current_variant.compare_at_price | minus: current_variant.price | money }}
+            </span>
+            {%- endif -%}
+          </div>
+        </div>
+
+        <!-- Trust badges -->
+        <div class="nw-pdp-trust">
+          {%- if section.settings.show_shipping and product.metafields.custom.freight_shipping_display == blank -%}
+          <div class="nw-pdp-shipping-badge">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M1 3h15v13H1zM16 8h3.5L23 12.5V16h-7V8z"/>
+              <circle cx="5.5"  cy="18.5" r="2.5"/>
+              <circle cx="18.5" cy="18.5" r="2.5"/>
+            </svg>
+            <span>{{ nw_shipping_text | default: 'Free Shipping' }}</span>
+          </div>
+          {%- endif -%}
+
+          {% comment %} {%- if section.settings.show_hsa -%}
+          <p class="nw-pdp-hsa-line">{{ nw_hsa_text | default: 'Pay with HSA or FSA' }}</p>
+          {%- endif -%} {% endcomment %}
+          {% comment %} Gale HSA/FSA Widget {% endcomment %}
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Gale Widget -->
+<div id="gale-widget-eligible" class="gale-widget"
+  style="
+    display: flex;
+    align-items: flex-start; /* icon stays top-aligned */
+    flex-wrap: nowrap;
+   
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 16px;
+    color: #000;
+    background-color: transparent;
+    line-height: 1.4;
+  ">
+
+  <!-- ✅ Left column: Check icon (always top aligned) -->
+  <div style="flex-shrink: 0; margin-top: 3px; margin-right: 6px;">
+    <img 
+      src="https://cdn.withgale.com/osm_check_icon.png" 
+      alt="Check Icon" 
+      width="auto" height="auto"
+      style="width: 19px; height: 19px;">
+  </div>
+
+  <!-- ✅ Right column: Text + Learn More -->
+  <div style="display: flex; flex-direction: column; flex: 1;">
+
+    <!-- Outer inline container for responsive wrapping -->
+    <div style="
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      column-gap: 3px;
+      row-gap: 4px;
+    ">
+      <!-- Line 1: Eligibility text -->
+     <div class="gale-dynamic-text" style="font-weight: 500; white-space: nowrap;">
+  {%- assign first_variant = product.selected_or_first_available_variant -%}
+  {%- assign type = first_variant.metafields.gale_payments.gale_product_type -%}
+
+  {%- if type == "medical_mcc" -%}
+    HSA/FSA Accepted.
+  {%- elsif type == "dual_purpose" -%}
+    HSA/FSA Eligible for qualified customers.
+  {%- else -%}
+    HSA/FSA Eligible.
+  {%- endif -%}
+</div>
+
+      <!-- Line 2 (inline if space, otherwise wraps under text) -->
+      <a href="#" class="gale-learn-more"
+        style="
+          text-decoration: underline;
+          font-size: 16px;
+          color: #000;
+          font-weight: 500;
+          white-space: nowrap;
+        "
+      >
+        Learn more
+      </a>
+    </div>
+  </div>
+</div>
+
+
+
+
+<!-- Modal -->
+<div id="with-gale-modal" class="gale-modal"
+  style="display:none; position:fixed !important; inset:0 !important; width:100vw; height:100vh; background-color:rgba(0,0,0,0.5); z-index:2147483647 !important; justify-content:center; align-items:center; font-family:'Inter', Arial, sans-serif;">
+
+  <div style="position:relative; background:#fff; width:90%; max-width:440px; height:90%; max-height:95vh; border-radius:12px; overflow-y:auto; box-shadow:0 10px 40px rgba(0,0,0,0.2); padding:24px;">
+
+    <!-- Header -->
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:45px;">
+      <img src="https://cdn.withgale.com/gale_logo_2.1.png" width="auto" height="auto" alt=" With Gale Logo" style="height:28px;width:auto;">
+      <button class="close-modal" style="background:none; border:none; cursor:pointer;">
+        <img src="https://cdn.withgale.com/close_icon_2.1.png" width="20px" height="20px" alt="Close" style="width:20px; height:20px;">
+      </button>
+    </div>
+
+    <!-- Headline -->
+    <span style="font-size:25px; font-weight:550; color:#0F1112; line-height:1.3; margin:0;">
+      Maximize your savings.<br>Pay with FSA &amp; HSA.
+    </span>
+    <p style="margin:8px 0 20px; color:#000000; font-size:15px;font-weight:500;">Here’s how to use your HSA/FSA funds.</p>
+
+
+    <!-- Step 1 -->
+    <div style="margin-bottom:28px;">
+      <span style="display:inline-block; background:#F8F5Ef; border-radius:20px; padding:3px 13px; font-size:12px; font-weight:500; color:#000000; margin-bottom:8px;border:1px solid #DFDCD7;">Step 1</span>
+      <h3 style="font-size:22px; font-weight:400; margin:4px 0 10px;  font-family: 'Inter', Arial, sans-serif !important;">Checkout as guest</h3>
+      <div style="background:#F8F5Ef; border-radius:10px; padding:0px 25px 0px 25px; text-align:center;">
+        <img src="https://cdn.withgale.com/modal_step1.png" width="auto" height="auto" alt="Step 1 - Guest Checkout" style="width:100%; height:auto; ">
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div style="margin-bottom:28px;">
+      <span style="display:inline-block; background:#F8F5Ef; border-radius:20px; padding:3px 13px; font-size:12px; font-weight:500; color:#000000; margin-bottom:8px;border:1px solid #DFDCD7;">Step 2</span>
+      <h3 style="font-size:22px; font-weight:400; margin:4px 0 10px;  font-family: 'Inter', Arial, sans-serif !important;">Select Gale at Checkout</h3>
+      <div style="background:#F8F5Ef; border-radius:10px; padding:0px 25px; text-align:center;">
+        <img src="https://cdn.withgale.com/modal_step2.png" width="auto" height="auto" alt="Step 2 - Gale Checkout" style="width:100%; height:auto; ">
+      </div>
+    </div>
+
+    {%- assign first_variant = product.selected_or_first_available_variant -%}
+{%- assign type = first_variant.metafields.gale_payments.gale_product_type -%}
+
+{%- if type == "dual_purpose" -%}
+  <!-- ✅ Conditional Step 3 for Dual-Purpose products -->
+  <div style="margin-bottom:28px;">
+    <span style="display:inline-block; background:#F8F5Ef; border-radius:20px; padding:3px 13px; font-size:12px; font-weight:500; color:#000000; margin-bottom:8px; border:1px solid #DFDCD7;">Step 3</span>
+    <h3 style="font-size:22px; font-weight:400; margin:4px 0 10px; font-family:'Inter', Arial, sans-serif !important;">Complete a health assessment</h3>
+    <div style="background:#F8F5Ef; border-radius:10px; padding:22px 25px; text-align:center;">
+      <img src="https://cdn.withgale.com/osm_health_survey.png" width="auto" height="auto" alt="Step 3 - Health Assesment" style="width:100%; height:auto;">
+    </div>
+  </div>
+{%- endif -%}
+
+<!-- ✅ Step 3 (or Step 4 if dual-purpose) -->
+<div style="margin-bottom:32px;">
+  <span style="display:inline-block; background:#F8F5Ef; border-radius:20px; padding:3px 13px; font-size:12px; font-weight:500; color:#000000; margin-bottom:8px; border:1px solid #DFDCD7;">
+    {%- if type == "dual_purpose" -%}
+      Step 4
+    {%- else -%}
+      Step 3
+    {%- endif -%}
+  </span>
+  <h3 style="font-size:22px; font-weight:400; margin:4px 0 10px; font-family:'Inter', Arial, sans-serif !important;">Pay with HSA/FSA or credit card</h3>
+  <div style="background:#F8F5Ef; border-radius:10px; padding:12px 25px; text-align:center;">
+    <img src="https://cdn.withgale.com/modal_step3.png" width="auto" height="auto" alt="Step 3 - Pay" style="width:100%; height:auto;">
+  </div>
+</div>
+
+<hr style="margin:15px;"/>
+    <!-- CTA Button -->
+    <button class="close-modal"
+      style="width:100%; background:#000; color:#fff; font-weight:700; font-size:16px; border:none; border-radius:8px; padding:14px 0; cursor:pointer;">
+      Close
+    </button>
+
+   
+  </div>
+</div>
+
+<!-- JavaScript -->
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const modal = document.getElementById("with-gale-modal");
+    if (modal && modal.parentNode !== document.body) {
+      document.body.appendChild(modal); // 👈 move it back to body
+    }
+  });
+</script>
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    if (window.Shopify && window.Shopify.country !== "US") {
+      console.log("Country :",window?.Shopify?.country)
+      const galeWidget = document.getElementById("gale-widget-eligible");
+      if (galeWidget) {
+        galeWidget.style.display = "none";
+      }
+      return; // ⛔ Stop script if not US visitor
+    }
+
+
+
+    function updateGaleWidget(variant) {
+      if (!variant) return;
+
+      const eligibilityMetafield = variant.metafields?.gale_eligibility || "0";
+      const productType = variant.metafields?.gale_product_type || "";
+      console.log(`Eligibility:`, eligibilityMetafield, `Type:`, productType);
+
+      // Show or hide the widget based on eligibility value
+      var galeWidget = document.getElementById("gale-widget-eligible");
+
+
+      if (galeWidget) {
+        galeWidget.style.display = eligibilityMetafield === "1" ? "flex" : "flex";
+      }
+
+      // ✅ NEW: Track eligible variants locally for cart page use
+      try {
+        let eligibleList = JSON.parse(localStorage.getItem("galeEligibleVariants") || "[]");
+
+        // Remove if exists
+        eligibleList = eligibleList.filter(item => item.id !== variant.id);
+
+        // Add back only if eligible
+        if (eligibilityMetafield === "1") {
+          eligibleList.push({
+            id: variant.id,
+            type: productType
+          });
+        }
+
+        localStorage.setItem("galeEligibleVariants", JSON.stringify(eligibleList));
+        console.log("🧩 Updated Gale eligible variants:", eligibleList);
+      } catch (err) {
+        console.error("Failed to update galeEligibleVariants:", err);
+      }
+
+      
+    }
+
+
+    var productVariants = [
+      {%- for variant in product.variants -%}
+        {
+          "id": {{ variant.id | json }},
+          "title": {{ variant.title | json }},
+          "barcode": {{ variant.barcode | json }},
+          "metafields": {
+            "gale_eligibility": {{ variant.metafields.gale_payments.gale_eligibility | json }},
+            "gale_product_id": {{ variant.metafields.gale_payments.gale_product_id | json }},
+            "gale_product_type": {{ variant.metafields.gale_payments.gale_product_type | json }}
+            
+          }
+        }
+        {% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ];
+
+
+    var selectedVariant = {{ product.selected_or_first_available_variant.id | json }};
+    var initialVariant = productVariants.find(v => v.id == selectedVariant);
+    updateGaleWidget(initialVariant);
+
+setTimeout(() => {
+  const lensButton = document.querySelector('lensadvizor-btn');
+  const isVisible = lensButton && lensButton.offsetParent !== null;
+
+  if (isVisible) {
+    const galeWidget = document.getElementById("gale-widget-eligible");
+    if (galeWidget) {
+      galeWidget.style.display = "flex";
+    }
+  }
+}, 500);
+
+    // ✅ Listen for variant selection changes
+    document.addEventListener("change", (event) => {
+      if (event.target.matches("select[name='id'], input[name='id']")) {
+        const selectedVariantId = event.target.value;
+        const newVariant = productVariants.find(v => v.id == selectedVariantId);
+
+        if (newVariant) {
+          updateGaleWidget(newVariant);
+          
+        }
+      }
+    });
+
+    // ✅ Modal Functionality
+    document.querySelectorAll(".gale-learn-more").forEach(icon => {
+      icon.addEventListener("click", () => {
+        document.getElementById("with-gale-modal").style.display = "flex";
+      });
+    });
+
+    document.querySelectorAll(".close-modal").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.getElementById("with-gale-modal").style.display = "none";
+      });
+    });
+
+    document.getElementById("with-gale-modal").addEventListener("click", (event) => {
+      if (event.target === document.getElementById("with-gale-modal")) {
+        document.getElementById("with-gale-modal").style.display = "none";
+      }
+    });
+
+    // Move modal to body to prevent theme restrictions
+    const modal = document.getElementById("with-gale-modal");
+    if (modal) {
+      document.body.appendChild(modal);
+    }
+  });
+</script>
+        </div>
+
+        <!-- Description -->
+        {%- if product.description != blank -%}
+        <div class="nw-pdp-description">{{ product.description }}</div>
+        {%- endif -%}
+        {% for block in section.blocks %}
+          <div class="nw-app-block" {{ block.shopify_attributes }}>
+            {% render block %}
+          </div>
+        {% endfor %}
+      </div><!-- /.nw-pdp-meta -->
+
+     <style>
+    .estimate-st__automatic {
+      border-radius: 4px;
+      overflow: hidden
+  }
+
+  .estimate-st>.delivery-info {
+      background-color: #ededed;
+      background-image: url(https://cdn.shopify.com/s/files/1/0808/6798/3617/files/truck-icon.svg?v=1776305810);
+      font-size: 14px;
+      color: #000;
+      font-weight: 500;
+      padding: 20px 25px 20px 100px;
+      background-repeat: no-repeat;
+      background-size: 45px;
+      background-position: 35px center;
+      text-align: left
+  }
+
+  .estimate-st__automatic {
+      width: 100%;
+      max-width:520px;
+      margin: 0px 0px 15px;
+  }
+  .delivery-info strong {
+    color: #546659;
+}
+  @media screen and (max-width:480px){
+    .estimate-st>.delivery-info {
+    background-size: 30px;
+    padding: 10px 15px 20px 55px;
+    background-position: 15px 15px;
+    font-size: 14px;
+}
+  }
+</style>
+    {% if product.metafields.custom.freight_shipping_display != blank %} 
+     <div class="estimate-st__automatic">
+      <div class="estimate-st">
+        <div class="delivery-info">
+          <span style="display:block">{{ product.metafields.custom.freight_shipping_display  | metafield_tag }} </span>
+         </div>
+      </div>
+    </div>
+   {% endif %}
+    
+
+      <!-- ────────────────────────────────── -->
+      <!-- PRODUCT FORM                       -->
+      <!-- ────────────────────────────────── -->
+      {%- form 'product', product, id: 'nw-product-form', class: 'nw-product-form' -%}
+        <input type="hidden" name="id" id="nw-variant-id" value="{{ current_variant.id }}">
+        <input type="hidden" name="quantity" id="nw-qty-input" value="1">
+
+       
+        <!-- Variants as image swatches -->
+        {%- if product.options_with_values.size > 0 and product.has_only_default_variant == false -%}
+        <div class="nw-pdp-options">
+          {%- for option in product.options_with_values -%}
+          <div class="nw-pdp-option" {{ block.shopify_attributes }}>
+            <p class="nw-pdp-option__label">
+              {{ option.name }}
+            </p>
+            <div class="nw-pdp-swatches" role="radiogroup" aria-label="{{ option.name }}">
+              {%- for value in option.values -%}
+                {%- liquid
+                  assign option_index = 'option' | append: option.position
+                  assign swatch_variant = nil
+                  for v in product.variants
+                    if v[option_index] == value
+                      assign swatch_variant = v
+                      break
+                    endif
+                  endfor
+                -%}
+                {%- assign is_selected = false -%}
+                {%- if option.selected_value == value -%}
+                  {%- assign is_selected = true -%}
+                {%- endif -%}
+                <button
+                  class="nw-pdp-swatch{% if is_selected %} is-selected{% endif %}"
+                  type="button"
+                  role="radio"
+                  aria-checked="{{ is_selected }}"
+                  aria-label="{{ value | escape }}"
+                  data-option-pos="{{ option.position }}"
+                  data-option-val="{{ value | escape }}"
+                  title="{{ value | escape }}"
+                >
+                  {%- if swatch_variant.featured_image != blank -%}
+                    <img
+                      src="{{ swatch_variant.featured_image | image_url: width: 200 }}"
+                      alt="{{ value | escape }}"
+                      width="100"
+                      height="100"
+                      loading="lazy"
+                    >
+                  {%- else -%}
+                    <span class="nw-pdp-swatch__text">{{ value }}</span>
+                  {%- endif -%}
+                </button>
+              {%- endfor -%}
+              {%- if is_selected -%}
+                  <p>{{ value | escape }}</p>
+              {%- endif -%}
+            </div>
+            <p class="nw-pdp-option__label">
+              <span
+                class="nw-pdp-option__selected-val value"
+                data-option-pos="{{ option.position }}"
+                {%- if option.selected_value == 'None' %} style="display:none"{% endif %}
+              >{{ option.selected_value }}</span>
+            </p>
+          </div>
+          {%- endfor -%}
+        </div>
+        {%- endif -%}
+
+        <!-- Variants JSON for JS -->
+        <script type="application/json" id="nw-variants-json">
+          {{ product.variants | json }}
+        </script>
+
+        <!-- ═══════════════════════════════════════
+             ADD-ON SWATCH GROUPS (Metaobject-driven)
+        ════════════════════════════════════════ -->
+        {%- assign addon_groups = product.metafields.custom.addon_groups.value -%}
+        {%- if addon_groups != blank and addon_groups.size > 0 -%}
+          <div class="nw-pdp-addons" data-nw-addons data-base-price="{{ current_variant.price }}">
+            {%- for group in addon_groups -%}
+              {%- assign is_required = group.required | default: false -%}
+              {%- assign addon_items = group.items.value -%}
+
+              <div
+                class="nw-pdp-addon-group"
+                data-nw-addon-group="{{ forloop.index }}"
+                data-nw-addon-required="{{ is_required }}"
+                data-nw-addon-label="{{ group.title | escape }}"
+              >
+                <p class="nw-pdp-addon-group__label">
+                  {{ group.title }}
+                  {%- if is_required %} <span class="nw-pdp-addon-group__req">*</span>{%- endif -%}
+                </p>
+                {%- if group.description != blank -%}
+                  <p class="nw-pdp-addon-group__desc">{{ group.description }}</p>
+                {%- endif -%}
+
+                <div class="nw-pdp-addon-swatches" role="radiogroup" aria-label="{{ group.title | escape }}">
+                  {%- comment -%} "None" option for optional groups {%- endcomment -%}
+                  {%- unless is_required -%}
+                    <button
+                      class="nw-pdp-addon-swatch nw-pdp-addon-swatch--none is-selected"
+                      type="button"
+                      role="radio"
+                      aria-checked="true"
+                      aria-label="None"
+                      data-nw-addon-option
+                      data-addon-price="0"
+                      data-addon-title="None"
+                      data-addon-variant-id=""
+                      data-addon-product-title=""
+                    >
+                      <span class="nw-pdp-addon-swatch__none-icon">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="4" y1="4" x2="20" y2="20" stroke="currentColor" stroke-width="1.5"/></svg>
+                      </span>
+                    </button>
+                  {%- endunless -%}
+
+                  {%- if addon_items != blank -%}
+                    {%- for item in addon_items -%}
+                      {%- comment -%} Read fields from the nw_addon_item metaobject {%- endcomment -%}
+                      {%- assign item_title = item.title -%}
+
+                      {%- comment -%} Get linked product variant first (needed for price fallback + cart) {%- endcomment -%}
+                      {%- assign addon_linked_product = item.product.value -%}
+                      {%- assign addon_variant = addon_linked_product.selected_or_first_available_variant -%}
+                      {%- assign addon_variant_id = addon_variant.id -%}
+
+                      {%- comment -%} Price: prefer metaobject field, fall back to linked product variant price {%- endcomment -%}
+                      {%- assign item_price_str = item.price -%}
+                      {%- assign item_price = item_price_str | times: 100 | round -%}
+                      {%- if item_price == 0 and addon_variant != blank and addon_variant.price > 0 -%}
+                        {%- assign item_price = addon_variant.price -%}
+                      {%- endif -%}
+
+                      {%- assign item_compare_str = item.compare_at_price | default: '' -%}
+                      {%- assign item_compare = 0 -%}
+                      {%- assign item_has_discount = false -%}
+                      {%- assign disc_pct = 0 -%}
+                      {%- if item_compare_str != blank and item_compare_str != '' -%}
+                        {%- assign item_compare = item_compare_str | times: 100 | round -%}
+                      {%- elsif addon_variant != blank and addon_variant.compare_at_price != blank and addon_variant.compare_at_price > 0 -%}
+                        {%- assign item_compare = addon_variant.compare_at_price -%}
+                      {%- endif -%}
+                      {%- if item_compare > item_price -%}
+                        {%- assign item_has_discount = true -%}
+                        {%- assign savings = item_compare | minus: item_price -%}
+                        {%- assign disc_pct = savings | times: 100 | divided_by: item_compare -%}
+                      {%- endif -%}
+
+                      {%- comment -%} Image: use product image as fallback {%- endcomment -%}
+                      {%- assign addon_image = addon_variant.featured_image | default: addon_linked_product.featured_image -%}
+
+                      <button
+                        class="nw-pdp-addon-swatch{% if is_required and forloop.first %} is-selected{% endif %}"
+                        type="button"
+                        role="radio"
+                        aria-checked="{% if is_required and forloop.first %}true{% else %}false{% endif %}"
+                        aria-label="{{ item_title | escape }} (+{{ item_price | money }}{% if item_has_discount %}, was {{ item_compare | money }}{% endif %})"
+                        title="{{ item_title | escape }} (+{{ item_price | money }}{% if item_has_discount %}, {{ disc_pct }}% off{% endif %})"
+                        data-nw-addon-option
+                        data-addon-price="{{ item_price }}"
+                        data-addon-original-price="{{ item_compare | default: item_price }}"
+                        data-addon-discount-pct="{{ disc_pct }}"
+                        data-addon-title="{{ item_title | escape }}"
+                        data-addon-variant-id="{{ addon_variant_id }}"
+                        data-addon-product-title="{{ item_title | escape }}"
+                      >
+                        {%- if addon_image != blank -%}
+                          <img
+                            src="{{ addon_image | image_url: width: 130 }}"
+                            alt="{{ item_title | escape }}"
+                            width="65"
+                            height="65"
+                            loading="lazy"
+                          >
+                          {%- if item_has_discount -%}
+                            <span class="nw-pdp-addon-swatch__badge">-{{ disc_pct }}%</span>
+                          {%- endif -%}
+                        {%- else -%}
+                          <span class="nw-pdp-addon-swatch__text">{{ item_title | truncate: 20 }}</span>
+                        {%- endif -%}
+                      </button>
+                    {%- endfor -%}
+                  {%- endif -%}
+                </div>
+
+                <!-- Selected add-on label (shown when a swatch is selected) -->
+                <p class="nw-pdp-addon-group__selected" data-nw-addon-selected-label="{{ forloop.index }}">
+                  {%- if is_required and addon_items != blank -%}
+                    {%- assign first_item = addon_items[0] -%}
+                    {%- assign first_linked_product = first_item.product.value -%}
+                    {%- assign first_linked_variant = first_linked_product.selected_or_first_available_variant -%}
+                    {%- assign first_price = first_item.price | times: 100 | round -%}
+                    {%- if first_price == 0 and first_linked_variant != blank and first_linked_variant.price > 0 -%}
+                      {%- assign first_price = first_linked_variant.price -%}
+                    {%- endif -%}
+                    {%- assign first_compare_str = first_item.compare_at_price | default: '' -%}
+                    {%- assign first_compare = 0 -%}
+                    {%- if first_compare_str != blank and first_compare_str != '' -%}
+                      {%- assign first_compare = first_compare_str | times: 100 | round -%}
+                    {%- elsif first_linked_variant != blank and first_linked_variant.compare_at_price != blank and first_linked_variant.compare_at_price > 0 -%}
+                      {%- assign first_compare = first_linked_variant.compare_at_price -%}
+                    {%- endif -%}
+                    {%- if first_compare > first_price -%}
+                      {{ first_item.title }}(<span class="nw-pdp-addon-price-original">{{ first_compare | money }}</span> <span class="nw-pdp-addon-price-highlight">+{{ first_price | money }}</span>)
+                    {%- elsif first_price > 0 -%}
+                      {{ first_item.title }}(<span class="nw-pdp-addon-price-highlight">+{{ first_price | money }}</span>)
+                    {%- else -%}
+                      {{ first_item.title }}
+                    {%- endif -%}
+                  {%- endif -%}
+                </p>
+
+                <!-- Add-on variant IDs stored as data attributes for JS to read -->
+                <!-- No hidden inputs needed — JS builds the cart payload via JSON -->
+              </div>
+            {%- endfor -%}
+
+            <!-- ── Subtotal Summary ── -->
+            <div class="nw-pdp-addon-summary" data-nw-addon-summary style="display:none;">
+              <div class="nw-pdp-addon-summary__lines" data-nw-addon-summary-lines></div>
+              <div class="nw-pdp-addon-summary__total">
+                <span>Subtotal</span>
+                <span data-nw-addon-subtotal>{{ current_variant.price | money }}</span>
+              </div>
+            </div>
+          </div>
+        {%- endif -%}
+
+        <!-- ATC Row -->
+        <div class="nw-pdp-atc-row">
+          <!-- Qty -->
+          <div class="nw-pdp-qty" role="group" aria-label="Quantity">
+            <button class="nw-pdp-qty__btn" type="button" data-qty-minus aria-label="Decrease quantity">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+            </button>
+            <span class="nw-pdp-qty__val" data-min="1" data-max="99">1</span>
+            <button class="nw-pdp-qty__btn" type="button" data-qty-plus aria-label="Increase quantity">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Add to Cart -->
+          <button
+            class="nw-pdp-atc-btn"
+            type="submit"
+            data-base-text="{{ section.settings.atc_text | default: 'Add to Cart' }}"
+            {% unless current_variant.available %}disabled{% endunless %}
+            aria-label="Add {{ product.title | escape }} to cart"
+          >
+            {%- if current_variant.available -%}
+              {{ section.settings.atc_text | default: 'Add to Cart' }}
+              <span class="nw-pdp-atc-price" data-nw-atc-price>
+                <span class="nw-pdp-atc-sep">&middot;</span> {{ current_variant.price | money }}
+              </span>
+            {%- else -%}
+              Sold Out
+            {%- endif -%}
+          </button>
+        </div>
+
+      {%- endform -%}
+      {% if section.settings.payment_image %}
+        <div class="payment-image-container">
+          <img src="{{ section.settings.payment_image | img_url: 'master' }}" alt="Payment Option Image" />
+        </div>
+      {% endif %}
+      
+
+    </div><!-- /.nw-pdp-details -->
+  </div><!-- /.nw-pdp-main__inner -->
+</section>
+
+<script src="{{ 'nw-product-page.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "NW Product Main",
+  "tag": "div",
+  "class": "nw-pdp-section-wrapper",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Shipping & Trust"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_shipping",
+      "label": "Show free shipping badge",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "shipping_text",
+      "label": "Shipping badge text",
+      "default": "Free Shipping"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_hsa",
+      "label": "Show HSA/FSA line",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "hsa_text",
+      "label": "HSA/FSA text",
+      "default": "Pay with HSA or FSA"
+    },
+    {
+      "type": "image_picker",
+      "id": "payment_image",
+      "label": "Payment option images"
+    },
+    {
+      "type": "header",
+      "content": "Add to Cart"
+    },
+    {
+      "type": "text",
+      "id": "atc_text",
+      "label": "Add to Cart button text",
+      "default": "Add to Cart"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_wishlist",
+      "label": "Show Wishlist button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "wishlist_text",
+      "label": "Wishlist button text",
+      "default": "Add to Wishlist"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "NW Product Main"
+    }
+  ]
+}
+{% endschema %}

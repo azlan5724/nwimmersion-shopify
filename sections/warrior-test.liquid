@@ -1,0 +1,585 @@
+<section class="warrior-reset" style="background: {{ section.settings.section_bg }};">
+  <div class="warrior-container-wrapper">
+    <div class="warrior-container">
+
+    <!-- Left Content -->
+    <div class="warrior-content">
+
+      <div class="warrior-text">
+
+        <h2 style="color: {{ section.settings.heading_color }};">
+          {{ section.settings.heading }}
+        </h2>
+
+        <p class="quote" style="color: {{ section.settings.quote_color | default: '#000000' }};">
+          {{ section.settings.quote }}
+        </p>
+
+        <div class="warrior-image warrior-image--inline">
+          {% if section.settings.image %}
+            <img src="{{ section.settings.image | image_url: width: 600 }}"
+                 alt=""
+                 style="width: 100%; max-width: 320px; height: auto; aspect-ratio: 1/1; object-fit: cover; border-radius: 12px; margin: 0 auto 18px; display: block;"
+                 loading="lazy">
+          {% endif %}
+        </div>
+
+        <h3 style="color: {{ section.settings.name_color }};">
+          {{ section.settings.name }}
+        </h3>
+
+        <span class="role" style="color: {{ section.settings.role_color | default: '#000000'  }};">
+          {{ section.settings.role }}
+        </span>
+
+      </div>
+
+      <!-- Bottom Product Row -->
+      <div class="product-row" style="border-color: {{ section.settings.border_color }};">
+
+        <div class="product-info">
+          <h4>{{ section.settings.product_title }}</h4>
+          {% if section.settings.product_description %}
+            <p class="product-description">{{ section.settings.product_description }}</p>
+          {% endif %}
+          <span class="price">
+            {% if section.settings.price_prefix %}<span style="font-weight: normal;     font-family: var(--nw-h3-family);">{{ section.settings.price_prefix }} </span>
+            {% endif %}<span style="font-weight: 800;">{{ section.settings.product_price }}</span>
+          </span>
+        </div>
+        
+        <a href="{{ section.settings.button_link }}" 
+           class="shop-btn"
+           style="
+           background: {{ section.settings.button_bg }};
+           color: {{ section.settings.button_text_color }};
+           ">
+           {{ section.settings.button_text }}
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Right Image -->
+    <div class="warrior-image warrior-image--side"
+         {% if section.settings.image %}
+         style="background-image: url('{{ section.settings.image | image_url: width: 1200 }}'); background-size: cover; background-position: center; background-repeat: no-repeat;"
+         {% endif %}>
+    </div>
+
+</div>
+  </div>
+</section>
+
+
+
+<style>
+.warrior-container-wrapper {
+  width: 100%;
+
+}
+
+.warrior-reset{
+  /* border removed */
+} 
+
+.warrior-container{
+  display: flex;
+  align-items: stretch;
+  min-height: unset;
+  margin-top:100px;
+  max-width: 1670px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+  .warrior-content{
+    width: 50%;
+      border-top:1px solid #D9D9D9;
+    align-self: flex-start;
+    display: flex;
+    flex-direction: column;
+    padding: {{ section.settings.padding_top | default: 50 }}px {{ section.settings.padding_right | default: 0 }}px {{ section.settings.padding_bottom | default: 0 }}px {{ section.settings.padding_left | default: 0 }}px;
+    height: auto;
+    min-height: unset;
+    justify-content: flex-start;
+}
+.warrior-text{
+  padding-left:50px;
+  padding-right:50px;
+  padding-bottom:50px;
+}
+
+   
+.warrior-text h2{
+  font-family: var(--font-heading--family);
+  font-size: {{ section.settings.heading_size }}px;
+  font-weight:700;
+  margin-bottom:50px;
+}
+
+.quote{
+     font-family: var(--font-paragraph--family);
+  font-size: {{ section.settings.quote_size | default: 28 }}px;
+  line-height:1.6;
+  max-width:620px;
+  margin-bottom:50px;
+  font-weight:500;
+  padding-right: 30px;
+}
+
+.warrior-text h3{
+     font-family: var(--font-h3--family);
+  font-size: {{ section.settings.name_size }}px;
+  font-weight:400;
+  margin-bottom:50px;
+}
+
+.role{
+     font-family: var(--font-h3--family);
+  font-size: {{ section.settings.role_size | default: 24 }}px;
+  margin-bottom:50px;
+  font-weight:400;
+}
+
+.product-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  border-top:1px solid #D9D9D9;
+  border-bottom:1px solid #D9D9D9;
+  margin:0;
+  padding:{{ section.settings.product_row_padding_tb | default: 20 }}px {{ section.settings.product_row_padding_lr | default: 50 }}px;
+}
+
+.product-info h4{
+  font-size:18px;
+  font-weight:700;
+  color: black;
+}
+
+.product-description{
+  font-family: var(--font-h2--family);
+  font-size: {{ section.settings.product_desc_font_size | default: 14 }}px;
+    font-weight: 600;
+,  line-height: {{ section.settings.product_desc_line_height | default: 24 }}px;
+  color: {{ section.settings.product_desc_color | default: '#000000' }};
+  margin:4px 0 8px 0;
+}
+
+
+
+.price{
+  font-weight:800;
+    color: black;
+    font-family: var(--nw-h3-family);
+
+}
+
+.shop-btn{
+  padding:10px 25px;
+  text-decoration:none;
+  border-radius:8px;
+  font-weight:700;
+  transition:0.3s;
+}
+
+.warrior-image{
+  width: 50%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+  .warrior-image--inline{
+    display:none;
+    max-width:320px;
+    width:100%;
+    margin:0 auto 18px;
+  }
+
+.warrior-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.warrior-image--side {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+
+/* Responsive */
+
+@media(max-width:768px){
+      
+.warrior-container{
+  flex-direction:column;
+  min-height:auto;
+}
+
+  .warrior-content{
+    width: 100%;
+    order: 2;
+    padding: 0px 0 0 0;
+  }
+
+.warrior-image{
+  width:100%;
+  order: 1;
+  margin-top:0;
+}
+
+.warrior-image--side{
+  display:block;
+  height: 326px;
+}
+
+.warrior-image--inline{
+  display:none;
+}
+
+  .warrior-text{
+    padding: 30px 20px 30px 20px;
+   text-color: #000000;
+  }
+  .warrior-text h2{
+    font-size: 24px;
+    margin-bottom: 0px;
+  }
+
+  .quote{
+    font-size: 16px;
+    font-weight: 500;
+    line-height:30px;
+    padding-right: 0px;
+    color: #000000;
+    margin-bottom:0px;
+  }
+  .warrior-text h3{
+    font-size:18px;
+    font-weight: 700;
+    margin-bottom:0px;
+  }
+  .role{
+    font-size: 16px;
+  }
+  .product-row{
+    margin: 0;
+    padding: 20px 20px;
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+  }
+  .product-info h4{
+    margin-bottom:15px;
+  }
+
+.shop-btn{
+  text-align:center;
+}
+
+}
+
+
+</style>
+
+
+{% schema %}
+{
+  "name": "Warrior Reset Section",
+  "settings": [
+
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Right Image"
+    },
+
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The Warrior’s Reset"
+    },
+
+    {
+      "type": "textarea",
+      "id": "quote",
+      "label": "Quote Text"
+    },
+
+    {
+      "type": "text",
+      "id": "name",
+      "label": "Person Name",
+      "default": "Thiago “Maretta” Santos"
+    },
+
+    {
+      "type": "text",
+      "id": "role",
+      "label": "Role",
+      "default": "MMA Fighter"
+    },
+
+    {
+      "type": "text",
+      "id": "product_title",
+      "label": "Product Title",
+      "default": "The Immersion Tub"
+    },
+
+    {
+      "type": "text",
+      "id": "product_description",
+      "label": "Product Description (Max 12 words)",
+      "info": "Keep description under 12 words for best display",
+      "placeholder": "Brief product description...",
+      "default": "Professional-grade cold therapy for the daily grind."
+    },
+
+    {
+      "type": "textarea",
+      "id": "product_desc",
+      "label": "Product Description"
+    },
+
+    {
+      "type": "text",
+      "id": "product_price",
+      "label": "Price Text",
+      "default": "$8,799"
+    },
+
+    {
+      "type": "text",
+      "id": "price_prefix",
+      "label": "Price Prefix",
+      "default": "Starting at",
+      "placeholder": "e.g. Starting at, From, Only"
+    },
+
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "SHOP"
+    },
+
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+
+    {
+      "type": "range",
+      "id": "section_height",
+      "label": "Section Height",
+      "min": 400,
+      "max": 900,
+      "step": 10,
+      "default": 660
+    },
+
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top Padding",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_right",
+      "label": "Right Padding",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom Padding",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_left",
+      "label": "Left Padding",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 50
+    },
+
+    {
+      "type": "range",
+      "id": "product_row_padding_tb",
+      "label": "Product Row Top/Bottom Padding",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "product_row_padding_lr",
+      "label": "Product Row Left/Right Padding",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 50
+    },
+
+    {
+      "type": "range",
+      "id": "product_desc_font_size",
+      "label": "Product Description Font Size",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "product_desc_font_weight",
+      "label": "Product Description Font Weight",
+      "min": 100,
+      "max": 900,
+      "step": 100,
+      "default": 900
+    },
+    {
+      "type": "range",
+      "id": "product_desc_line_height",
+      "label": "Product Description Line Height",
+      "min": 14,
+      "max": 40,
+      "step": 1,
+      "default": 24
+    },
+    {
+      "type": "color",
+      "id": "product_desc_color",
+      "label": "Product Description Color",
+      "default": "#000000"
+    },
+
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading Font Size",
+      "min": 20,
+      "max": 70,
+      "step": 1,
+      "default": 48
+    },
+
+    {
+      "type": "range",
+      "id": "quote_size",
+      "label": "Quote Font Size",
+      "min": 14,
+      "max": 30,
+      "step": 1,
+      "default": 24
+    },
+
+    {
+      "type": "range",
+      "id": "name_size",
+      "label": "Name Font Size",
+      "min": 18,
+      "max": 50,
+      "step": 1,
+      "default": 40
+    },
+
+    {
+      "type": "range",
+      "id": "role_size",
+      "label": "Role Font Size",
+      "min": 14,
+      "max": 30,
+      "step": 1,
+      "default": 24
+    },
+
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Section Background",
+      "default": "#ffffff"
+    },
+
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#0f0f0f"
+    },
+
+    {
+      "type": "color",
+      "id": "quote_color",
+      "label": "Quote Color",
+      "default": "#171717"
+    },
+
+    {
+      "type": "color",
+      "id": "name_color",
+      "label": "Name Color",
+      "default": "#141414"
+    },
+
+    {
+      "type": "color",
+      "id": "role_color",
+      "label": "Role Color",
+      "default": "#222222"
+    },
+
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Bottom Border Color",
+      "default": "#cbcbcb"
+    },
+
+    {
+      "type": "color",
+      "id": "button_bg",
+      "label": "Button Background",
+      "default": "#607161"
+    },
+
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#ffffff"
+    }
+
+  ],
+  "presets":[
+    {
+      "name":"Warrior Reset Section"
+    }
+  ]
+}
+{% endschema %}

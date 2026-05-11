@@ -1,0 +1,703 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "heading": {
+          "type": "text",
+          "name": "Title",
+          "settings": {
+            "text": "<h1>{{ closest.page.title }}</h1>",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h2",
+            "font": "var(--font-primary--family)",
+            "font_size": "",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "page-content": {
+          "type": "page-content",
+          "settings": {},
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "page-content"
+      ],
+      "disabled": true,
+      "settings": {
+        "content_direction": "column",
+        "gap": 32,
+        "color_scheme": "",
+        "padding-block-start": 40,
+        "padding-block-end": 80
+      }
+    },
+    "hero_banner_fJjYhM": {
+      "type": "hero-banner",
+      "name": "Hero Banner",
+      "settings": {
+        "bg_image": "shopify://shop_images/5454.png",
+        "bg_color": "rgba(0,0,0,0)",
+        "overlay_color": "rgba(0,0,0,0)",
+        "overlay_opacity": 0,
+        "min_height": 300,
+        "padding_top": 100,
+        "padding_bottom": 100,
+        "text_alignment": "center",
+        "title": "Chill, Heal, Repeat:  Introducing 'The Immersion Tub'Cold Plunge By NW Immersion Co",
+        "title_color": "#ffffff",
+        "title_font_size": 48,
+        "description": "The first breath before a plunge feels like standing at the edge of renewal. The air sharpens, your heartbeat steadies, and what waits beneath the surface is more than cold, it's clarity. For those who know that kind of stillness, recovery is a way of life. Here, we introduce to you The Immersion Tub from NW Immersion Co., built from stainless steel and red cedar, designed to bring professional-grade recovery home.",
+        "text_color": "#ffffff",
+        "text_font_size": 18,
+        "feature_color": "#ffffff",
+        "feature_font_size": 20,
+        "divider_color": "#ffffff8c",
+        "show_button": false,
+        "button_text": "Shop Now",
+        "button_url": "",
+        "button_style": "filled",
+        "button_alignment": "center",
+        "button_bg_color": "#ffffff",
+        "button_text_color": "#000000",
+        "button_border_color": "#ffffff",
+        "button_hover_bg_color": "#f0f0f0",
+        "button_hover_text_color": "#000000",
+        "button_font_size": 16,
+        "button_padding_horizontal": 32,
+        "button_padding_vertical": 16,
+        "button_border_radius": 4
+      }
+    },
+    "cold_philososphy_3NgdQB": {
+      "type": "cold-philososphy",
+      "blocks": {
+        "benefit_t7R4C8": {
+          "type": "benefit",
+          "settings": {
+            "benefit_text": "Reduces inflammation and muscle soreness."
+          }
+        },
+        "benefit_y3iBNc": {
+          "type": "benefit",
+          "settings": {
+            "benefit_text": "Improves circulation and cardiovascular health."
+          }
+        },
+        "benefit_YKnmTW": {
+          "type": "benefit",
+          "settings": {
+            "benefit_text": "Strengthens immune response and overall resilience."
+          }
+        },
+        "card_Td47FJ": {
+          "type": "card",
+          "settings": {
+            "card_title": "A ritual made simple",
+            "card_text": "In the past, cold therapy meant hauling bags of ice or stepping into mountain streams. The Immersion Tub changes that. It brings the same rejuvenating practice to your space. No prep, no ice runs, no guesswork. With precision temperature control and built-in sanitation, what once felt extreme becomes effortless, clean, and consistent."
+          }
+        },
+        "card_J3647c": {
+          "type": "card",
+          "settings": {
+            "card_title": "A reflection of NW Immersion’s belief",
+            "card_text": "For NW Immersion Co., wellness begins at home. The Immersion Tub is about creating space for calm, presence, and vitality.\n<br>\n<br>\nEvery plunge becomes a reminder that recovery isn’t found in escape but built in the quiet moments we choose for ourselves."
+          }
+        }
+      },
+      "block_order": [
+        "benefit_t7R4C8",
+        "benefit_y3iBNc",
+        "benefit_YKnmTW",
+        "card_Td47FJ",
+        "card_J3647c"
+      ],
+      "name": "Cold Philosophy Section",
+      "settings": {
+        "heading": "The Philosophy Behind The Cold",
+        "intro": "Cold therapy has never been just a test of endurance. It’s a ritual rooted in renewal. For centuries, cultures have turned to icy water to clear the mind, ease the body, and sharpen the senses. \n<br>\nThe Immersion Tub by NW Immersion Co. revives that tradition, blending craftsmanship and precision to bring recovery home in its purest form.",
+        "sub_heading1": "Why We Turn To The Cold",
+        "text1": "Cold immersion triggers a natural response in the body that resets both energy and focus. The quick drop in temperature increases blood flow, boosts metabolism, and activates endorphins that calm the nervous system. For many, that moment of shock becomes a daily reset; a pause between chaos and clarity.",
+        "sub_heading2": "How Contrast Therapy Restores Balance",
+        "text2": "When paired with sauna use or heat exposure, cold immersion completes a powerful recovery cycle. The shift from heat to cold:",
+        "closing_text": "The body learns to adapt, and the mind follows. It’s the rhythm of tension and release that defines deep recovery.",
+        "video": "shopify://files/videos/The Immersion Tub - Cold Plunge Vancouver, WA - Stainless Steel & Cedar Ice Bath - 32°F Recovery System - Smart WiFi Control - Free US Shipping.mov",
+        "enable_three_column_cards": false,
+        "show_button": true,
+        "btn_text_label": "Order Now",
+        "btn_link": "",
+        "btn_bg": "#546659",
+        "btn_text": "#ffffff",
+        "btn_hover_bg": "#ffffff",
+        "btn_hover_text": "#546659",
+        "btn_border_radius": 25,
+        "btn_hover_border_color": "#546659",
+        "bg_color": "#fcf9f4",
+        "card_bg": "#e8d8c2",
+        "check_bg": "#546659",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "margin_top": 0,
+        "margin_right": 42,
+        "margin_bottom": 0,
+        "margin_left": 42
+      }
+    },
+    "loowit_way_features_iDhaFA": {
+      "type": "loowit-way-features",
+      "blocks": {
+        "feature_CnkB3P": {
+          "type": "feature",
+          "settings": {
+            "feature_title": "Crafted for performance and presence",
+            "feature_description": "Inside, the tub’s 304 stainless-steel basin reflects clean, precise engineering. It resists corrosion, retains cold, and provides a perfectly smooth surface for full-body immersion. Outside, the hand-finished red cedar shell adds warmth, texture, and a natural scent that grounds you before you even step in."
+          }
+        },
+        "feature_zEBtHL": {
+          "type": "feature",
+          "settings": {
+            "feature_title": "Cold built to perfection",
+            "feature_description": "The heart of The Immersion Tub is its 2HP commercial-grade chiller, capable of bringing water down to 32°F in a few short hours. It can even form its own ice, holding temperature with accuracy and consistency. The system maintains an even chill throughout so every plunge feels uniform from top to bottom."
+          }
+        },
+        "feature_dkBRAd": {
+          "type": "feature",
+          "settings": {
+            "feature_title": "Simple setup, powerful performance",
+            "feature_description": "This is a true plug-and-play system. No plumbing, no installation, no complex maintenance. Just fill the cold tub, connect power, and let it run. Within hours, the water reaches your set temperature, ready when you are. Every model ships with free U.S. delivery, a fully insulated lid, and a digital guide to help you begin your recovery routine."
+          }
+        },
+        "feature_kTiga8": {
+          "type": "feature",
+          "settings": {
+            "feature_title": "The complete immersion experience",
+            "feature_description": "Every detail of The Immersion Tub reflects NW Immersion Co.’s belief in functional beauty. It’s quiet, intuitive, and enduring. It’s made for those who understand that recovery is something you return to, again and again, until stillness becomes second nature."
+          }
+        }
+      },
+      "block_order": [
+        "feature_CnkB3P",
+        "feature_zEBtHL",
+        "feature_dkBRAd",
+        "feature_kTiga8"
+      ],
+      "name": "Loowit Way Features",
+      "settings": {
+        "main_heading": "Introducing The Immersion Tub",
+        "main_description": "A cold plunge should invite stillness. The Immersion Tub was born from that idea. It combines two natural elements (stainless steel and red cedar) to create a recovery experience that’s both powerful and peaceful.",
+        "button_text": "See Who's Behind The Craft",
+        "button_url": "",
+        "image": "shopify://shop_images/image-166.png",
+        "image_alt_text": "Loowit Sauna",
+        "image_position": "left",
+        "column_gap": 50,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_horizontal": 20,
+        "feature_spacing": 30,
+        "main_heading_size": 40,
+        "feature_title_size": 24,
+        "text_size": 18,
+        "background_color": "#fcf9f4",
+        "heading_color": "#252220",
+        "text_color": "#252220",
+        "button_background_color": "#546659",
+        "button_text_color": "#ffffff",
+        "button_hover_background": "#ffffff",
+        "button_hover_text_color": "#546659",
+        "button_text_size": 18,
+        "button_padding_vertical": 6,
+        "button_padding_horizontal": 30,
+        "button_margin_top": 0,
+        "button_border_radius": 20,
+        "image_border_radius": 18
+      }
+    },
+    "cold_philososphy_EAxDKE": {
+      "type": "cold-philososphy",
+      "blocks": {
+        "card_CqyQia": {
+          "type": "card",
+          "settings": {
+            "card_title": "Built for the elements",
+            "card_text": "Pacific Northwest weather is no small test, and this cold plunge tub is designed to meet it head-on. The cedar exterior is sealed with natural oils that resist moisture, while the stainless-steel body withstands years of temperature changes without corrosion or warping. Indoors or outdoors, summer or snow, its performance never wavers."
+          }
+        },
+        "card_mbFHGw": {
+          "type": "card",
+          "settings": {
+            "card_title": "Effortless installation, instant recovery",
+            "card_text": "No plumbing. No prep work. No waiting. The Immersion Tub is delivered fully assembled and ready to use, requiring only a dedicated 120V 15a outlet. Just fill, plug, and set your temperature. For those who want to enhance comfort, optional upgrades like the foot step or headrest transform each plunge into a ritual you’ll look forward to."
+          }
+        }
+      },
+      "block_order": [
+        "card_CqyQia",
+        "card_mbFHGw"
+      ],
+      "name": "Cold Philosophy Section",
+      "settings": {
+        "heading": "Designed for Every Space, Built for Every Body",
+        "intro": "Cold immersion shouldn’t feel out of reach. The Immersion Tub was made to fit where life happens, whether that’s a quiet backyard, a personal gym, or a studio built for shared wellness. Its thoughtful design makes it as adaptable as it is enduring, crafted to look and perform beautifully wherever you place it.",
+        "sub_heading1": "Compact footprint, complete experience",
+        "text1": "The tub’s 81.5-inch length and 34.25-inch width were carefully chosen to maximize comfort without overwhelming your space. The slightly reclined back supports the body naturally, letting you submerge fully while remaining relaxed. \nEvery inch of the interior is built for function, from the seamless edges that prevent heat loss to the ergonomic curve that invites full-body stillness.",
+        "sub_heading2": "Where simplicity meets consistency",
+        "text2": "Pacific Northwest weather is no small test, and this cold plunge tub is designed to meet it head-of cold plunge routine works best when it feels effortless to keep. That’s why NW Immersion’s Tub was made to be part of your daily rhythm, not another task on your list. Its quiet operation, energy efficiency, and durable build mean you can use it anytime, any where. The cedar exterior is sealed with natural oils that resist moisture, while the stainless-steel body withstands years of temperature changes without corrosion or warping. Indoors or outdoors, summer or snow, its performance never wavers.",
+        "closing_text": "",
+        "image": "shopify://shop_images/immersion-tub-right-side-on-patio.jpg",
+        "enable_three_column_cards": false,
+        "show_button": true,
+        "btn_text_label": "Order Now",
+        "btn_link": "",
+        "btn_bg": "#546659",
+        "btn_text": "#ffffff",
+        "btn_hover_bg": "#ffffff",
+        "btn_hover_text": "#546659",
+        "btn_border_radius": 25,
+        "btn_hover_border_color": "#546659",
+        "bg_color": "#fcf9f4",
+        "card_bg": "#e8d8c2",
+        "check_bg": "#546659",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "margin_top": 0,
+        "margin_right": 42,
+        "margin_bottom": 0,
+        "margin_left": 42
+      }
+    },
+    "loowit_way_features_bT4GRh": {
+      "type": "loowit-way-features",
+      "blocks": {
+        "feature_NNidyB": {
+          "type": "feature",
+          "settings": {
+            "feature_title": "A system that thinks for you",
+            "feature_description": "At the heart of the cold tub is its WiFi-connected control system. Through the LCD touchscreen or mobile app, you can adjust temperature, or schedule sessions to fit your day. The controls are responsive and intuitive, so you can step into the water when you’re ready, without waiting or second-guessing settings."
+          }
+        },
+        "feature_HtphVH": {
+          "type": "feature",
+          "settings": {
+            "feature_title": "Clean water, always",
+            "feature_description": "Maintenance shouldn’t interrupt the ritual. Inside the system, a filtration process, including a 20-micron filter and ozone treatment, keeps the water consistently clear and fresh. \n<br>\nIt removes bacteria, odors, and debris automatically, meaning less time cleaning and more time recovering. No harsh chemicals, no draining after every use. It’s pure, safe immersion."
+          }
+        },
+        "feature_tdJkrA": {
+          "type": "feature",
+          "settings": {
+            "feature_title": "Precision cooling and heating",
+            "feature_description": "The built-in 2HP commercial-grade chiller cools to a steady 32°F or warms up to 107°F in hours. That range gives you full control, whether you want a deep freeze for muscle recovery or a soothing warm dip to unwind. Once you’ve found your ideal temperature, the immersive tub maintains it effortlessly, holding steady for as long as you need."
+          }
+        },
+        "feature_MnkEtW": {
+          "type": "feature",
+          "settings": {
+            "feature_title": "Built to last, made to feel",
+            "feature_description": "While the technology inside is advanced, the experience feels grounded and human. Every component is chosen for reliability and quiet operation. There are no flashing lights or noisy motors, only the low hum of readiness and the clean, steady cold waiting for you. It’s engineering that serves the ritual, not the other way around."
+          }
+        }
+      },
+      "block_order": [
+        "feature_NNidyB",
+        "feature_HtphVH",
+        "feature_tdJkrA",
+        "feature_MnkEtW"
+      ],
+      "name": "Loowit Way Features",
+      "settings": {
+        "main_heading": "Smart Engineering Meets Human Ritual",
+        "main_description": "Technology should never get in the way of peace. Our cold plunge tub was designed to make recovery smarter using quiet innovation to preserve the stillness that makes every plunge meaningful. It’s precision wrapped in simplicity, built for daily use without the daily effort.Technology should never get in the way of peace. Our cold plunge tub was designed to make recovery smarter using quiet innovation to preserve the stillness that makes every plunge meaningful. It’s precision wrapped in simplicity, built for daily use without the daily effort.",
+        "button_text": "See Who's Behind The Craft",
+        "button_url": "",
+        "image": "shopify://shop_images/immersion-tub-top-view.jpg",
+        "image_alt_text": "Loowit Sauna",
+        "image_position": "left",
+        "column_gap": 50,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_horizontal": 20,
+        "feature_spacing": 50,
+        "main_heading_size": 40,
+        "feature_title_size": 24,
+        "text_size": 18,
+        "background_color": "#fcf9f4",
+        "heading_color": "#252220",
+        "text_color": "#252220",
+        "button_background_color": "#546659",
+        "button_text_color": "#ffffff",
+        "button_hover_background": "#ffffff",
+        "button_hover_text_color": "#546659",
+        "button_text_size": 18,
+        "button_padding_vertical": 6,
+        "button_padding_horizontal": 30,
+        "button_margin_top": 0,
+        "button_border_radius": 20,
+        "image_border_radius": 18
+      }
+    },
+    "loowit_sauna_feature_hero_VqKPAD": {
+      "type": "loowit-sauna-feature-hero",
+      "blocks": {
+        "card_CEetCA": {
+          "type": "card",
+          "settings": {
+            "card_heading": "Why red cedar matters",
+            "card_text": "Cedar has a calm of its own. It carries the scent of the forest and a warmth that softens the edges of the cold. Its natural oils resist moisture, decay, and bacteria, which makes it as functional as it is grounding. \nEach panel of red cedar is treated with a natural, non-toxic finish. It enhances durability while keeping the air inside the cold tub pure and clean. It’s part of the experience, breathing life and warmth into every session",
+            "card_background_color": "#e7dcc8",
+            "heading_size": 26,
+            "heading_color": "#1a1a1a",
+            "heading_weight": 700,
+            "text_size": 18,
+            "text_color": "#555555",
+            "text_weight": 400,
+            "show_button": false,
+            "button_label": "View The Exterior In Person",
+            "button_link": "",
+            "button_background_color": "#4a5a4a",
+            "button_text_color": "#ffffff",
+            "button_border_color": "#4a5a4a",
+            "button_hover_background_color": "#ffffff",
+            "button_hover_text_color": "#4a5a4a",
+            "button_hover_border_color": "#4a5a4a"
+          }
+        },
+        "card_wfQLdE": {
+          "type": "card",
+          "settings": {
+            "card_heading": "The strength of stainless steel",
+            "card_text": "Inside, the 304 stainless steel basin gives the Immersion Tub its core strength. It’s non-reactive, corrosion-resistant, and engineered to last through decades of use. Stainless steel keeps the water clean, maintains temperature longer, and reflects light in a way that makes the water itself look alive. Where wood gives character, steel gives permanence. It’s a partnership of nature and endurance.",
+            "card_background_color": "#e7dcc8",
+            "heading_size": 26,
+            "heading_color": "#1a1a1a",
+            "heading_weight": 700,
+            "text_size": 18,
+            "text_color": "#555555",
+            "text_weight": 400,
+            "show_button": false,
+            "button_label": "View The Exterior In Person",
+            "button_link": "",
+            "button_background_color": "#4a5a4a",
+            "button_text_color": "#ffffff",
+            "button_border_color": "#4a5a4a",
+            "button_hover_background_color": "#ffffff",
+            "button_hover_text_color": "#4a5a4a",
+            "button_hover_border_color": "#4a5a4a"
+          }
+        },
+        "card_hKa96L": {
+          "type": "card",
+          "settings": {
+            "card_heading": "When craftsmanship becomes care",
+            "card_text": "Nothing in the Immersion Tub is accidental. The seams are smooth to the touch, the cedar joints are aligned with precision, and every connection between wood and metal is sealed for longevity. \nThe finish feels like something made by hand because it is. Every curve and joint speaks of patience, the kind that only comes from a team that builds for people, not production lines.",
+            "card_background_color": "#e7dcc8",
+            "heading_size": 26,
+            "heading_color": "#1a1a1a",
+            "heading_weight": 700,
+            "text_size": 18,
+            "text_color": "#555555",
+            "text_weight": 400,
+            "show_button": false,
+            "button_label": "View The Exterior In Person",
+            "button_link": "",
+            "button_background_color": "#4a5a4a",
+            "button_text_color": "#ffffff",
+            "button_border_color": "#4a5a4a",
+            "button_hover_background_color": "#ffffff",
+            "button_hover_text_color": "#4a5a4a",
+            "button_hover_border_color": "#4a5a4a"
+          }
+        }
+      },
+      "block_order": [
+        "card_CEetCA",
+        "card_wfQLdE",
+        "card_hKa96L"
+      ],
+      "name": "Feature Hero Section",
+      "settings": {
+        "background_color": "#fcf9f4",
+        "hero_image": "shopify://shop_images/image-171.png",
+        "overlay_opacity": 0.4,
+        "heading": "The Materials Tell the Story",
+        "description": "The Immersion Tub was shaped by craftsmen who know what cedar smells like after rain and how metal feels when it first meets water. Every material tells a story; a story about resilience, balance, and the beauty of simplicity.",
+        "show_description_button": false,
+        "description_button_label": "Learn More",
+        "description_button_link": "",
+        "description_button_background_color": "#546659",
+        "description_button_text_color": "#ffffff",
+        "description_button_hover_background_color": "#ffffff",
+        "description_button_hover_text_color": "#546659",
+        "description_button_text_size": 18,
+        "description_button_padding_vertical": 14,
+        "description_button_padding_horizontal": 32,
+        "description_button_margin_top": 20,
+        "description_button_border_radius": 25,
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "padding_left": 50,
+        "padding_right": 50,
+        "container_flex_direction": "column",
+        "cards_flex_direction": "row"
+      }
+    },
+    "personal_touches_B3tzcn": {
+      "type": "personal-touches",
+      "blocks": {
+        "feature_9kiPhi": {
+          "type": "feature",
+          "settings": {
+            "feature_title": "A daily ritual that restores",
+            "feature_description": "Recovery is less about intensity and more about consistency. Using The NW Immersion Tub for just a few minutes a day can help the body recover faster, reduce inflammation, and improve circulation. But more than that, it trains the mind to slow down, to meet discomfort with awareness instead of resistance. \n\nOver time, the ritual becomes something you crave rather than endure."
+          }
+        },
+        "feature_UPpA4D": {
+          "type": "feature",
+          "settings": {
+            "feature_title": "Sharper focus and stronger recovery",
+            "feature_description": "Those who use cold immersion regularly report sleeping better, thinking clearer, and bouncing back faster from physical exertion. The sudden drop in temperature shocks the system into alertness, while the gradual return to warmth encourages balance. \nFor athletes, it means better muscle repair. For professionals, it means mental reset. For anyone, it means feeling alive again."
+          }
+        }
+      },
+      "block_order": [
+        "feature_9kiPhi",
+        "feature_UPpA4D"
+      ],
+      "name": "Personal Touches",
+      "settings": {
+        "main_heading": "Real Recovery, Real Results",
+        "main_description": "The real power of cold immersion is in the way you feel when you step out. The Immersion Tub was built for that moment: the deep breath, the calm that follows, and the quiet confidence that stays with you long after the water drains.",
+        "button_text": "Shop All Cold / Hot Tubs",
+        "button_url": "#",
+        "max_width": 1720,
+        "column_gap": 50,
+        "padding_top": 100,
+        "padding_bottom": 100,
+        "padding_horizontal": 20,
+        "margin_top": 0,
+        "margin_right": 0,
+        "margin_bottom": 0,
+        "margin_left": 0,
+        "section_padding_top": 0,
+        "section_padding_right": 0,
+        "section_padding_bottom": 0,
+        "section_padding_left": 0,
+        "container_padding_top": 0,
+        "container_padding_right": 0,
+        "container_padding_bottom": 0,
+        "container_padding_left": 0,
+        "description_max_width": 400,
+        "main_heading_size": 40,
+        "text_size": 18,
+        "card_title_size": 24,
+        "card_text_size": 18,
+        "background_color": "#fcf9f4",
+        "heading_color": "#252220",
+        "text_color": "#252220",
+        "card_background_color": "#fbefdb",
+        "button_background_color": "#546659",
+        "button_text_color": "#ffffff",
+        "button_hover_background": "#ffffff",
+        "button_hover_text_color": "#546659",
+        "button_text_size": 18,
+        "button_padding_vertical": 12,
+        "button_padding_horizontal": 35,
+        "button_border_radius": 28,
+        "button_margin_top": 50,
+        "card_gap": 60,
+        "card_padding": 40,
+        "card_border_radius": 20
+      }
+    },
+    "cold_philososphy_p6M7N3": {
+      "type": "cold-philososphy",
+      "blocks": {
+        "card_9dw6LY": {
+          "type": "card",
+          "settings": {
+            "card_title": "Purchase online with secure checkout",
+            "card_text": "The entire process takes only a few minutes. Once you’ve selected your configuration, simply complete checkout through NW Immersion’s secure online store. Payment options include credit card, HSA/FSA, or 0% Affirm financing. You’ll receive an order confirmation and updates as your tub moves through preparation and shipping."
+          }
+        },
+        "benefit_RFFDJf": {
+          "type": "benefit",
+          "settings": {
+            "benefit_text": "A foot step for easier access and ergonomic balance."
+          }
+        },
+        "benefit_AmFXEj": {
+          "type": "benefit",
+          "settings": {
+            "benefit_text": "A neck pillow / headrest for supported plunges and longer holds."
+          }
+        },
+        "card_FPP73N": {
+          "type": "card",
+          "settings": {
+            "card_title": "Free nationwide delivery and simple setup",
+            "card_text": "Each Immersion Tub ships fully assembled and ready to use, with free U.S. shipping included. You’ll receive a digital setup guide, but most customers only need to uncrate, fill, plug in, and set their desired temperature. No tools, contractors, or plumbing required."
+          }
+        },
+        "card_B8zrJg": {
+          "type": "card",
+          "settings": {
+            "card_title": "Warranty and customer care",
+            "card_text": "Every Immersion Tub comes with a one-year manufacturer warranty covering materials and workmanship. Natural wear over time isn’t included, but replacement parts and customer support are always available."
+          }
+        }
+      },
+      "block_order": [
+        "card_9dw6LY",
+        "benefit_RFFDJf",
+        "benefit_AmFXEj",
+        "card_FPP73N",
+        "card_B8zrJg"
+      ],
+      "name": "Cold Philosophy Section",
+      "settings": {
+        "heading": "How to Get Your Cold Plunge Tub by NW Immersion",
+        "intro": "The Immersion Tub was designed to fit naturally into your space and your lifestyle. Getting one is as straightforward as the experience itself—simple, transparent, and guided by the same care that goes into every build.",
+        "sub_heading1": "",
+        "text1": "",
+        "sub_heading2": "Choose your configuration",
+        "text2": "Each Immersion Tub includes everything you need to begin your cold therapy routine: the stainless steel and cedar tub, 2HP chiller, filtration system, and fully insulated lid. You can enhance comfort with optional accessories such as:",
+        "closing_text": "These options can be added directly at checkout or discussed with the NW Immersion team for tailored recommendations.",
+        "image": "shopify://shop_images/Screenshot_2026-03-17_014437.png",
+        "enable_three_column_cards": true,
+        "show_button": false,
+        "btn_text_label": "Order Now",
+        "btn_link": "",
+        "btn_bg": "#546659",
+        "btn_text": "#ffffff",
+        "btn_hover_bg": "#ffffff",
+        "btn_hover_text": "#546659",
+        "btn_border_radius": 25,
+        "btn_hover_border_color": "#546659",
+        "bg_color": "#fcf9f4",
+        "card_bg": "#e8d8c2",
+        "check_bg": "#546659",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "margin_top": 0,
+        "margin_right": 42,
+        "margin_bottom": 0,
+        "margin_left": 42
+      }
+    },
+    "loowit_sauna_feature_hero_JjanYx": {
+      "type": "loowit-sauna-feature-hero",
+      "name": "Feature Hero Section",
+      "settings": {
+        "background_color": "#fcf9f4",
+        "hero_image": "shopify://shop_images/image-172.png",
+        "overlay_opacity": 0.4,
+        "heading": "The Stillness You’ve Been Searching For is Here.",
+        "description": "There’s a moment, just after you plunge, when everything goes silent. The rush of thought fades, the air feels sharper, and for a few seconds, you’re completely present. That’s the stillness we build for: the pause that resets everything.\n<br>\nThe Immersion Tub isn’t about luxury for its own sake. It’s reclaiming balance, the kind that modern life rarely allows. It brings you back to the simplicity of breath, body, and cold water. A reminder that restoration doesn’t have to be complicated.\n<br>\n<br>\nTake the plunge. Reclaim your stillness. Order your Immersion Tub today!",
+        "show_description_button": true,
+        "description_button_label": "Learn More",
+        "description_button_link": "",
+        "description_button_background_color": "#546659",
+        "description_button_text_color": "#ffffff",
+        "description_button_hover_background_color": "#ffffff",
+        "description_button_hover_text_color": "#546659",
+        "description_button_text_size": 15,
+        "description_button_padding_vertical": 5,
+        "description_button_padding_horizontal": 15,
+        "description_button_margin_top": 20,
+        "description_button_border_radius": 25,
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "padding_left": 0,
+        "padding_right": 0,
+        "container_flex_direction": "column",
+        "cards_flex_direction": "row"
+      }
+    },
+    "immersion_image_xc7f9f": {
+      "type": "immersion-image",
+      "name": "Immersion Image Section",
+      "settings": {
+        "image": "shopify://shop_images/immersion-tub-patio-left-view-with-cover-1024x768.jpg",
+        "max_width": 1400,
+        "image_height": 780,
+        "padding_top": 20,
+        "padding_bottom": 20
+      }
+    },
+    "showroom_section2_aQBN4M": {
+      "type": "showroom-section2",
+      "name": "Showroom Section",
+      "settings": {
+        "heading": "Come Visit Our Showroom in Vancouver, WA",
+        "thursday_friday_saturday": "Thurs – Sat: 10 AM – 6 PM",
+        "sunday_hours": "Sun: 11 AM- 5 PM",
+        "monday_wednesday": "Mon-Wed: By Appointment – call/text: 360-360-6968 to schedule",
+        "address": "5305 NE 121st Ave, Ste 216<br>Vancouver, WA 98682",
+        "background_image": "shopify://shop_images/Frame-7545_3de19d35-9b35-482b-a3b4-838a7bd50cc5.webp",
+        "background_color": "#fcf9f4",
+        "overlay_opacity": 20,
+        "border_radius": 22,
+        "heading_font": "sans-serif",
+        "heading_size": 40,
+        "heading_weight": 700,
+        "heading_line_height": 50,
+        "heading_color": "#ffffff",
+        "body_font": "\"Roboto\", sans-serif",
+        "text_size": 18,
+        "text_weight": 400,
+        "text_line_height": 29,
+        "text_color": "#ffffff",
+        "padding_top": 130,
+        "padding_bottom": 130,
+        "padding_horizontal": 50,
+        "section_padding_vertical": 120,
+        "section_padding_horizontal": 100,
+        "content_width": 70,
+        "text_indent": 30,
+        "text_margin": 17,
+        "address_margin_top": 60,
+        "mobile_heading_alignment": "center",
+        "mobile_text_alignment": "center"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "hero_banner_fJjYhM",
+    "cold_philososphy_3NgdQB",
+    "loowit_way_features_iDhaFA",
+    "cold_philososphy_EAxDKE",
+    "loowit_way_features_bT4GRh",
+    "loowit_sauna_feature_hero_VqKPAD",
+    "personal_touches_B3tzcn",
+    "cold_philososphy_p6M7N3",
+    "loowit_sauna_feature_hero_JjanYx",
+    "immersion_image_xc7f9f",
+    "showroom_section2_aQBN4M"
+  ]
+}

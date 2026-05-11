@@ -1,0 +1,429 @@
+<section id="partner-section-{{ section.id }}" class="partner-section{% if section.settings.container_width == 'boxed' %} partner-section--boxed{% endif %}" style="padding: {{ section.settings.section_padding_top }}px 50px {{ section.settings.section_padding_bottom }}px; background-color: {{ section.settings.background_color }};">
+  <div class="feature-hero"{% if section.settings.hero_background_image != blank %} style="background-image: url({{ section.settings.hero_background_image | image_url: width: 2400 }});"{% endif %}>
+    <div class="feature-section{% if section.settings.content_alignment == 'center' %} feature-section--center{% endif %}">
+      <div class="feature-left">
+        {% if section.settings.show_heading %}
+          <h2>{{ section.settings.heading }}</h2>
+        {% endif %}
+
+        {% if section.settings.show_description %}
+          <p>{{ section.settings.description }}</p>
+        {% endif %}
+
+        {% if section.settings.show_image and section.settings.section_image != blank %}
+          <img
+            src="{{ section.settings.section_image | image_url: width: 1200 }}"
+            width="{{ section.settings.section_image.width }}"
+            height="{{ section.settings.section_image.height }}"
+            alt="{{ section.settings.heading | escape }}"
+          />
+        {% endif %}
+
+        {% if section.settings.show_video and section.settings.section_video_url != blank %}
+          <div class="feature-video">
+            <video controls playsinline muted loop>
+              <source src="{{ section.settings.section_video_url }}" type="video/mp4" />
+              {{ 'Your browser does not support the video tag.' }}
+            </video>
+          </div>
+        {% endif %}
+      </div>
+
+      {% if section.settings.show_cards %}
+        <div class="feature-container">
+          {% for block in section.blocks %}
+            <div class="feature-card">
+              {% if block.settings.card_image != blank %}
+                <img
+                  src="{{ block.settings.card_image | image_url: width: 1200 }}"
+                  width="{{ block.settings.card_image.width }}"
+                  height="{{ block.settings.card_image.height }}"
+                  alt="{{ block.settings.card_title | escape }}"
+                />
+              {% endif %}
+              <h3>{{ block.settings.card_title }}</h3>
+              <p>{{ block.settings.card_description }}</p>
+
+              {% if block.settings.show_card_button %}
+                <a href="{{ block.settings.card_button_link }}" class="custom-btn medium">{{ block.settings.card_button_text }}</a>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+    {% if section.settings.show_button %}
+      <div>
+        <a href="{{ section.settings.button_link }}" class="custom-btn medium">{{ section.settings.button_text }}</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+  /* Scoped to this section only */
+  #partner-section-{{ section.id }} {
+    width: 100%;
+  }
+
+  #partner-section-{{ section.id }} .feature-hero {
+    position: relative;
+    background: center/cover no-repeat;
+    padding: 280px 50px;
+    border-radius: 15px;
+    overflow: hidden;
+  }
+
+  #partner-section-{{ section.id }} .feature-hero:before {
+    content: "";
+    background: rgba(0, 0, 0, 0.6);
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  #partner-section-{{ section.id }} .feature-section {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    z-index: 2;
+  }
+
+  #partner-section-{{ section.id }} .feature-section--center {
+    justify-content: center;
+    text-align: center;
+  }
+
+  #partner-section-{{ section.id }} .feature-left {
+    color: #fff;
+    width: 30%;
+  }
+
+  #partner-section-{{ section.id }} .feature-left h2 {
+    font-family: var(--font-heading);
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 50px;
+    margin-bottom: 30px;
+  }
+
+  #partner-section-{{ section.id }} .feature-left p {
+    margin-bottom: 0;
+    font-family: var(--font-body);
+    font-weight: 400;
+    line-height: 26px;
+    font-size: 16px;
+  }
+
+  #partner-section-{{ section.id }} .feature-left img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 20px;
+    border-radius: 12px;
+  }
+
+  #partner-section-{{ section.id }} .feature-video {
+    margin-top: 20px;
+  }
+
+  #partner-section-{{ section.id }} .feature-video video {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    display: block;
+  }
+
+  #partner-section-{{ section.id }} .feature-container {
+    display: flex;
+    gap: 50px;
+    width: 70%;
+  }
+
+  #partner-section-{{ section.id }} .feature-card {
+    background-color: #fbefdb;
+    padding: 50px 30px;
+    border-radius: 15px;
+    font-family: var(--font-body);
+    color: var(--color-dark);
+    width: 50%;
+  }
+
+  #partner-section-{{ section.id }} .feature-card h3 {
+    font-family: var(--font-button);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 28px;
+    margin-bottom: 15px;
+  }
+
+  #partner-section-{{ section.id }} .feature-card p {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 28px;
+    margin-bottom: 0;
+  }
+
+  #partner-section-{{ section.id }} .feature-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 20px;
+    border-radius: 12px;
+  }
+
+  #partner-section-{{ section.id }} .custom-btn {
+    width: fit-content;
+    background: #546659;
+    color: white;
+    border-radius: 50px;
+    text-decoration: none;
+    font-family: var(--font-button);
+    font-weight: 700;
+    font-size: 18px;
+    transition: 0.3s ease;
+    display: inline-block;
+    border: 1px solid #546659;
+    line-height: 28px;
+    position: relative;
+    z-index: 2;
+  }
+
+  #partner-section-{{ section.id }} .custom-btn:hover {
+    background: #ffffff;
+    color: #546659;
+  }
+
+  #partner-section-{{ section.id }} .custom-btn.medium {
+    padding: 10px 30px;
+  }
+
+  #partner-section-{{ section.id }} .partner-section--boxed {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  @media (max-width: 1024px) {
+    #partner-section-{{ section.id }} .feature-left h2 {
+      font-size: 36px;
+    }
+
+    #partner-section-{{ section.id }} .feature-left p {
+      font-size: 18px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    #partner-section-{{ section.id }} .feature-hero {
+      padding: 80px 20px;
+      margin: 60px 15px;
+    }
+
+    #partner-section-{{ section.id }} .feature-left h2 {
+      font-size: 28px;
+    }
+
+    #partner-section-{{ section.id }} .feature-left p {
+      font-size: 16px;
+    }
+
+    #partner-section-{{ section.id }} .feature-card {
+      padding: 25px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    #partner-section-{{ section.id }} .feature-container {
+      flex-direction: column;
+    }
+
+    #partner-section-{{ section.id }} .feature-card {
+      width: 100%;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Partner Pre-Built Saunas",
+  "settings": [
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "label": "Top padding (px)",
+      "min": 0,
+      "max": 300,
+      "step": 5,
+      "default": 130
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "label": "Bottom padding (px)",
+      "min": 0,
+      "max": 300,
+      "step": 5,
+      "default": 130
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#FCF9F4"
+    },
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "label": "Content alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "container_width",
+      "label": "Container width",
+      "options": [
+        { "value": "boxed", "label": "Boxed" },
+        { "value": "full", "label": "Full width" }
+      ],
+      "default": "boxed"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_heading",
+      "label": "Show heading",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Partner Pre-Built Saunas"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "Show description",
+      "default": true
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Some of our prebuilt saunas are carefully sourced from partners we trust. These models expand your options with both fully assembled saunas and DIY-friendly kits, all backed by our support."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "Show section image",
+      "default": false
+    },
+    {
+      "type": "image_picker",
+      "id": "section_image",
+      "label": "Section image"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_video",
+      "label": "Show section video",
+      "default": false
+    },
+    {
+      "type": "video_url",
+      "id": "section_video_url",
+      "label": "Section video URL",
+      "accept": ["youtube"]
+    },
+    {
+      "type": "checkbox",
+      "id": "show_button",
+      "label": "Show button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Browse Supplier Saunas"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link",
+      "default": "/"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cards",
+      "label": "Show cards",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_background_image",
+      "label": "Hero background image"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "card_image",
+          "label": "Card image"
+        },
+        {
+          "type": "text",
+          "id": "card_title",
+          "label": "Card title",
+          "default": "Card title"
+        },
+        {
+          "type": "textarea",
+          "id": "card_description",
+          "label": "Card description",
+          "default": "Card description text."
+        },
+        {
+          "type": "checkbox",
+          "id": "show_card_button",
+          "label": "Show button",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "card_button_text",
+          "label": "Button text",
+          "default": "Learn more"
+        },
+        {
+          "type": "url",
+          "id": "card_button_link",
+          "label": "Button link",
+          "default": "/"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Partner Pre-Built Saunas",
+      "category": "Custom",
+      "blocks": [
+        { "type": "card" },
+        { "type": "card" }
+      ]
+    }
+  ]
+}
+{% endschema %}

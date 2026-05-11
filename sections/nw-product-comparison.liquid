@@ -1,0 +1,234 @@
+{%- comment -%}
+  NW Product Comparison Table Section
+  ────────────────────────────────────
+  Mirrors the WordPress `product_comparison_table` shortcode.
+  Data sources (priority order):
+    1. Product metafields  (nw.comparison_rows → nw_comparison_row metaobjects)
+    2. Section blocks       (theme editor fallback)
+  Section hides when no rows exist or nw.hide_comparison_table is true.
+{%- endcomment -%}
+<style>
+
+  .nw-pdp-comparison {
+  padding: 100px 50px;
+}
+.nw-pdp-comparison__inner {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+.nw-pdp-comparison__heading {
+  font-family: var(--nw-font-head);
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  margin: 0 0 48px;
+}
+.nw-pdp-comparison__table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.nw-pdp-comparison__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+@media (max-width: 768px) {
+  .nw-pdp-comparison { padding: 60px var(--nw-page-px); }
+  .nw-pdp-comparison__heading { font-size: 28px; margin-bottom: 28px; }
+}
+  .sc-comparison-container {
+    margin: 0 auto;
+    overflow-x: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); /* Optional subtle shadow */
+  }
+
+  .sc-comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+    background-color: #fcf4e4; /* Light cream/beige background from the image */
+  }
+
+  .sc-comparison-table th,
+  .sc-comparison-table td {
+    padding: 20px 24px;
+    text-align: left;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  /* Header Styling */
+  .sc-comparison-table thead tr {
+    background-color: #5c6c5b; /* Dark olive green */
+    color: #ffffff;
+  }
+
+  .sc-comparison-table th {
+    font-weight: 700;
+    font-size: 18px;
+    border-bottom: none;
+  }
+
+  /* Specific column widths */
+  .sc-comparison-table th:nth-child(1),
+  .sc-comparison-table td:nth-child(1) {
+    width: 25%;
+    font-weight: 700; /* Feature column is bold */
+  }
+
+  .sc-comparison-table th:nth-child(2),
+  .sc-comparison-table td:nth-child(2) {
+    width: 45%;
+  }
+
+  .sc-comparison-table th:nth-child(3),
+  .sc-comparison-table td:nth-child(3) {
+    width: 30%;
+  }
+
+  /* Row Borders */
+  .sc-comparison-table tbody tr {
+    /* Slightly darker beige border separator */
+    border-top: 1px solid #ebdeca; 
+  }
+  
+  /* Remove border from first body row so it doesn't double up with header */
+  .sc-comparison-table tbody tr:first-child {
+    border-top: none;
+  }
+
+  /* Optional: Vertical borders if needed (image doesn't clearly show strong vertical borders, just background and horizontal borders) */
+  .sc-comparison-table td, .sc-comparison-table th {
+      border-right: 1px solid #ebdeca;
+  }
+  .sc-comparison-table td:last-child, .sc-comparison-table th:last-child {
+      border-right: none;
+  }
+  
+  .sc-comparison-table thead th {
+      border-right: 1px solid #6b7c69; /* Slightly lighter line on the header */
+  }
+  .sc-comparison-table thead th:last-child {
+      border-right: none;
+  }
+
+  /* Mobile Responsiveness */
+  @media (max-width: 768px) {
+    .sc-comparison-table th,
+    .sc-comparison-table td {
+      padding: 15px 16px;
+      font-size: 14px;
+    }
+    .sc-comparison-table th {
+      font-size: 16px;
+    }
+  }
+
+</style>
+{%- liquid
+  assign hide_table  = product.metafields.nwp.hide_comparison_table.value
+  assign rows_meta   = product.metafields.nwp.comparison_rows.value
+  assign title_meta  = product.metafields.nwp.comparison_title.value | default: section.settings.heading
+  assign prod_col    = product.metafields.nwp.comparison_product_title.value | default: section.settings.product_column | default: product.title
+  assign alt_col     = product.metafields.nwp.comparison_alternatives_title.value | default: section.settings.alternatives_column | default: 'Alternatives'
+
+  assign has_metafield_rows = false
+  assign has_block_rows     = false
+
+  if rows_meta != blank and rows_meta.size > 0
+    assign has_metafield_rows = true
+  endif
+
+  for block in section.blocks
+    if block.type == 'comparison_row'
+      assign has_block_rows = true
+      break
+    endif
+  endfor
+
+  if has_metafield_rows
+    assign has_rows = true
+  elsif has_block_rows
+    assign has_rows = true
+  else
+    assign has_rows = false
+  endif
+-%}
+
+{%- if hide_table != true and has_rows -%}
+<section class="nw-pdp-section nw-pdp-comparison" id="nw-product-comparison-{{ section.id }}">
+  <div class="nw-pdp-comparison__inner">
+
+    {%- if title_meta != blank -%}
+    <h2 class="nw-pdp-comparison__heading nw-fade-up">{{ title_meta }}</h2>
+    {%- endif -%}
+    <div class="sc-comparison-container">
+        <table class="sc-comparison-table" cellspacing="0" cellpadding="0">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>{{ prod_col }}</th>
+              <th>{{ alt_col }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {%- if has_metafield_rows -%}
+                  {%- for row in rows_meta -%}
+                    {%- liquid
+                      assign r_feat    = row.feature.value
+                      assign r_product = row.product_value.value
+                      assign r_alt     = row.alternatives_value.value
+                      assign r_enabled = row.enabled.value | default: true
+                    -%}
+                    {%- if r_enabled != false and r_feat != blank -%}
+                    <tr>
+                      <td>{{ r_feat }}</td>
+                      <td>{{ r_product }}</td>
+                      <td>{{ r_alt }}</td>
+                    </tr>
+                    {%- endif -%}
+                  {%- endfor -%}
+          {%- endif -%}
+            
+          </tbody>
+        </table>
+    </div>
+
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "NW Product Comparison",
+  "tag": "div",
+  "class": "nw-pdp-section-wrapper",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section heading",
+      "default": "How It Compares"
+    },
+    {
+      "type": "text",
+      "id": "product_column",
+      "label": "Product column heading",
+      "default": "This Product"
+    },
+    {
+      "type": "text",
+      "id": "alternatives_column",
+      "label": "Alternatives column heading",
+      "default": "Alternatives"
+    }
+  ],
+  "presets": [
+    {
+      "name": "NW Product Comparison"
+    }
+  ]
+}
+{% endschema %}

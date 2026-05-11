@@ -1,0 +1,401 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "nw_model_hero": {
+      "type": "nw-model-hero",
+      "blocks": {
+        "trust_1": {
+          "type": "trust_item",
+          "settings": {
+            "text": "Handcrafted in the Pacific Northwest"
+          }
+        },
+        "trust_2": {
+          "type": "trust_item",
+          "settings": {
+            "text": "Premium Western Red Cedar"
+          }
+        },
+        "trust_3": {
+          "type": "trust_item",
+          "settings": {
+            "text": "Seats 2–4 Comfortably"
+          }
+        },
+        "trust_4": {
+          "type": "trust_item",
+          "settings": {
+            "text": "Full Warranty Included"
+          }
+        }
+      },
+      "block_order": [
+        "trust_1",
+        "trust_2",
+        "trust_3",
+        "trust_4"
+      ],
+      "settings": {
+        "heading": "Loowit Sauna Model — Compact, Versatile, and Handcrafted",
+        "background_image_url": "",
+        "overlay_opacity": 55,
+        "text_color": "#FCFCFC"
+      }
+    },
+    "nw_model_features": {
+      "type": "nw-model-features",
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "title": "Compact Yet Comfortable Dimensions",
+            "description": "6'×5' footprint with a 7' ceiling — enough room for 2–4 people to sit comfortably on dual-tier benches."
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "title": "Convertible Bench Configuration",
+            "description": "Upper bench folds or reconfigures to create a lounging position, maximizing utility in a compact space."
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "title": "Efficient Harvia Heater",
+            "description": "Right-sized Harvia electric heater calibrated to heat the Loowit's interior quickly and evenly, with lower energy draw."
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "title": "Full Accessories Kit Included",
+            "description": "Cedar bucket, ladle, thermometer/hygrometer combo, and sauna stones — the same standard kit as our larger models."
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4"
+      ],
+      "settings": {
+        "heading": "Inside the Loowit: Space That Adapts to You",
+        "background_color": "#FCFCFC",
+        "title_color": "#252220",
+        "text_color": "#252220"
+      }
+    },
+    "nw_model_exterior": {
+      "type": "nw-model-exterior",
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "title": "Patio & Deck-Friendly Footprint",
+            "description": "Designed to fit standard residential patios and decks. Compact dimensions means the Loowit goes where larger models can't."
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "title": "Same Premium Build Quality",
+            "description": "Tongue-and-groove cedar panels, galvanized steel roof, and hand-finished details — identical construction to the Silver Star."
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2"
+      ],
+      "settings": {
+        "heading": "Loowit Sauna Exterior: Strong Lines, Lasting Strength",
+        "description": "Compact doesn't mean compromised. The Loowit's exterior is built with the same premium materials and weather-sealed construction as our larger models.",
+        "overlay_opacity": 60,
+        "text_color": "#FCFCFC",
+        "card_bg": "rgba(252,252,252,0.08)"
+      }
+    },
+    "nw_model_accessories": {
+      "type": "nw-model-accessories",
+      "blocks": {
+        "acc_1": {
+          "type": "item",
+          "settings": {
+            "text": "Premium cedar bucket and ladle set"
+          }
+        },
+        "acc_2": {
+          "type": "item",
+          "settings": {
+            "text": "Thermometer/hygrometer combo"
+          }
+        },
+        "acc_3": {
+          "type": "item",
+          "settings": {
+            "text": "Premium sauna stones"
+          }
+        },
+        "acc_4": {
+          "type": "item",
+          "settings": {
+            "text": "Cedar headrest"
+          }
+        },
+        "acc_5": {
+          "type": "item",
+          "settings": {
+            "text": "LED accent lighting package"
+          }
+        },
+        "acc_6": {
+          "type": "item",
+          "settings": {
+            "text": "Bluetooth speaker system"
+          }
+        },
+        "acc_7": {
+          "type": "item",
+          "settings": {
+            "text": "Custom window upgrade"
+          }
+        },
+        "acc_8": {
+          "type": "item",
+          "settings": {
+            "text": "Dark-stain or natural cedar finish"
+          }
+        }
+      },
+      "block_order": [
+        "acc_1",
+        "acc_2",
+        "acc_3",
+        "acc_4",
+        "acc_5",
+        "acc_6",
+        "acc_7",
+        "acc_8"
+      ],
+      "settings": {
+        "heading": "Loowit Accessories and Bespoke Upgrades",
+        "description": "Every Loowit comes standard with our curated accessories kit. Bespoke upgrades let you build the compact sauna of your dreams.",
+        "text_color": "#252220"
+      }
+    },
+    "nw_model_process": {
+      "type": "nw-model-process",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Initial Consultation",
+            "description": "Tell us about your space, preferences, and vision. We'll help you determine if the Loowit is the right fit."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Custom Quote",
+            "description": "Receive a detailed, no-pressure quote based on your Loowit configuration and site requirements."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Handcrafted Build",
+            "description": "Your Loowit is built to order in our Vancouver WA workshop using time-tested joinery techniques."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "Delivery & Install",
+            "description": "We deliver and place your Loowit, ensuring it's perfectly leveled and ready for your first session."
+          }
+        },
+        "step_5": {
+          "type": "step",
+          "settings": {
+            "title": "Enjoy & Unwind",
+            "description": "Step in, pour water on the stones, and discover that compact doesn't mean compromise."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "step_5"
+      ],
+      "settings": {
+        "heading": "Your Journey Into Heat and Stillness"
+      }
+    },
+    "nw_model_visit": {
+      "type": "nw-model-visit",
+      "settings": {
+        "heading": "Visit Our Vancouver WA Warehouse",
+        "description": "See the craftsmanship in person. Walk through finished saunas, compare models side-by-side, and feel the cedar.",
+        "button_label": "Schedule a Visit",
+        "phone_number": "(360) 907-8928"
+      }
+    },
+    "nw_model_reviews": {
+      "type": "nw-model-reviews",
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "quote": "We have a small patio and thought a quality sauna was out of reach. The Loowit fits perfectly and the heat is incredible. Best decision we've made."
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "quote": "The Loowit punches way above its size. Heats up fast, looks gorgeous, and the cedar smell is amazing. My neighbors are jealous."
+          }
+        },
+        "review_3": {
+          "type": "review",
+          "settings": {
+            "quote": "NW Immersion's team was fantastic from start to finish. The Loowit was delivered and installed in one morning. We use it nearly every day."
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2",
+        "review_3"
+      ],
+      "settings": {
+        "heading": "Stories from the Steam"
+      }
+    },
+    "nw_model_quote": {
+      "type": "nw-model-quote",
+      "settings": {
+        "heading": "Get a Quote for Your Loowit Sauna",
+        "description": "Every sauna is built to order. Tell us about your space, and we'll provide a detailed, no-pressure quote tailored to your Loowit.",
+        "overlay_opacity": 65,
+        "text_color": "#FCFCFC",
+        "button_label": "Request a Quote",
+        "button_link": "",
+        "button_bg": "#546659",
+        "button_text": "#FCFCFC",
+        "phone_number": "(360) 907-8928",
+        "email": "info@nwimmersion.com",
+        "address": "Vancouver, WA"
+      }
+    },
+    "nw_model_faq": {
+      "type": "nw-model-faq",
+      "blocks": {
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "question": "What are the dimensions of the Loowit?",
+            "answer": "The Loowit measures 6' × 5' with a 7' ceiling, comfortably seating 2–4 people on dual-tier benches."
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "Will the Loowit fit on my deck or patio?",
+            "answer": "The Loowit is specifically designed for standard residential patios and decks. We'll help assess your space during the consultation."
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "How long does the build process take?",
+            "answer": "Standard build time is approximately 8–10 weeks from order confirmation. The Loowit's compact design can sometimes allow for faster turnaround."
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "Is the build quality the same as larger models?",
+            "answer": "Absolutely. The Loowit uses identical materials, construction techniques, and finish standards as the Silver Star."
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "What heater is included?",
+            "answer": "A right-sized Harvia electric heater calibrated for the Loowit's interior, providing efficient, even heat with lower energy draw."
+          }
+        },
+        "faq_6": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I customize the Loowit?",
+            "answer": "Yes. Bespoke upgrades include LED lighting, Bluetooth speakers, custom window options, and finish choices — identical to our larger models."
+          }
+        },
+        "faq_7": {
+          "type": "faq",
+          "settings": {
+            "question": "What is the warranty?",
+            "answer": "Every Loowit comes with the same comprehensive warranty as our larger saunas, covering structural integrity, materials, and craftsmanship."
+          }
+        },
+        "faq_8": {
+          "type": "faq",
+          "settings": {
+            "question": "What electrical requirements are needed?",
+            "answer": "The Loowit requires a dedicated 240V circuit. Full electrical specifications are provided after your order is placed."
+          }
+        },
+        "faq_9": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I visit the workshop before ordering?",
+            "answer": "Yes! We encourage visitors to our Vancouver WA workshop. Compare the Loowit and Silver Star side-by-side and talk with our builders."
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "faq_6",
+        "faq_7",
+        "faq_8",
+        "faq_9"
+      ],
+      "settings": {
+        "heading": "Frequently Asked Questions (FAQs)",
+        "background_color": "#FCFCFC",
+        "title_color": "#252220",
+        "text_color": "#252220",
+        "accent_color": "#546659",
+        "divider_color": "#f6e8d1"
+      }
+    }
+  },
+  "order": [
+    "nw_model_hero",
+    "nw_model_features",
+    "nw_model_exterior",
+    "nw_model_accessories",
+    "nw_model_process",
+    "nw_model_visit",
+    "nw_model_reviews",
+    "nw_model_quote",
+    "nw_model_faq"
+  ]
+}

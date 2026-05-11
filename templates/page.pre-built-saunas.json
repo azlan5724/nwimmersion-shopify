@@ -1,0 +1,691 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "content_direction": "column",
+        "gap": 32,
+        "color_scheme": "",
+        "padding-block-start": 40,
+        "padding-block-end": 80
+      }
+    },
+    "hero_banner_XEfMtT": {
+      "type": "hero-banner",
+      "name": "Hero Banner",
+      "settings": {
+        "bg_image": "shopify://shop_images/lowitsa-suana-hero.webp",
+        "bg_color": "#f3f1ee",
+        "overlay_color": "#000000",
+        "overlay_opacity": 45,
+        "min_height": 380,
+        "padding_top": 100,
+        "padding_bottom": 150,
+        "text_alignment": "center",
+        "title": "Pre-Built Saunas: Ready-to-Enjoy Wellness at Home",
+        "title_color": "#ffffff",
+        "title_font_size": 40,
+        "description": "For those who want the warmth without the wait, our pre-built saunas offer a faster path to daily renewal. These models are handcrafted with the same care as our custom builds, designed to ship directly to you, and available in both NW Immersion signature designs and select models from our trusted partners.",
+        "text_color": "#ffffff",
+        "text_font_size": 18,
+        "feature_color": "#ffffff",
+        "feature_font_size": 20,
+        "divider_color": "#ffffff8c",
+        "show_button": true,
+        "button_text": "Shop Now",
+        "button_url": "#",
+        "button_style": "filled",
+        "button_alignment": "center",
+        "button_bg_color": "#546659",
+        "button_text_color": "#ffffff",
+        "button_border_color": "#546659",
+        "button_hover_bg_color": "#f0f0f0",
+        "button_hover_text_color": "#546659",
+        "button_font_size": 16,
+        "button_padding_horizontal": 32,
+        "button_padding_vertical": 12,
+        "button_border_radius": 50
+      }
+    },
+    "loowit_way_cards_dbfCBV": {
+      "type": "loowit-way-cards",
+      "blocks": {
+        "card_YzW3Xz": {
+          "type": "card",
+          "settings": {
+            "card_image_alt": "Card Image",
+            "card_title": "Faster Delivery, Same Craft",
+            "card_description": "Skip the longer lead times of fully custom builds and bring your sauna home sooner.",
+            "card_background_color": "#FBEFDB",
+            "card_button_text": "Learn More",
+            "card_button_url": ""
+          }
+        },
+        "card_7F9ckN": {
+          "type": "card",
+          "settings": {
+            "card_image_alt": "Card Image",
+            "card_title": "DIY-Friendly Options For Every Space",
+            "card_description": "Choose between fully assembled models or DIY-friendly Sauna Kits you can put together with ease.",
+            "card_background_color": "#FBEFDB",
+            "card_button_text": "Learn More",
+            "card_button_url": ""
+          }
+        },
+        "card_QiGheD": {
+          "type": "card",
+          "settings": {
+            "card_image_alt": "Card Image",
+            "card_title": "Lower Cost Than Custom Builds",
+            "card_description": "Enjoy the experience of a handcrafted sauna at a price point that works for your lifestyle.",
+            "card_background_color": "#FBEFDB",
+            "card_button_text": "Learn More",
+            "card_button_url": ""
+          }
+        },
+        "card_dW7HfK": {
+          "type": "card",
+          "settings": {
+            "card_image_alt": "Card Image",
+            "card_title": "Trusted Quality From NW Immersion And Partners",
+            "card_description": "From our Vancouver, WA workshop to carefully chosen suppliers, every sauna is built to last.",
+            "card_background_color": "#FBEFDB",
+            "card_button_text": "Learn More",
+            "card_button_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "card_YzW3Xz",
+        "card_7F9ckN",
+        "card_QiGheD",
+        "card_dW7HfK"
+      ],
+      "name": "Pre Built Sauna Cards",
+      "settings": {
+        "main_heading": "Why Choose A Pre Built Sauna?",
+        "main_description": "Sometimes convenience is the luxury. Pre-built saunas give you the craftsmanship you expect with a smoother, faster path to ownership.",
+        "show_button": true,
+        "button_text": "Find Us On The Map",
+        "button_url": "#",
+        "media_type": "image",
+        "image": "shopify://shop_images/cold-creek-loowit.webp",
+        "image_alt_text": "Loowit Sauna",
+        "video_autoplay": false,
+        "video_loop": true,
+        "video_muted": true,
+        "video_controls": true,
+        "image_position": "right",
+        "max_width": 1670,
+        "column_gap": 70,
+        "padding_top": 130,
+        "padding_bottom": 0,
+        "padding_horizontal": 50,
+        "feature_spacing": 0,
+        "main_heading_size": 40,
+        "feature_title_size": 24,
+        "text_size": 18,
+        "background_color": "#FCF9F4",
+        "heading_color": "#252220",
+        "text_color": "#252220",
+        "button_background_color": "#546659",
+        "button_text_color": "#ffffff",
+        "button_hover_background": "#ffffff",
+        "button_hover_text_color": "#546659",
+        "button_text_size": 18,
+        "button_padding_vertical": 6,
+        "button_padding_horizontal": 30,
+        "button_margin_top": 0,
+        "button_border_radius": 20,
+        "image_border_radius": 18,
+        "image_max_height": 600,
+        "card_background_enabled": true,
+        "card_background": "#FBEFDB",
+        "card_gap": 30,
+        "card_border_radius": 12,
+        "card_shadow": "0 4px 12px rgba(0,0,0,0.1)",
+        "card_image_height": 200,
+        "card_padding": 24,
+        "card_title_size": 20,
+        "card_text_size": 16,
+        "card_button_background": "#546659",
+        "card_button_text_color": "#ffffff",
+        "card_button_hover_background": "#ffffff",
+        "card_button_hover_text_color": "#546659",
+        "card_button_text_size": 14,
+        "card_button_padding_vertical": 10,
+        "card_button_padding_horizontal": 20,
+        "card_button_border_radius": 6
+      }
+    },
+    "a_pre_built_models_section_XBNR4c": {
+      "type": "a-pre-built-models-section",
+      "blocks": {
+        "card_CGgPmL": {
+          "type": "card",
+          "settings": {
+            "card_image": "shopify://shop_images/silver-star-exterior_4b478f49-fd3e-4a2f-9c5a-fdd0e137e5d9.jpg",
+            "card_title": "Silver Star Sauna",
+            "card_subtitle": "Classic Cedar Warmth - 8'X13'",
+            "card_description": "Spacious, cedar-lined, and designed for timeless relaxation. A perfect balance of tradition and modern comfort.",
+            "show_button": true,
+            "card_button_text": "Feel the Warmth of Silver Star →",
+            "card_button_link": ""
+          }
+        },
+        "card_GMFbgL": {
+          "type": "card",
+          "settings": {
+            "card_image": "shopify://shop_images/cold-creek-loowit.webp",
+            "card_title": "Cold Creek Sauna",
+            "card_subtitle": "Privacy And Performance - 8'X14'",
+            "card_description": "Featuring a private changing room and thoughtful details, the Cold Creek is crafted for both function and retreat.",
+            "show_button": true,
+            "card_button_text": "Retreat Into Cold Creek →",
+            "card_button_link": ""
+          }
+        },
+        "card_nk7tGN": {
+          "type": "card",
+          "settings": {
+            "card_image": "shopify://shop_images/loowit.webp",
+            "card_title": "Loowit Sauna",
+            "card_subtitle": "Compact And Versatile - 6.5'X7'",
+            "card_description": "A smaller footprint with maximum flexibility, including a sliding bench for stretching or yoga inside the sauna.",
+            "show_button": true,
+            "card_button_text": "Discover the Flexibility of Loowit →",
+            "card_button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "card_CGgPmL",
+        "card_GMFbgL",
+        "card_nk7tGN"
+      ],
+      "name": "Pre Built Models",
+      "settings": {
+        "show_heading": true,
+        "heading": "NW Immersion’s Signature Pre Built Outdoor Saunas",
+        "show_subheading": false,
+        "subheading": "Optional subheading",
+        "show_description": true,
+        "description": "Each of our signature models is handcrafted right here in Vancouver, WA, and available as prebuilt units for nationwide delivery.",
+        "show_image": true,
+        "show_video": false,
+        "video_url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        "show_button": false,
+        "button_text": "Learn more",
+        "button_link": "",
+        "button_style_class": "custom-btn",
+        "show_cards": true,
+        "padding_top": 130,
+        "padding_bottom": 0,
+        "bg_color": "#fcf9f4",
+        "container_width": "boxed",
+        "content_alignment": "left"
+      }
+    },
+    "a_partner_pre_build_section_88nJEH": {
+      "type": "a-partner-pre-build-section",
+      "blocks": {
+        "card_EkUPw6": {
+          "type": "card",
+          "settings": {
+            "card_title": "DIY Sauna Kits and Put-Together Models",
+            "card_description": "Easy-to-assemble pre-built sauna Sauna Kits that bring premium heat therapy into your home with minimal effort.",
+            "show_card_button": false,
+            "card_button_text": "Learn more",
+            "card_button_link": "/"
+          }
+        },
+        "card_w64F9g": {
+          "type": "card",
+          "settings": {
+            "card_title": "Fully Pre-Assembled Saunas from Partners",
+            "card_description": "Delivered ready to use, crafted with durability and convenience in mind.",
+            "show_card_button": false,
+            "card_button_text": "Learn more",
+            "card_button_link": "/"
+          }
+        }
+      },
+      "block_order": [
+        "card_EkUPw6",
+        "card_w64F9g"
+      ],
+      "name": "Partner Pre-Built Saunas",
+      "settings": {
+        "section_padding_top": 130,
+        "section_padding_bottom": 130,
+        "background_color": "#FCF9F4",
+        "content_alignment": "left",
+        "container_width": "boxed",
+        "show_heading": true,
+        "heading": "Partner Pre-Built Saunas",
+        "show_description": true,
+        "description": "Some of our prebuilt saunas are carefully sourced from partners we trust. These models expand your options with both fully assembled saunas and DIY-friendly kits, all backed by our support.",
+        "show_image": false,
+        "section_image": "shopify://shop_images/image-732222.webp",
+        "show_video": false,
+        "show_button": true,
+        "button_text": "Browse Supplier Saunas",
+        "button_link": "/",
+        "show_cards": true
+      }
+    },
+    "lowitsasuana_sec2_Upg9KT": {
+      "type": "lowitsasuana-sec2",
+      "name": "Video With Text",
+      "settings": {
+        "media_position": "left",
+        "heading": "Which Pre-Built Sauna is Right for You?",
+        "text": "If you want speed and simplicity, saunas pre-built are your path. If you’re dreaming of something entirely unique, our custom and bespoke builds may be a better fit. Either way, you’ll get craftsmanship that lasts, service that supports, and a sauna that becomes part of your daily ritual.",
+        "upload_image": "shopify://shop_images/image-8122.webp",
+        "button_label": "Explore Our Saunas Gallery",
+        "button_link": "#",
+        "heading_size": 32,
+        "text_size": 18,
+        "heading_color": "#111111",
+        "text_color": "#333333",
+        "button_color": "#4a5a4a",
+        "button_text_color": "#ffffff",
+        "button_border_color": "rgba(0,0,0,0)",
+        "button_border_hover": "#000000",
+        "button_hover": "#ffffff",
+        "button_hover_text": "#000000",
+        "padding_top": 120,
+        "padding_bottom": 120
+      }
+    },
+    "lowitsuana_sec6_dqBgA3": {
+      "type": "lowitsuana-sec6",
+      "blocks": {
+        "step_zAmetA": {
+          "type": "step",
+          "settings": {
+            "step_number": "01",
+            "step_label": "STEP",
+            "title": "Choose Your Model",
+            "description": "Pick from our signature NW Immersion saunas or partner-ready options – the one that fits your space and lifestyle.",
+            "is_tall_card": false,
+            "button_text": "",
+            "button_link": ""
+          }
+        },
+        "step_49CJXL": {
+          "type": "step",
+          "settings": {
+            "step_number": "02",
+            "step_label": "STEP",
+            "title": "Place Your Order Online",
+            "description": "Secure your sauna instantly through our online checkout. You can pay in full or use flexible options like Affirm or HSA/FSA payments.",
+            "is_tall_card": false,
+            "button_text": "",
+            "button_link": ""
+          }
+        },
+        "step_FxBeiD": {
+          "type": "step",
+          "settings": {
+            "step_number": "03",
+            "step_label": "STEP",
+            "title": "Confirm Details by Email",
+            "description": "Once your order is placed, you’ll receive a confirmation email with all the details and provide updates. Our team will make sure everything is accurate and ready for shipping.",
+            "is_tall_card": false,
+            "button_text": "",
+            "button_link": ""
+          }
+        },
+        "step_A89Jt6": {
+          "type": "step",
+          "settings": {
+            "step_number": "04",
+            "step_label": "STEP",
+            "title": "Your Sauna Arrives Ready",
+            "description": "Your sauna ships straight to you, fully prepared for its new home. All that’s left is to step inside and begin your new ritual.",
+            "is_tall_card": false,
+            "button_text": "Order My",
+            "button_link": "#"
+          }
+        }
+      },
+      "block_order": [
+        "step_zAmetA",
+        "step_49CJXL",
+        "step_FxBeiD",
+        "step_A89Jt6"
+      ],
+      "name": "Journey Steps",
+      "settings": {
+        "section_bg_color": "#f3f1ee",
+        "container_width": 1670,
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "title": "How to Order Your Pre-Built Sauna",
+        "description": "Bringing home a sauna has never been simpler. You can choose your model, place your order, and schedule delivery all in just a few steps. We’ll confirm the details by email so everything is clear before your sauna ships.",
+        "text_alignment": "left",
+        "title_color": "#252220",
+        "title_font_size": 40,
+        "title_margin_bottom": 18,
+        "description_color": "#2b1c14",
+        "description_font_size": 18,
+        "header_margin_bottom": 50,
+        "card_bg_color": "#efe5d1",
+        "card_border_radius": 12,
+        "grid_gap": 20,
+        "card_padding_vertical": 60,
+        "card_padding_horizontal": 40,
+        "tall_card_padding_top": 180,
+        "tall_card_padding_bottom": 80,
+        "step_number_color": "#546659",
+        "step_number_font_size": 60,
+        "step_label_color": "#546659",
+        "step_label_font_size": 13,
+        "step_title_color": "#252220",
+        "step_title_font_size": 19,
+        "step_title_margin_bottom": 12,
+        "step_desc_color": "#1f1f1f",
+        "step_desc_font_size": 18,
+        "step_desc_line_height": 1.4,
+        "logo_width": 100,
+        "button_bg_color": "#556659",
+        "button_text_color": "#ffffff",
+        "button_min_width": 220,
+        "button_height": 44,
+        "button_padding_horizontal": 32,
+        "button_font_size": 12,
+        "button_border_radius": 25,
+        "button_margin_top": 28
+      }
+    },
+    "loowit_way_features_n4qrGR": {
+      "type": "loowit-way-features",
+      "blocks": {
+        "feature_RCNLDx": {
+          "type": "feature",
+          "settings": {
+            "feature_title": "Relaxation & Stress Relief",
+            "feature_description": "The warmth calms your nervous system and eases daily tension."
+          }
+        },
+        "feature_pNmFca": {
+          "type": "feature",
+          "settings": {
+            "feature_title": "Detoxification & Circulation",
+            "feature_description": "Sweating deeply supports your body’s natural cleansing and blood flow."
+          }
+        },
+        "feature_CiXqAH": {
+          "type": "feature",
+          "settings": {
+            "feature_title": "Recovery & Performance",
+            "feature_description": "Loosen muscles, reduce soreness, and pair with cold therapy for full recovery."
+          }
+        },
+        "feature_EC4AQc": {
+          "type": "feature",
+          "settings": {
+            "feature_title": "Immune Support & Longevity",
+            "feature_description": "Regular use helps strengthen your immune system and promote lasting vitality."
+          }
+        }
+      },
+      "block_order": [
+        "feature_RCNLDx",
+        "feature_pNmFca",
+        "feature_CiXqAH",
+        "feature_EC4AQc"
+      ],
+      "name": "Loowit Way Features",
+      "settings": {
+        "main_heading": "Which Pre-Built Sauna is Right for You?",
+        "main_description": "A pre-built sauna saves you time and supports your long-term wellness.",
+        "button_text": "Explore Saunas Insights",
+        "button_url": "#",
+        "media_type": "image",
+        "image": "shopify://shop_images/image-7635.webp",
+        "image_alt_text": "Loowit Sauna",
+        "video_autoplay": false,
+        "video_loop": true,
+        "video_muted": true,
+        "video_controls": true,
+        "image_position": "left",
+        "max_width": 1670,
+        "column_gap": 70,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_horizontal": 50,
+        "feature_spacing": 0,
+        "main_heading_size": 40,
+        "feature_title_size": 24,
+        "text_size": 18,
+        "background_color": "#fcf9f4",
+        "heading_color": "#252220",
+        "text_color": "#252220",
+        "button_background_color": "#546659",
+        "button_text_color": "#ffffff",
+        "button_hover_background": "#ffffff",
+        "button_hover_text_color": "#546659",
+        "button_text_size": 18,
+        "button_padding_vertical": 6,
+        "button_padding_horizontal": 30,
+        "button_margin_top": 30,
+        "button_border_radius": 20,
+        "image_border_radius": 18,
+        "image_max_height": 600,
+        "card_background": "#ffffff",
+        "card_gap": 30,
+        "card_border_radius": 12,
+        "card_shadow": "0 4px 12px rgba(0,0,0,0.1)",
+        "card_image_height": 200,
+        "card_padding": 24,
+        "card_title_size": 20,
+        "card_text_size": 16,
+        "card_button_background": "#546659",
+        "card_button_text_color": "#ffffff",
+        "card_button_hover_background": "#ffffff",
+        "card_button_hover_text_color": "#546659",
+        "card_button_text_size": 14,
+        "card_button_padding_vertical": 10,
+        "card_button_padding_horizontal": 20,
+        "card_button_border_radius": 6
+      }
+    },
+    "customize_section_QUMXm4": {
+      "type": "customize-section",
+      "name": "Customize Section",
+      "settings": {
+        "background_image": "shopify://shop_images/Frame-7434.webp",
+        "section_title": "Visit Our Vancouver, WA Showroom",
+        "section_description": "There’s no substitute for stepping into a sauna and feeling the warmth for yourself. If you’re local, come experience the craftsmanship firsthand!!",
+        "phone_number": "(360) 360-6968",
+        "email_address": "info@nwimmersion.com",
+        "button_text": "Schedule A Visit",
+        "button_link": "",
+        "accent_color": "#546659",
+        "section_padding_top": 130,
+        "section_padding_bottom": 0
+      }
+    },
+    "faq_section_gHayjc": {
+      "type": "faq-section",
+      "blocks": {
+        "faq_item_AdwWGL": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How much does a custom sauna cost?",
+            "answer": "Custom saunas vary based on size, features, and upgrades. The Silver Star starts at $39,990, with options like mosaic tile, WiFi controls, and showers available to personalize your build."
+          }
+        },
+        "faq_item_YzkWpT": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I see a sauna before ordering?",
+            "answer": "Yes. We welcome visitors to our Vancouver, WA showroom to step inside a finished Silver Star, see the craftsmanship up close, and talk through options in person."
+          }
+        },
+        "faq_item_z3TVrA": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Is it cheaper to build a sauna or buy one?",
+            "answer": "It depends on what you value. A DIY sauna kit can sometimes save on labor, but a handcrafted sauna like the Silver Star is built for decades of use with materials and finishes that last. Many customers find the long-term investment pays off in durability and experience."
+          }
+        },
+        "faq_item_QBEcBL": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do saunas cost a lot of electricity?",
+            "answer": "Not as much as you'd think. A typical electric heater runs for short sessions and is designed for efficiency. Wood-burning heaters are also available if you prefer a more traditional option."
+          }
+        },
+        "faq_item_qUbHCw": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What is the average lifespan of a sauna?",
+            "answer": "A well-built sauna can last 20–30 years or more. With the Silver Star's cedar construction and careful finishing, many customers pass theirs down as part of the home."
+          }
+        },
+        "faq_item_Nmz6qM": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do you help with delivery and installation?",
+            "answer": "Yes. For local customers, we help coordinate delivery, electrical hookup, and site preparation with trusted subcontractors so the setup is smooth and straightforward."
+          }
+        },
+        "faq_item_yECy3i": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How long is the wait for a new sauna build?",
+            "answer": "We're currently booking into mid 2026. Each sauna is handcrafted, so we schedule builds carefully to make sure every project gets the time and attention it deserves."
+          }
+        },
+        "faq_item_7qXYFf": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do saunas need plumbing?",
+            "answer": "No plumbing is required for a sauna itself. However, you can add upgrades like a cold tub outlet or a shower on the porch if you'd like water features nearby."
+          }
+        },
+        "faq_item_K6jQhT": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How do I order a pre-built sauna from you?",
+            "answer": "Ordering your sauna is quick and easy! Just click Reserve Now or reach out to us via phone: 360-360-6968 or email: info@nwimmersion.com and we will schedule a discovery consultation to walk through all details. Once that is all set up then we will send your contract to reserve your build spot with 25% nonrefundable deposit."
+          }
+        }
+      },
+      "block_order": [
+        "faq_item_AdwWGL",
+        "faq_item_YzkWpT",
+        "faq_item_z3TVrA",
+        "faq_item_QBEcBL",
+        "faq_item_qUbHCw",
+        "faq_item_Nmz6qM",
+        "faq_item_yECy3i",
+        "faq_item_7qXYFf",
+        "faq_item_K6jQhT"
+      ],
+      "name": "FAQ Section",
+      "settings": {
+        "main_heading": "Frequently Asked Questions (FAQs)",
+        "single_open": true,
+        "max_width": 1670,
+        "padding_top": 130,
+        "padding_bottom": 0,
+        "padding_horizontal": 50,
+        "columns_gap": 20,
+        "items_gap": 20,
+        "heading_margin_bottom": 40,
+        "heading_size": 36,
+        "heading_weight": 700,
+        "question_font_size": 18,
+        "question_font_weight": 700,
+        "answer_font_size": 18,
+        "background_color": "#fcf9f4",
+        "heading_color": "#222222",
+        "text_color": "#252220",
+        "question_background_color": "#fbefdb",
+        "question_text_color": "#252220",
+        "answer_background_color": "#fbefdb",
+        "answer_text_color": "#252220",
+        "item_border_color": "#e5e5e5",
+        "icon_background_color": "#546659",
+        "icon_text_color": "#ffffff",
+        "item_border_radius": 8,
+        "question_padding_vertical": 16,
+        "question_padding_horizontal": 20
+      }
+    },
+    "showroom_section_copy_4MEmPh": {
+      "type": "showroom-section-copy",
+      "name": "Showroom Section",
+      "settings": {
+        "heading": "Come Visit Our Showroom in Vancouver, WA",
+        "thursday_friday_saturday": "Thurs – Sat: 10 AM – 6 PM",
+        "sunday_hours": "Sun: 11 AM- 5 PM",
+        "monday_wednesday": "Mon-Wed: By Appointment – call/text: 360-360-6968 to schedule",
+        "address": "5305 NE 121st Ave, Ste 216<br>Vancouver, WA 98682",
+        "background_image": "shopify://shop_images/Frame-7545.webp",
+        "background_color": "#252220",
+        "overlay_opacity": 20,
+        "border_radius": 22,
+        "heading_font": "sans-serif",
+        "heading_size": 40,
+        "heading_weight": 700,
+        "heading_line_height": 50,
+        "heading_color": "#ffffff",
+        "body_font": "\"Roboto\", sans-serif",
+        "text_size": 18,
+        "text_weight": 400,
+        "text_line_height": 29,
+        "text_color": "#ffffff",
+        "section_margin_top": 0,
+        "section_margin_right": 0,
+        "section_margin_bottom": 100,
+        "section_margin_left": 0,
+        "section_padding_top": 130,
+        "section_padding_right": 50,
+        "section_padding_bottom": 0,
+        "section_padding_left": 50,
+        "content_width": 70,
+        "content_margin_top": 0,
+        "content_margin_right": 0,
+        "content_margin_bottom": 50,
+        "content_margin_left": 0,
+        "content_padding_top": 0,
+        "content_padding_right": 0,
+        "content_padding_bottom": 0,
+        "content_padding_left": 0,
+        "text_indent": 30,
+        "text_margin": 17,
+        "address_margin_top": 60,
+        "mobile_heading_alignment": "center",
+        "mobile_text_alignment": "center"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "hero_banner_XEfMtT",
+    "loowit_way_cards_dbfCBV",
+    "a_pre_built_models_section_XBNR4c",
+    "a_partner_pre_build_section_88nJEH",
+    "lowitsasuana_sec2_Upg9KT",
+    "lowitsuana_sec6_dqBgA3",
+    "loowit_way_features_n4qrGR",
+    "customize_section_QUMXm4",
+    "faq_section_gHayjc",
+    "showroom_section_copy_4MEmPh"
+  ]
+}

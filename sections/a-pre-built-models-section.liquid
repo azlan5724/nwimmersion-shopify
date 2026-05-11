@@ -1,0 +1,525 @@
+<section class="models-section pre-built-models-section {{ section.settings.content_alignment }}">
+  <div class="pre-built-inner {{ section.settings.container_width }}">
+    {% if section.settings.show_heading %}
+      <h2>{{ section.settings.heading }}</h2>
+    {% endif %}
+
+    {% if section.settings.show_subheading and section.settings.subheading != blank %}
+      <h3 class="subheading">{{ section.settings.subheading }}</h3>
+    {% endif %}
+
+    {% if section.settings.show_description %}
+      <p class="section-description">{{ section.settings.description }}</p>
+    {% endif %}
+
+    {% if section.settings.show_image or section.settings.show_video %}
+      <div class="media-wrap">
+        {% if section.settings.show_image and section.settings.image != blank %}
+          <div class="media-image">
+            <img
+              src="{{ section.settings.image | image_url: width: 1600 }}"
+              alt="{{ section.settings.heading | escape }}"
+              width="1600"
+              height="900"
+            >
+          </div>
+        {% endif %}
+
+        {% if section.settings.show_video and section.settings.video_url != blank %}
+          <div class="media-video">
+            {% assign video_url = section.settings.video_url %}
+            {% if video_url contains 'youtube.com' or video_url contains 'youtu.be' %}
+              {% assign video_id = '' %}
+              {% if video_url contains 'youtu.be' %}
+                {% assign video_id = video_url | split: '/' | last %}
+              {% else %}
+                {% assign video_id = video_url | split: 'v=' | last | split: '&' | first %}
+              {% endif %}
+              <iframe
+                src="https://www.youtube.com/embed/{{ video_id }}"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+              ></iframe>
+            {% elsif video_url contains 'vimeo.com' %}
+              {% assign video_id = video_url | split: '/' | last %}
+              <iframe
+                src="https://player.vimeo.com/video/{{ video_id }}"
+                frameborder="0"
+                allow="autoplay; fullscreen; picture-in-picture"
+                allowfullscreen
+              ></iframe>
+            {% else %}
+              <video controls playsinline>
+                <source src="{{ video_url }}">
+              </video>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% if section.settings.show_button and section.settings.button_text != blank %}
+      <div class="section-cta">
+        <a
+          href="{{ section.settings.button_link }}"
+          class="custom-btn {{ section.settings.button_style_class }}"
+        >
+          {{ section.settings.button_text }}
+        </a>
+      </div>
+    {% endif %}
+
+    {% if section.settings.show_cards %}
+      <div class="models-grid">
+        {% for block in section.blocks %}
+          <div class="model-card">
+            {% if block.settings.card_image != blank %}
+              <img
+                src="{{ block.settings.card_image | image_url: width: 1600 }}"
+                alt="{{ block.settings.card_title | escape }}"
+                width="1600"
+                height="900"
+              />
+            {% endif %}
+            <div class="model-content">
+              {% if block.settings.card_title != blank %}
+                <h3>{{ block.settings.card_title }}</h3>
+              {% endif %}
+              {% if block.settings.card_subtitle != blank %}
+                <h4>{{ block.settings.card_subtitle }}</h4>
+              {% endif %}
+              {% if block.settings.card_description != blank %}
+                <p>{{ block.settings.card_description }}</p>
+              {% endif %}
+              {% if block.settings.show_button and block.settings.card_button_text != blank %}
+                <a href="{{ block.settings.card_button_link }}" class="card-link">
+                  {{ block.settings.card_button_text }}
+                </a>
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+  .pre-built-models-section {
+    background-color: {{ section.settings.bg_color }};
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    padding-left: 50px;
+    padding-right: 50px;
+  }
+
+  .pre-built-models-section.full-width {
+    width: 100%;
+  }
+
+  .pre-built-models-section.boxed {
+    max-width: 1180px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .pre-built-models-section.center {
+    text-align: center;
+  }
+
+  .pre-built-models-section.left {
+    text-align: left;
+  }
+
+  .pre-built-models-section.right {
+    text-align: right;
+  }
+
+  .pre-built-models-section h2 {
+    font-family: sans-serif;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 50px;
+    margin-bottom: 30px;
+  }
+
+  .pre-built-models-section .subheading {
+    font-family: sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 28px;
+    margin-bottom: 30px;
+  }
+
+  .pre-built-models-section .section-description {
+    font-family: var(--font-paragraph--family);
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 28px;
+    margin-bottom: 30px;
+  }
+
+  .pre-built-models-section .media-wrap {
+    display: grid;
+    gap: 30px;
+    margin-bottom: 30px;
+  }
+
+  .pre-built-models-section .media-image img,
+  .pre-built-models-section .media-video iframe,
+  .pre-built-models-section .media-video video {
+    width: 100%;
+    border-radius: 10px;
+  }
+
+  .pre-built-models-section .section-cta {
+    margin-bottom: 40px;
+  }
+
+  .pre-built-models-section .custom-btn {
+    width: fit-content;
+    background: #546659;
+    color: #ffffff;
+    border-radius: 50px;
+    text-decoration: none;
+    font-family: var(--button-font-family-primary);
+    font-weight: 700;
+    font-size: 18px;
+    transition: 0.3s ease;
+    display: inline-block;
+    border: 1px solid #546659;
+    line-height: 28px;
+    padding: 10px 30px;
+  }
+
+  .pre-built-models-section .custom-btn:hover {
+    background: #ffffff;
+    color: #546659;
+  }
+
+  .pre-built-models-section .models-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 50px;
+    margin-top: 40px;
+  }
+
+  .pre-built-models-section .model-card {
+    background: #fbefdb;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pre-built-models-section .model-card img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 15px 15px 0 0;
+  }
+
+  .pre-built-models-section .model-content {
+    padding: 30px 25px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pre-built-models-section .model-card h3 {
+    font-family: var(--font-h3--family);
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 15px;
+  }
+
+  .pre-built-models-section .model-card h4 {
+    font-family: var(--font-h4--family);
+    font-size: 18px;
+    font-weight: 400;
+    margin-bottom: 15px;
+  }
+
+  .pre-built-models-section .model-card p {
+    font-size: 18px;
+    line-height: 28px;
+  }
+
+  .pre-built-models-section .card-link {
+    font-family: var(--font-paragraph--family);
+    font-size: 16px;
+    color: #546659;
+    text-decoration: none;
+    font-weight: 400;
+    line-height: 26px;
+    align-self: flex-end;
+    transition: 0.3s;
+  }
+
+  .pre-built-models-section .card-link:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 1200px) {
+    .pre-built-models-section h2 {
+      font-size: calc(40px * 0.7);
+    }
+  }
+
+  @media (max-width: 992px) {
+    .pre-built-models-section .models-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .pre-built-models-section h2 {
+      font-size: calc(40px * 0.55);
+    }
+
+    .pre-built-models-section .section-description {
+      font-size: calc(18px * 0.9);
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Pre Built Models",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_heading",
+      "label": "Show heading",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "NW Immersion’s Signature Pre Built Outdoor Saunas"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_subheading",
+      "label": "Show subheading",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Optional subheading"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "Show description",
+      "default": true
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Each of our signature models is handcrafted right here in Vancouver, WA, and available as prebuilt units for nationwide delivery."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "Show image",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_video",
+      "label": "Show video",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "video_url",
+      "label": "Video URL (YouTube, Vimeo, or direct video)",
+      "default": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_button",
+      "label": "Show button",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Learn more"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "button_style_class",
+      "label": "Button style class",
+      "default": "custom-btn"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cards",
+      "label": "Show cards",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top (px)",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "default": 130
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom (px)",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "default": 0
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#fcf9f4"
+    },
+    {
+      "type": "select",
+      "id": "container_width",
+      "label": "Container width",
+      "default": "boxed",
+      "options": [
+        {
+          "value": "boxed",
+          "label": "Boxed"
+        },
+        {
+          "value": "full-width",
+          "label": "Full width"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "label": "Content alignment",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Model card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "card_image",
+          "label": "Card image"
+        },
+        {
+          "type": "text",
+          "id": "card_title",
+          "label": "Card title",
+          "default": "Silver Star Sauna"
+        },
+        {
+          "type": "text",
+          "id": "card_subtitle",
+          "label": "Card subtitle",
+          "default": "Classic Cedar Warmth - 8'X13'"
+        },
+        {
+          "type": "textarea",
+          "id": "card_description",
+          "label": "Card description",
+          "default": "Spacious, cedar-lined, and designed for timeless relaxation. A perfect balance of tradition and modern comfort."
+        },
+        {
+          "type": "checkbox",
+          "id": "show_button",
+          "label": "Show card button",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "card_button_text",
+          "label": "Card button text",
+          "default": "Feel the Warmth of Silver Star →"
+        },
+        {
+          "type": "url",
+          "id": "card_button_link",
+          "label": "Card button link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Pre Built Models",
+      "category": "Sections",
+      "blocks": [
+        {
+          "type": "card",
+          "settings": {
+            "card_title": "Silver Star Sauna",
+            "card_subtitle": "Classic Cedar Warmth - 8'X13'",
+            "card_description": "Spacious, cedar-lined, and designed for timeless relaxation. A perfect balance of tradition and modern comfort.",
+            "card_button_text": "Feel the Warmth of Silver Star →"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "card_title": "Cold Creek Sauna",
+            "card_subtitle": "Privacy And Performance - 8'X14'",
+            "card_description": "Featuring a private changing room and thoughtful details, the Cold Creek is crafted for both function and retreat.",
+            "card_button_text": "Retreat Into Cold Creek →"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "card_title": "Loowit Sauna",
+            "card_subtitle": "Compact And Versatile - 6.5'X7'",
+            "card_description": "A smaller footprint with maximum flexibility, including a sliding bench for stretching or yoga inside the sauna.",
+            "card_button_text": "Discover the Flexibility of Loowit →"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

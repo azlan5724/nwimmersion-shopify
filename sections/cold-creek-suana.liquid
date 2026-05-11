@@ -1,0 +1,312 @@
+{% style %}
+  .cold-creek-sauna-hero-{{ section.id }} * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .cold-creek-sauna-hero-{{ section.id }} {
+    position: relative;
+    width: 100%;
+    min-height: {{ section.settings.hero_height }}vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: {{ section.settings.text_color }};
+    padding: 20px;
+    overflow: hidden;
+    font-family: var(--font-paragraph--family);
+  }
+
+  .cold-creek-sauna-hero-{{ section.id }} .video-background {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .cold-creek-sauna-hero-{{ section.id }} .video-background video,
+  .cold-creek-sauna-hero-{{ section.id }} .video-background iframe {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border: 0;
+  }
+
+  .cold-creek-sauna-hero-{{ section.id }} .overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, {{ section.settings.overlay_opacity | divided_by: 100.0 }});
+    z-index: 1;
+  }
+
+  .cold-creek-sauna-hero-{{ section.id }} .hero-text {
+    position: relative;
+    z-index: 2;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 90px;
+    font-size:48px;
+    line-height: 1.6;
+    font-family: var(--font-h1--family);
+  }
+
+  .cold-creek-sauna-hero-{{ section.id }} .hero-text h1 {
+    font-size:48px;
+    margin-bottom: 40px;
+    line-height: 1.15;
+    font-family: var(--font-h1--family);
+  }
+
+  .cold-creek-sauna-hero-{{ section.id }} .hero-text p {
+    max-width: 1400px;
+    margin: 0 auto 50px;
+    font-size: 18px;
+    line-height: 1.5;
+    font-weight: 400;
+    font-family: var(--font-paragraph--family);
+  }
+
+  .cold-creek-sauna-hero-{{ section.id }} .tags {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px 30px;
+    font-size: 20px;
+  }
+
+  .cold-creek-sauna-hero-{{ section.id }} .tag {
+    white-space: nowrap;
+  }
+
+  .cold-creek-sauna-hero-{{ section.id }} .divider {
+    width: 1px;
+    height: 22px;
+    background: rgba(255, 255, 255, 0.55);
+  }
+
+  @media screen and (max-width: 989px) {
+    .cold-creek-sauna-hero-{{ section.id }} .hero-text {
+      padding: 32px 28px;
+    }
+
+    .cold-creek-sauna-hero-{{ section.id }} .hero-text h1 {
+      font-size: calc({{ section.settings.heading_size }}px * 0.72);
+      margin-bottom: 24px;
+    }
+
+    .cold-creek-sauna-hero-{{ section.id }} .hero-text p {
+      font-size: calc({{ section.settings.body_size }}px * 0.95);
+      margin-bottom: 32px;
+    }
+
+    .cold-creek-sauna-hero-{{ section.id }} .tags {
+      gap: 12px 18px;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .cold-creek-sauna-hero-{{ section.id }} {
+      min-height: {{ section.settings.mobile_hero_height }}vh;
+    }
+
+    .cold-creek-sauna-hero-{{ section.id }} .hero-text {
+      padding: 24px 18px;
+    }
+
+    .cold-creek-sauna-hero-{{ section.id }} .hero-text h1 {
+      font-size: calc({{ section.settings.heading_size }}px * 0.52);
+    }
+
+    .cold-creek-sauna-hero-{{ section.id }} .hero-text p {
+      font-size: calc({{ section.settings.body_size }}px * 0.9);
+    }
+
+    .cold-creek-sauna-hero-{{ section.id }} .divider {
+      display: none;
+    }
+
+    .cold-creek-sauna-hero-{{ section.id }} .tag {
+      white-space: normal;
+    }
+  }
+{% endstyle %}
+
+<div class="cold-creek-sauna-hero-{{ section.id }}">
+  <div class="video-background">
+    {% if section.settings.shopify_video != blank %}
+      {{
+        section.settings.shopify_video
+        | video_tag:
+          autoplay: true,
+          loop: true,
+          muted: true,
+          controls: false,
+          playsinline: true,
+          class: 'hero-video'
+      }}
+    {% elsif section.settings.video_url != blank %}
+      <video autoplay loop muted playsinline>
+        <source src="{{ section.settings.video_url }}" type="video/mp4">
+      </video>
+    {% endif %}
+  </div>
+
+  <div class="overlay"></div>
+
+  <div class="hero-text">
+    {% if section.settings.heading != blank %}
+      <h1>{{ section.settings.heading }}</h1>
+    {% endif %}
+
+    {% if section.settings.description != blank %}
+      <p>{{ section.settings.description }}</p>
+    {% endif %}
+
+    <div class="tags">
+      {% if section.settings.tag_1 != blank %}
+        <span class="tag">{{ section.settings.tag_1 }}</span>
+      {% endif %}
+
+      {% if section.settings.tag_1 != blank and section.settings.tag_2 != blank %}
+        <span class="divider"></span>
+      {% endif %}
+
+      {% if section.settings.tag_2 != blank %}
+        <span class="tag">{{ section.settings.tag_2 }}</span>
+      {% endif %}
+
+      {% if section.settings.tag_2 != blank and section.settings.tag_3 != blank %}
+        <span class="divider"></span>
+      {% endif %}
+
+      {% if section.settings.tag_3 != blank %}
+        <span class="tag">{{ section.settings.tag_3 }}</span>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Cold Creek Sauna Hero",
+  "settings": [
+    {
+      "type": "video",
+      "id": "shopify_video",
+      "label": "Shopify hosted video"
+    },
+    {
+      "type": "text",
+      "id": "video_url",
+      "label": "External MP4 URL",
+      "default": "https://cdn.shopify.com/videos/c/o/v/example.mp4",
+      "info": "Used only if no Shopify hosted video is selected."
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Cold Creek Sauna Vancouver WA Privacy And Wellness, Handcrafted"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "The Cold Creek is where comfort meets privacy. Built in Vancouver, WA, this model offers the same cedar warmth and handcrafted detail as our Silver Star, with the added benefit of a private changing room. Whether it’s tucked into your backyard or part of your retreat space, the Cold Creek brings heat, stillness, and renewal into your everyday life."
+    },
+    {
+      "type": "text",
+      "id": "tag_1",
+      "label": "Tag 1",
+      "default": "12+ Years Of Craftsmanship"
+    },
+    {
+      "type": "text",
+      "id": "tag_2",
+      "label": "Tag 2",
+      "default": "Continental US Shipping"
+    },
+    {
+      "type": "text",
+      "id": "tag_3",
+      "label": "Tag 3",
+      "default": "Same-Day Parts Shipping"
+    },
+    {
+      "type": "range",
+      "id": "hero_height",
+      "label": "Desktop hero height",
+      "min": 40,
+      "max": 100,
+      "step": 5,
+      "unit": "vh",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "mobile_hero_height",
+      "label": "Mobile hero height",
+      "min": 40,
+      "max": 100,
+      "step": 5,
+      "unit": "vh",
+      "default": 70
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size",
+      "min": 24,
+      "max": 72,
+      "step": 2,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "body_size",
+      "label": "Body text size",
+      "min": 12,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "tag_size",
+      "label": "Tag text size",
+      "min": 12,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay opacity",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "default": 20
+    }
+  ],
+  "presets": [
+    {
+      "name": "Cold Creek Sauna Hero"
+    }
+  ]
+}
+{% endschema %}

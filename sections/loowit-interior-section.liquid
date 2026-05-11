@@ -1,0 +1,780 @@
+<!-- Loowit Interior Features Section -->
+<div class="loowit-interior-wrapper" style="background-color: {{ section.settings.background_color }};">
+  <section class="loowit-interior-section" 
+           style="
+             padding-top: {{ section.settings.padding_top }}px;
+             padding-bottom: {{ section.settings.padding_bottom }}px;
+           ">
+  
+  <!-- Main Content Container -->
+  <div class="interior-container">
+    
+    <!-- Main Heading -->
+    {% if section.settings.main_heading != blank %}
+      <h2 class="main-heading">{{ section.settings.main_heading }}</h2>
+    {% endif %}
+
+    <!-- Main Description -->
+    {% if section.settings.main_description != blank %}
+      <p class="main-description">{{ section.settings.main_description }}</p>
+    {% endif %}
+
+    <!-- Secondary Heading -->
+    {% if section.settings.secondary_heading != blank %}
+      <h3 class="secondary-heading">{{ section.settings.secondary_heading }}</h3>
+    {% endif %}
+
+    <!-- Secondary Description -->
+    {% if section.settings.secondary_description != blank %}
+      <p class="secondary-description">{{ section.settings.secondary_description }}</p>
+    {% endif %}
+
+    <!-- Two Column Layout -->
+    <div class="interior-layout{% if section.settings.layout_direction == 'video_left' %} layout-reversed{% endif %}">
+      
+      {% if section.settings.layout_direction == 'video_left' %}
+        <!-- Video Column First -->
+        <div class="video-column">
+          <div class="interior-media">
+            {% if section.settings.media_type == 'video' and section.settings.video_file != blank %}
+              {{
+                section.settings.video_file
+                | video_tag:
+                controls: false,
+                muted: true,
+                preload: 'metadata',
+                class: 'interior-video'
+              }}
+            {% elsif section.settings.media_type == 'image' and section.settings.media_image != blank %}
+              <img
+                src="{{ section.settings.media_image | img_url }}"
+                alt="{{ section.settings.main_heading | escape }}"
+                loading="lazy"
+                class="interior-image"
+              >
+            {% else %}
+              <!-- Placeholder for Theme Editor -->
+              <div class="placeholder-media">
+                <svg width="100%" height="400" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="400" height="300" fill="#f5f5f5"/>
+                  {% if section.settings.media_type == 'video' %}
+                    <circle cx="200" cy="150" r="30" fill="#999"/>
+                    <polygon points="190,135 190,165 215,150" fill="white"/>
+                    <text x="200" y="200" text-anchor="middle" fill="#999">Video Placeholder</text>
+                  {% else %}
+                    <rect x="150" y="125" width="100" height="50" rx="5" fill="#999"/>
+                    <circle cx="170" cy="140" r="8" fill="white"/>
+                    <polygon points="195,155 185,165 195,175" fill="white"/>
+                    <text x="200" y="200" text-anchor="middle" fill="#999">Image Placeholder</text>
+                  {% endif %}
+                </svg>
+              </div>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- Content Column Second -->
+        <div class="content-column">
+      {% else %}
+        <!-- Content Column First -->
+        <div class="content-column">
+      {% endif %}
+        
+        <!-- Features Container -->
+        <div class="key-features-container">
+          {% if section.settings.features_heading != blank %}
+            <h3 class="features-heading">{{ section.settings.features_heading }}</h3>
+          {% endif %}
+
+          <!-- Dynamic Feature Blocks -->
+          {% if section.blocks.size > 0 %}
+            <ul class="interior-features">
+              {% for block in section.blocks %}
+                <li class="feature-item" {{ block.shopify_attributes }}>
+                  <span class="feature-item-icon" style="background-color: {{ section.settings.icon_background_color }};">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor" class="size-6">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                    </svg>
+                  </span>
+                  <span class="feature-item-text">{{ block.settings.feature_text }}</span>
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </div>
+
+        <!-- Pricing Text -->
+        {% if section.settings.pricing_text != blank %}
+          <p class="pricing-text">{{ section.settings.pricing_text }}</p>
+        {% endif %}
+
+        <!-- Call to Action Button -->
+        {% if section.settings.button_text != blank and section.settings.button_url != blank %}
+          <a href="{{ section.settings.button_url }}" 
+             class="custom-btn medium">
+            {{ section.settings.button_text }}
+          </a>
+        {% endif %}
+        
+      </div>
+
+      {% if section.settings.layout_direction == 'content_left' %}
+        <!-- Video Column Second -->
+        <div class="video-column">
+          <div class="interior-media">
+            {% if section.settings.media_type == 'video' and section.settings.video_file != blank %}
+              {{
+                section.settings.video_file
+                | video_tag:
+                controls: false,
+                muted: true,
+                preload: 'metadata',
+                class: 'interior-video'
+              }}
+            {% elsif section.settings.media_type == 'image' and section.settings.media_image != blank %}
+              <img
+                src="{{ section.settings.media_image | img_url }}"
+                alt="{{ section.settings.main_heading | escape }}"
+                loading="lazy"
+                class="interior-image"
+              >
+            {% else %}
+              <!-- Placeholder for Theme Editor -->
+              <div class="placeholder-media">
+                <svg width="100%" height="400" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="400" height="300" fill="#f5f5f5"/>
+                  {% if section.settings.media_type == 'video' %}
+                    <circle cx="200" cy="150" r="30" fill="#999"/>
+                    <polygon points="190,135 190,165 215,150" fill="white"/>
+                    <text x="200" y="200" text-anchor="middle" fill="#999">Video Placeholder</text>
+                  {% else %}
+                    <rect x="150" y="125" width="100" height="50" rx="5" fill="#999"/>
+                    <circle cx="170" cy="140" r="8" fill="white"/>
+                    <polygon points="195,155 185,165 195,175" fill="white"/>
+                    <text x="200" y="200" text-anchor="middle" fill="#999">Image Placeholder</text>
+                  {% endif %}
+                </svg>
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      {% endif %}
+      
+    </div>
+  </div>
+</section>
+</div>
+
+<style>
+  /* Import Google Fonts */
+  @import url('https://fonts.googleapis.com/css2?family=Quando&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+  /* Outer Wrapper */
+  .loowit-interior-wrapper {
+    width: 100%;
+  }
+
+  /* Section Styles */
+  .loowit-interior-section {
+    font-family: var(--font-paragraph--family);
+    color: {{ section.settings.text_color | default: 'rgb(37, 34, 32)' }};
+    width: 100%;
+  }
+
+  .interior-container {
+    width: 100%;
+    max-width: 1670px;
+    margin: 0 auto;
+    padding-left: {{ section.settings.padding_horizontal | default: 50 }}px;
+    padding-right: {{ section.settings.padding_horizontal | default: 50 }}px;
+  }
+  .main-heading {
+    font-family: sans-serif;
+    font-size: {{ section.settings.main_heading_size | default: 40 }}px;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 30px;
+    color: {{ section.settings.heading_color | default: 'rgb(37, 34, 32)' }};
+  }
+
+  .main-description,
+  .secondary-description,
+  .pricing-text {
+    font-family: var(--font-paragraph--family);
+    font-size: {{ section.settings.text_size | default: 18 }}px;
+    font-weight: 400;
+    line-height: 1.56;
+    margin-bottom: 30px;
+    color: {{ section.settings.text_color | default: 'rgb(37, 34, 32)' }};
+  }
+
+  .secondary-heading,
+  .features-heading {
+    font-family: var(--font-h2--family);
+    font-size: {{ section.settings.subheading_size | default: 24 }}px;
+    font-weight: 700;
+    line-height: 1.17;
+    margin-bottom: 20px;
+    color: {{ section.settings.heading_color | default: 'rgb(37, 34, 32)' }};
+  }
+
+  /* Layout */
+  .interior-layout {
+    display: flex;
+    gap: {{ section.settings.column_gap | default: 70 }}px;
+    margin-top: 50px;
+  }
+
+  .interior-layout > div {
+    flex: 1 1 50%;
+  }
+
+  .interior-layout p {
+    margin-bottom: 45px;
+  }
+
+  .key-features-container {
+    padding-left: 30px;
+  }
+
+  /* Features List */
+  .interior-features {
+    list-style: none;
+    margin-bottom: 30px;
+    padding: 0;
+  }
+
+  .feature-item {
+    margin-bottom: 18px;
+    border-bottom: 1px solid {{ section.settings.divider_color | default: '#F6E8D1' }};
+    padding-bottom: 12px;
+    font-size: {{ section.settings.text_size | default: 18 }}px;
+    font-family: var(--font-paragraph--family);
+    font-weight: 400;
+    line-height: 1.56;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    color: {{ section.settings.text_color | default: 'rgb(37, 34, 32)' }};
+  }
+
+  .feature-item-icon {
+    background: {{ section.settings.icon_background_color | default: '#5c6f63' }};
+    color: white;
+    min-width: 24px;
+    max-width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .feature-item-icon svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  /* Button Styles */
+  .custom-btn {
+    display: inline-block;
+    padding: {{ section.settings.button_padding_vertical }}px {{ section.settings.button_padding_horizontal }}px;
+    text-decoration: none;
+    font-weight: {{ section.settings.button_font_weight }};
+    font-size: {{ section.settings.button_font_size }}px;
+    font-family: {{ section.settings.button_font_family }};
+    transition: all 0.3s ease;
+    border: {{ section.settings.button_border_width }}px solid {{ section.settings.button_border_color }};
+    cursor: pointer;
+    background-color: {{ section.settings.button_background_color }};
+    color: {{ section.settings.button_text_color }};
+    border-radius: {{ section.settings.button_border_radius }}px;
+  }
+
+  .custom-btn:hover {
+    background-color: {{ section.settings.button_hover_background }} !important;
+    color: {{ section.settings.button_hover_text_color }} !important;
+    border-color: {{ section.settings.button_hover_border_color }} !important;
+    transform: translateY(-1px);
+  }
+
+  /* Media Styles */
+  .interior-media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: {{ section.settings.video_border_radius | default: 10 }}px;
+  }
+
+  .interior-video,
+  .interior-image {
+    width: 100%;
+    height: 100%;
+    border-radius: {{ section.settings.video_border_radius | default: 18 }}px;
+    object-fit: cover;
+  }
+
+  .placeholder-media svg {
+    border-radius: {{ section.settings.video_border_radius | default: 18 }}px;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 992px) {
+    .interior-layout {
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .key-features-container {
+      padding-left: 0;
+    }
+
+    .loowit-interior-section {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    .main-heading {
+      font-size: {{ section.settings.main_heading_size | default: 40 | divided_by: 1.2 | round }}px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .interior-media {
+      height: 100%;
+      max-height: {{ section.settings.video_max_height | default: 770 }}px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .main-heading {
+      font-size: {{ section.settings.main_heading_size | default: 40 | divided_by: 1.4 | round }}px;
+    }
+
+    .main-description,
+    .secondary-description,
+    .pricing-text {
+      font-size: {{ section.settings.text_size | default: 18 | minus: 2 }}px;
+    }
+
+    .interior-layout {
+      gap: 30px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Loowit Interior Features",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Main Content"
+    },
+    {
+      "type": "text",
+      "id": "main_heading",
+      "label": "Main Heading",
+      "default": "Inside The Loowit: Space That Adapts To You"
+    },
+    {
+      "type": "textarea",
+      "id": "main_description",
+      "label": "Main Description",
+      "default": "Step inside the Loowit and you'll notice how well it balances comfort with efficiency. Two cedar benches stretch nearly the full length, yet the interior feels open thanks to a sliding lower bench that creates room for stretching or yoga. Every board is cedar, treated naturally, with no glues or toxins, only clean, breathable wood for a healthier sanctuary."
+    },
+    {
+      "type": "text",
+      "id": "secondary_heading",
+      "label": "Secondary Heading",
+      "default": "A Sanctuary In Every Detail"
+    },
+    {
+      "type": "textarea",
+      "id": "secondary_description",
+      "label": "Secondary Description",
+      "default": "From the warm LED glow to the scent of locally sourced cedar, the Loowit model is designed to calm you the moment you close the door. Full insulation in the walls, ceiling, and floor keeps heat steady, while drainable cedar decking adds durability and easy care."
+    },
+    {
+      "type": "header",
+      "content": "Features Section"
+    },
+    {
+      "type": "text",
+      "id": "features_heading",
+      "label": "Features Heading",
+      "default": "Key Interior Features"
+    },
+    {
+      "type": "header",
+      "content": "Call to Action"
+    },
+    {
+      "type": "textarea",
+      "id": "pricing_text",
+      "label": "Pricing Text",
+      "default": "Starting at $24,990 — now accepting HSA/FSA payments for savings of 30–40%."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "See The Loowit Interior At Our Showroom"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button URL"
+    },
+    {
+      "type": "header",
+      "content": "Media Content"
+    },
+    {
+      "type": "select",
+      "id": "media_type",
+      "label": "Media Type",
+      "options": [
+        {
+          "value": "video",
+          "label": "Video"
+        },
+        {
+          "value": "image",
+          "label": "Image"
+        }
+      ],
+      "default": "video"
+    },
+    {
+      "type": "video",
+      "id": "video_file",
+      "label": "Upload Video",
+      "info": "Upload your video file directly"
+    },
+    {
+      "type": "image_picker",
+      "id": "media_image",
+      "label": "Upload Image",
+      "info": "Upload an image file"
+    },
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "select",
+      "id": "layout_direction",
+      "label": "Layout Direction",
+      "options": [
+        {
+          "value": "content_left",
+          "label": "Content Left, Video Right"
+        },
+        {
+          "value": "video_left",
+          "label": "Video Left, Content Right"
+        }
+      ],
+      "default": "content_left"
+    },
+    {
+      "type": "range",
+      "id": "column_gap",
+      "label": "Column Gap (px)",
+      "min": 30,
+      "max": 120,
+      "step": 5,
+      "default": 70
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top Padding (px)",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "default": 130
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom Padding (px)",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_horizontal",
+      "label": "Horizontal Padding (px)",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "default": 50
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "main_heading_size",
+      "label": "Main Heading Size (px)",
+      "min": 24,
+      "max": 60,
+      "step": 2,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "subheading_size",
+      "label": "Subheading Size (px)",
+      "min": 18,
+      "max": 36,
+      "step": 1,
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "text_size",
+      "label": "Text Size (px)",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "default": 18
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#FCF9F4"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#252220"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#252220"
+    },
+    {
+      "type": "color",
+      "id": "icon_background_color",
+      "label": "Icon Background Color",
+      "default": "#5c6f63"
+    },
+    {
+      "type": "color",
+      "id": "divider_color",
+      "label": "Feature Divider Color",
+      "default": "#F6E8D1"
+    },
+    {
+      "type": "header",
+      "content": "Button Styling"
+    },
+    {
+      "type": "color",
+      "id": "button_background_color",
+      "label": "Button Background",
+      "default": "#5C6F61"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_background",
+      "label": "Button Hover Background",
+      "default": "#4a5a52"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_text_color",
+      "label": "Button Hover Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "button_font_size",
+      "min": 10,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "label": "Button Font Size",
+      "default": 14
+    },
+    {
+      "type": "select",
+      "id": "button_font_weight",
+      "label": "Button Font Weight",
+      "options": [
+        {"value": "400", "label": "Normal"},
+        {"value": "500", "label": "Medium"},
+        {"value": "600", "label": "Semi-bold"},
+        {"value": "700", "label": "Bold"}
+      ],
+      "default": "700"
+    },
+    {
+      "type": "text",
+      "id": "button_font_family",
+      "label": "Button Font Family",
+      "default": "Roboto, sans-serif"
+    },
+    {
+      "type": "range",
+      "id": "button_padding_vertical",
+      "min": 10,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "label": "Button Vertical Padding",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "button_padding_horizontal",
+      "min": 20,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "Button Horizontal Padding",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Button Border Radius",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "button_border_width",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "unit": "px",
+      "label": "Button Border Width",
+      "default": 0
+    },
+    {
+      "type": "color",
+      "id": "button_border_color",
+      "label": "Button Border Color",
+      "default": "#5C6F61"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_border_color",
+      "label": "Button Hover Border Color",
+      "default": "#4a5a52"
+    },
+    {
+      "type": "header",
+      "content": "Media Styling"
+    },
+    {
+      "type": "range",
+      "id": "video_border_radius",
+      "label": "Media Border Radius (px)",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "video_max_height",
+      "label": "Media Max Height (px)",
+      "min": 400,
+      "max": 1000,
+      "step": 10,
+      "default": 770
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "feature_text",
+          "label": "Feature Text",
+          "default": "Add your feature description here"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Loowit Interior Features",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "feature_text": "Two 6'2\" clear western red cedar benches, seating up to six"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "feature_text": "Sliding bottom bench for stretching or yoga practice"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "feature_text": "Subtle warm LED lighting inside"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "feature_text": "HUUM heater, electric or wood-burning"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "feature_text": "Interior and front finished in clear western red cedar"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "feature_text": "All natural Livos oil finish, no toxins or adhesives"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "feature_text": "Full insulation for efficient heat retention"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,906 @@
+<section class="main-hero-section" style="background-color: {{ section.settings.background_color }}; padding-left: {{ section.settings.padding_left }}px; padding-right: {{ section.settings.padding_right }}px; padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
+
+  <div class="feature-hero" style="
+    background-image:url({{ section.settings.hero_image | image_url: width: 2000 }});
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  ">
+
+    <div class="feature-overlay" style="background: rgba(0,0,0,{{ section.settings.overlay_opacity }});"></div>
+
+    <div class="feature-container">
+
+      <!-- Left Content -->
+      <div class="feature-left">
+        <h2>{{ section.settings.heading }}</h2>
+        <p>{{ section.settings.description }}</p>
+
+        {% if section.settings.show_description_button %}
+          <a href="{{ section.settings.description_button_link }}"
+             class="feature-description-btn"
+             style="
+               --btn-bg: {{ section.settings.description_button_background_color }};
+               --btn-text: {{ section.settings.description_button_text_color }};
+               --btn-hover-bg: {{ section.settings.description_button_hover_background_color }};
+               --btn-hover-text: {{ section.settings.description_button_hover_text_color }};
+               --btn-hover-border: {{ section.settings.description_button_hover_border_color }};
+               --btn-font-size: {{ section.settings.description_button_text_size }}px;
+               --btn-vertical: {{ section.settings.description_button_padding_vertical }}px;
+               --btn-horizontal: {{ section.settings.description_button_padding_horizontal }}px;
+               --btn-margin-top: {{ section.settings.description_button_margin_top }}px;
+               --btn-border-radius: {{ section.settings.description_button_border_radius }}px;
+             ">
+            {{ section.settings.description_button_label }}
+          </a>
+        {% endif %}
+      </div>
+
+      <!-- Right Cards -->
+      <div class="feature-right">
+
+       {% for block in section.blocks %}
+  <div class="feature-card" 
+       style="background: {{ block.settings.card_background_color }};"
+       {{ block.shopify_attributes }}>
+
+    <h3 style="
+      font-size: {{ block.settings.heading_size }}px;
+      color: {{ block.settings.heading_color }};
+      font-weight: {{ block.settings.heading_weight }};
+    ">{{ block.settings.card_heading }}</h3>
+    <p style="
+      font-size: {{ block.settings.text_size }}px;
+      color: {{ block.settings.text_color }};
+      font-weight: {{ block.settings.text_weight }};
+    ">{{ block.settings.card_text }}</p>
+
+    {% if block.settings.show_button %}
+<a href="{{ block.settings.button_link }}"
+class="feature-card-btn"
+style="
+--btn-bg: {{ block.settings.button_background_color }};
+--btn-text: {{ block.settings.button_text_color }};
+--btn-hover-bg: {{ block.settings.button_hover_background_color }};
+--btn-hover-text: {{ block.settings.button_hover_text_color }};
+--btn-hover-border: {{ block.settings.button_hover_border_color }};
+">
+{{ block.settings.button_label }}
+</a>
+
+    {% endif %}
+
+  </div>
+{% endfor %}
+
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+
+/* ============================================
+   DESKTOP STYLES (1440px and above)
+   ============================================ */
+
+.feature-hero{
+  position:relative;
+  background-size:cover;
+  background-position:center;
+  border-radius:24px;
+  {% comment %} margin:120px auto; {% endcomment %}
+  overflow:hidden;
+  max-width:1720px;
+  margin:0px auto;
+}
+
+.feature-overlay{
+  position:absolute;
+  inset:0;
+  backdrop-filter: blur(0px);
+}
+
+.feature-container{
+  position:relative;
+  display:flex;
+  flex-direction: {{ section.settings.container_flex_direction }};
+  justify-content:space-between;
+  align-items:stretch;
+  gap:50px;
+  {% comment %} margin:0 auto; {% endcomment %}
+  {% comment %} max-width:1600px; {% endcomment %}
+  padding: 0px 44px;
+  z-index:2;
+  {% comment %} min-height:500px; {% endcomment %}
+}
+
+.feature-left{
+  flex:0 1 62%;
+  color:#fff;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding-right:40px;
+}
+
+.feature-left h2{
+  {% comment %} font-size: 40px; {% endcomment %}
+  font-weight: 700;
+  margin-bottom:30px;
+  line-height:1.2;
+  letter-spacing:-1px;
+}
+
+.feature-left p{
+  font-size:20px;
+  line-height:1.7;
+  color:rgba(255,255,255,0.95);
+  font-weight:400;
+}
+
+.feature-right{
+  flex:0 1 55%;
+  display:flex;
+  flex-direction: {{ section.settings.cards_flex_direction }};
+  gap:32px;
+  justify-content:center;
+}
+
+.feature-card{
+  padding:32px 40px;
+  border-radius:24px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.2);
+  transition:all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+  border:1px solid rgba(255,255,255,0.1);
+}
+
+.feature-card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 30px 80px rgba(0,0,0,0.25);
+}
+
+.feature-card h3{
+  margin-bottom:16px;
+  {% comment %} font-size:26px; {% endcomment %}
+  font-weight:700;
+  color:#1a1a1a;
+  letter-spacing:-0.5px;
+}
+
+.feature-card p{
+  {% comment %} font-size:18px; {% endcomment %}
+  line-height:1.7;
+  color:#555;
+  margin-bottom:8px;
+  font-weight:400;
+}
+
+.feature-description-btn,
+.feature-card-btn {
+  display:inline-block;
+  width: auto;
+  max-width: fit-content;
+  white-space: nowrap;
+  padding: var(--btn-vertical, 14px) var(--btn-horizontal, 32px);
+  background-color:var(--btn-bg);
+  color:var(--btn-text);
+  text-decoration:none;
+  border-radius: var(--btn-border-radius, 25px);
+  border:2px solid transparent;
+  font-weight:700;
+  margin-top: var(--btn-margin-top, 20px);
+  transition:all 0.3s cubic-bezier(0.23, 1, 0.320, 1);
+  cursor:pointer;
+  font-size: var(--btn-font-size, 15px);
+  letter-spacing:0.3px;
+}
+
+.feature-description-btn:hover,
+.feature-card-btn:hover {
+  background-color:var(--btn-hover-bg);
+  color:var(--btn-hover-text);
+  border-color:var(--btn-hover-border);
+  transform:translateY(-2px);
+  box-shadow:0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* ============================================
+   LARGE TABLET - 1440px to 1024px
+   ============================================ */
+@media(max-width:1440px){
+  .feature-hero{
+    {% comment %} margin:100px 40px;
+      {% endcomment %}
+  }
+
+  .feature-container{
+    padding: 0px 60px;
+    gap:60px;
+  }
+
+  .feature-left h2{
+    font-size:48px;
+  }
+
+  .feature-card{
+    padding:28px 36px;
+  }
+
+  .feature-card h3{
+    font-size:24px;
+  }
+}
+
+/* ============================================
+   TABLET - 1024px to 768px
+   ============================================ */
+@media(max-width:1024px){
+  .feature-hero{
+    {% comment %} margin:90px 30px; {% endcomment %}
+    border-radius:20px;
+  }
+
+  .feature-container{
+    flex-direction:column;
+    gap:50px;
+    padding: 0px 50px;
+  }
+
+  .feature-left{
+    flex:1;
+    padding-right:0;
+    justify-content:flex-start;
+  }
+
+  .feature-left h2{
+    font-size:40px;
+    margin-bottom:25px;
+  }
+
+  .feature-left p{
+    font-size:17px;
+  }
+
+  .feature-right{
+    flex:1;
+    width:100%;
+    gap:28px;
+    display:block;
+  }
+
+  .feature-card{
+    padding:26px 32px;
+    border-radius:20px;
+    margin-bottom:20px;
+  }
+
+  .feature-card h3{
+    font-size:22px;
+    margin-bottom:14px;
+  }
+
+  .feature-card p{
+    font-size:15px;
+  }
+
+  .hero-section-btn{
+    padding:12px 28px;
+    font-size:14px;
+  }
+}
+
+/* ============================================
+   MEDIUM TABLET - 768px to 576px
+   ============================================ */
+@media(max-width:768px){
+  .feature-hero{
+    {% comment %} margin:70px 20px; {% endcomment %}
+    border-radius:18px;
+  }
+
+  .feature-container{
+    padding: 0px 40px;   
+    gap:40px;
+  }
+
+  .feature-left{
+    text-align:center;
+  }
+
+  .feature-left h2{
+    font-size:36px;
+    margin-bottom:20px;
+  }
+
+  .feature-left p{
+    font-size:15px;
+    text-align:center;
+  }
+
+  .feature-right{
+    gap:24px;
+  }
+
+  .feature-card{
+    padding:24px 28px;
+  }
+
+  .feature-card h3{
+    font-size:20px;
+  }
+
+  .feature-card p{
+    font-size:14px;
+  }
+
+  .hero-section-btn{
+    padding:11px 25px;
+    font-size:13px;
+  }
+}
+
+/* ============================================
+   MOBILE - 576px to 480px
+   ============================================ */
+@media(max-width:576px){
+  .feature-hero{
+    {% comment %} margin:50px 12px; {% endcomment %}
+    padding-top:60px !important;
+    padding-bottom:60px !important;
+    border-radius:16px;
+  }
+
+  .feature-container{
+    flex-direction:column;
+    padding:50px 25px;
+    gap:35px;
+  }
+
+  .feature-left{
+    text-align:center;
+    justify-content:center;
+  }
+
+  .feature-left h2{
+    font-size:28px;
+    margin-bottom:16px;
+    line-height:1.3;
+  }
+
+  .feature-left p{
+    font-size:13px;
+    line-height:1.6;
+  }
+
+  .feature-right{
+    width:100%;
+    gap:20px;
+  }
+
+  .feature-card{
+    padding:20px 22px;
+    border-radius:16px;
+  }
+
+  .feature-card h3{
+    font-size:18px;
+    margin-bottom:11px;
+  }
+
+  .feature-card p{
+    font-size:13px;
+    line-height:1.6;
+    margin-bottom:12px;
+  }
+
+  .hero-section-btn{
+    padding:10px 22px;
+    font-size:12px;
+    margin-top:12px;
+  }
+}
+
+/* ============================================
+   SMALL MOBILE - 480px to 375px
+   ============================================ */
+@media(max-width:480px){
+  
+  .main-hero-section{
+     padding-left: 0px !important;
+    padding-right: 0px !important;
+    padding-top:0px !important;
+    padding-bottom:0px !important;
+
+  }
+  
+  
+  .feature-hero{
+    {% comment %} margin:40px 8px; {% endcomment %}
+    {% comment %} padding-top:50px !important; {% endcomment %}
+    {% comment %} padding-bottom:50px !important; {% endcomment %}
+    border-radius:14px;
+  }
+
+  .feature-container{
+    padding: 0px 18px;
+    gap:28px;
+  }
+
+  .feature-left h2{
+    font-size:24px;
+    margin-bottom:14px;
+  }
+
+  .feature-left p{
+    font-size:12px;
+  }
+
+  .feature-right{
+    gap:16px;
+  }
+
+  .feature-card{
+    padding:18px 20px;
+    border-radius:14px;
+  }
+
+  .feature-card h3{
+    font-size:16px;
+    margin-bottom:10px;
+  }
+
+  .feature-card p{
+    font-size:12px;
+    margin-bottom:10px;
+  }
+
+  .hero-section-btn{
+    padding:9px 18px;
+    font-size:11px;
+    margin-top:10px;
+  }
+
+  .feature-description-btn,
+.feature-card-btn{
+      position:absolute;
+      top:90%;
+      left:30%;
+}
+}
+
+/* ============================================
+   EXTRA SMALL MOBILE - Below 375px
+   ============================================ */
+@media(max-width:375px){
+  .feature-hero{
+    margin:30px 6px;
+    padding-top:45px !important;
+    padding-bottom:45px !important;
+    border-radius:12px;
+  }
+
+  .feature-container{
+    padding:35px 14px;
+    gap:24px;
+  }
+
+  .feature-left h2{
+    font-size:22px;
+    margin-bottom:12px;
+  }
+
+  .feature-left p{
+    font-size:11px;
+    line-height:1.5;
+  }
+
+  .feature-right{
+    gap:14px;
+  }
+
+  .feature-card{
+    padding:16px 16px;
+    border-radius:12px;
+  }
+
+  .feature-card h3{
+    font-size:15px;
+    margin-bottom:8px;
+  }
+
+  .feature-card p{
+    font-size:11px;
+    margin-bottom:8px;
+  }
+
+  .hero-section-btn{
+    padding:8px 16px;
+    font-size:10px;
+    margin-top:8px;
+  }
+}
+
+</style>
+
+{% schema %}
+{
+  "name": "Feature Hero Section",
+  "settings": [
+
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Section Background Color",
+      "default": "#0B1A1F"
+    },
+
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Background Image"
+    },
+
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay Opacity",
+      "min": 0,
+      "max": 0.8,
+      "step": 0.1,
+      "default": 0.4
+    },
+
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Loowit Sauna Exterior: Strong Lines, Lasting Strength"
+    },
+
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Built with the Pacific Northwest climate in mind..."
+    },
+
+    {
+      "type": "header",
+      "content": "Description Button"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description_button",
+      "label": "Show Button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "description_button_label",
+      "label": "Button Label",
+      "default": "Learn More"
+    },
+    {
+      "type": "url",
+      "id": "description_button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "color",
+      "id": "description_button_background_color",
+      "label": "Button Background Color",
+      "default": "#546659"
+    },
+    {
+      "type": "color",
+      "id": "description_button_text_color",
+      "label": "Button Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "description_button_hover_background_color",
+      "label": "Button Hover Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "description_button_hover_text_color",
+      "label": "Button Hover Text Color",
+      "default": "#546659"
+    },
+    {
+      "type": "range",
+      "id": "description_button_text_size",
+      "label": "Button Text Size (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "description_button_padding_vertical",
+      "label": "Button Vertical Padding (px)",
+      "min": 5,
+      "max": 20,
+      "step": 1,
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "description_button_padding_horizontal",
+      "label": "Button Horizontal Padding (px)",
+      "min": 15,
+      "max": 50,
+      "step": 1,
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "description_button_margin_top",
+      "label": "Button Top Margin (px)",
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "description_button_border_radius",
+      "label": "Button Border Radius",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "default": 25
+    },
+
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top (px)",
+      "min": 0,
+      "max": 400,
+      "step": 5,
+      "default": 140
+    },
+
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom (px)",
+      "min": 0,
+      "max": 400,
+      "step": 5,
+      "default": 140
+    },
+
+    {
+      "type": "range",
+      "id": "padding_left",
+      "label": "Padding Left (px)",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "default": 50
+    },
+
+    {
+      "type": "range",
+      "id": "padding_right",
+      "label": "Padding Right (px)",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "default": 50
+    },
+    {
+      "type": "select",
+      "id": "container_flex_direction",
+      "label": "Container flex direction",
+      "default": "row",
+      "options": [
+        { "value": "row", "label": "Row" },
+        { "value": "column", "label": "Column" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "cards_flex_direction",
+      "label": "Cards flex direction",
+      "default": "column",
+      "options": [
+        { "value": "row", "label": "Row" },
+        { "value": "column", "label": "Column" }
+      ]
+    }
+
+  ],
+
+  "blocks": [
+
+   {
+"type": "card",
+"name": "Feature Card",
+"settings": [
+
+{
+"type": "text",
+"id": "card_heading",
+"label": "Card Heading",
+"default": "Durability Meets Design"
+},
+
+{
+"type": "textarea",
+"id": "card_text",
+"label": "Card Description",
+"default": "A standing seam metal roof and pressure-treated foundation give the Loowit its backbone."
+},
+
+{
+"type": "color",
+"id": "card_background_color",
+"label": "Card Background Color",
+"default": "#e7dcc8"
+},
+
+{
+"type": "header",
+"content": "Heading Style"
+},
+
+{
+"type": "range",
+"id": "heading_size",
+"label": "Heading Font Size",
+"min": 16,
+"max": 40,
+"step": 1,
+"default": 26
+},
+
+{
+"type": "color",
+"id": "heading_color",
+"label": "Heading Color",
+"default": "#1a1a1a"
+},
+
+{
+"type": "range",
+"id": "heading_weight",
+"label": "Heading Font Weight",
+"min": 300,
+"max": 900,
+"step": 100,
+"default": 700
+},
+
+{
+"type": "header",
+"content": "Text Style"
+},
+
+{
+"type": "range",
+"id": "text_size",
+"label": "Text Font Size",
+"min": 12,
+"max": 24,
+"step": 1,
+"default": 18
+},
+
+{
+"type": "color",
+"id": "text_color",
+"label": "Text Color",
+"default": "#555555"
+},
+
+{
+"type": "range",
+"id": "text_weight",
+"label": "Text Font Weight",
+"min": 300,
+"max": 900,
+"step": 100,
+"default": 400
+},
+
+{
+"type": "checkbox",
+"id": "show_button",
+"label": "Enable Button",
+"default": true
+},
+
+{
+"type": "text",
+"id": "button_label",
+"label": "Button Label",
+"default": "View The Exterior In Person"
+},
+
+{
+"type": "url",
+"id": "button_link",
+"label": "Button Link"
+},
+
+{
+"type": "header",
+"content": "Button Style"
+},
+
+{
+"type": "color",
+"id": "button_background_color",
+"label": "Button Background Color",
+"default": "#4A5A4A"
+},
+
+{
+"type": "color",
+"id": "button_text_color",
+"label": "Button Text Color",
+"default": "#ffffff"
+},
+
+{
+"type": "color",
+"id": "button_border_color",
+"label": "Button Border Color",
+"default": "#4A5A4A"
+},
+
+{
+"type": "color",
+"id": "button_hover_background_color",
+"label": "Button Hover Background Color",
+"default": "#ffffff"
+},
+
+{
+"type": "color",
+"id": "button_hover_text_color",
+"label": "Button Hover Text Color",
+"default": "#4A5A4A"
+},
+
+{
+"type": "color",
+"id": "button_hover_border_color",
+"label": "Button Hover Border Color",
+"default": "#4A5A4A"
+}
+
+]
+}
+
+
+  ],
+
+  "presets": [
+    {
+      "name": "Feature Hero Section",
+      "blocks": [
+        {
+          "type": "card"
+        },
+        {
+          "type": "card"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

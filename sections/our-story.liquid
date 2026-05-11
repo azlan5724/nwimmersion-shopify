@@ -1,0 +1,387 @@
+<section class="story-section">
+
+  {% if section.settings.bg_image %}
+    <div class="story-bg">
+      <img src="{{ section.settings.bg_image | image_url: width: 2000 }}" alt="">
+    </div>
+  {% endif %}
+
+  <div class="story-overlay"></div>
+
+  <div class="story-container">
+
+    <div class="story-content">
+
+      <span class="story-label">
+        {{ section.settings.label }}
+      </span>
+
+      <h2 class="story-heading">
+        {{ section.settings.heading }}
+      </h2>
+
+      <p class="story-text">
+        {{ section.settings.text }}
+      </p>
+
+      {% if section.settings.button_text != blank %}
+        <a href="{{ section.settings.button_link }}" class="story-btn">
+          {{ section.settings.button_text }}
+        </a>
+      {% endif %}
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<style>
+
+.story-section{
+position:relative;
+width:100%;
+height: {{ section.settings.section_height }}px;
+overflow:hidden;
+}
+
+.story-bg{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+}
+
+.story-bg img{
+width:100%;
+height:100%;
+{% comment %} object-fit:cover; {% endcomment %}
+}
+
+.story-overlay{
+position:absolute;
+top:0;
+left:0;
+{% comment %} width:55%; {% endcomment %}
+height:100%;
+background: linear-gradient(
+90deg,
+{{ section.settings.overlay_color }} {{ section.settings.overlay_opacity }}%,
+transparent
+);
+z-index:1;
+}
+
+.story-container{
+position:relative;
+z-index:2;
+max-width: {{ section.settings.container_width }}px;
+margin:0 auto;
+height:100%;
+display:flex;
+align-items:center;
+padding:0 40px;
+}
+
+.story-content{
+max-width:520px;
+color: {{ section.settings.text_color }};
+}
+
+.story-label{
+display:block;
+font-size: {{ section.settings.label_size }}px;
+margin-bottom:20px;
+opacity:0.8;
+}
+
+.story-heading{
+font-size: {{ section.settings.heading_size }}px;
+font-weight:700;
+line-height:1.2;
+margin-bottom:24px;
+}
+
+.story-text{
+font-size: {{ section.settings.text_size }}px;
+line-height:1.6;
+margin-bottom:30px;
+}
+
+.story-btn{
+display:inline-block;
+padding: {{ section.settings.btn_padding_y }}px {{ section.settings.btn_padding_x }}px;
+background: {{ section.settings.btn_bg }};
+color: {{ section.settings.btn_text }};
+border-radius: {{ section.settings.btn_radius }}px;
+text-decoration:none;
+font-weight:600;
+border: {{ section.settings.btn_border }}px solid {{ section.settings.btn_border_color }};
+transition:0.3s;
+}
+
+.story-btn:hover{
+background: {{ section.settings.btn_hover_bg }};
+color: {{ section.settings.btn_hover_text }};
+border-color: {{ section.settings.btn_hover_border }};
+}
+
+/* Responsive */
+
+
+@media(max-width:1440px){
+      
+      .story-bg img{
+           object-fit:cover;
+      }
+}
+
+@media(max-width:990px){
+
+.story-section{
+height:auto;
+}
+
+.story-overlay{
+width:100%;
+background: linear-gradient(
+180deg,
+{{ section.settings.overlay_color }},
+transparent
+);
+}
+
+.story-container{
+padding:80px 25px;
+}
+
+}
+
+</style>
+
+
+{% schema %}
+{
+"name": "Story Hero Section",
+"settings": [
+
+{
+"type": "image_picker",
+"id": "bg_image",
+"label": "Background Image"
+},
+
+{
+"type": "text",
+"id": "label",
+"label": "Small Label",
+"default": "Our Story"
+},
+
+{
+"type": "textarea",
+"id": "heading",
+"label": "Heading",
+"default": "Born in the Rain, Built for the Reign"
+},
+
+{
+"type": "textarea",
+"id": "text",
+"label": "Paragraph"
+},
+
+{
+"type": "text",
+"id": "button_text",
+"label": "Button Text",
+"default": "Meet The Founders"
+},
+
+{
+"type": "url",
+"id": "button_link",
+"label": "Button Link"
+},
+
+{
+"type": "range",
+"id": "section_height",
+"label": "Section Height",
+"min": 400,
+"max": 900,
+"step": 10,
+"default": 650
+},
+
+{
+"type": "range",
+"id": "container_width",
+"label": "Container Width",
+"min": 900,
+"max": 1800,
+"step": 10,
+"default": 1400
+},
+
+{
+"type": "header",
+"content": "Typography"
+},
+
+{
+"type": "range",
+"id": "label_size",
+"label": "Label Font Size",
+"min": 12,
+"max": 30,
+"step": 1,
+"default": 16
+},
+
+{
+"type": "range",
+"id": "heading_size",
+"label": "Heading Font Size",
+"min": 30,
+"max": 80,
+"step": 1,
+"default": 56
+},
+
+{
+"type": "range",
+"id": "text_size",
+"label": "Text Font Size",
+"min": 14,
+"max": 24,
+"step": 1,
+"default": 16
+},
+
+{
+"type": "header",
+"content": "Colors"
+},
+
+{
+"type": "color",
+"id": "text_color",
+"label": "Text Color",
+"default": "#ffffff"
+},
+
+{
+"type": "color",
+"id": "overlay_color",
+"label": "Overlay Color",
+"default": "#000000"
+},
+
+{
+"type": "range",
+"id": "overlay_opacity",
+"label": "Overlay Strength",
+"min": 10,
+"max": 80,
+"step": 5,
+"default": 55
+},
+
+{
+"type": "header",
+"content": "Button"
+},
+
+{
+"type": "range",
+"id": "btn_padding_x",
+"label": "Button Padding X",
+"min": 10,
+"max": 40,
+"step": 1,
+"default": 24
+},
+
+{
+"type": "range",
+"id": "btn_padding_y",
+"label": "Button Padding Y",
+"min": 6,
+"max": 20,
+"step": 1,
+"default": 12
+},
+
+{
+"type": "range",
+"id": "btn_radius",
+"label": "Button Border Radius",
+"min": 0,
+"max": 50,
+"step": 1,
+"default": 6
+},
+
+{
+"type": "range",
+"id": "btn_border",
+"label": "Button Border Width",
+"min": 0,
+"max": 5,
+"step": 1,
+"default": 0
+},
+
+{
+"type": "color",
+"id": "btn_bg",
+"label": "Button Background",
+"default": "#5f6f64"
+},
+
+{
+"type": "color",
+"id": "btn_text",
+"label": "Button Text Color",
+"default": "#ffffff"
+},
+
+{
+"type": "color",
+"id": "btn_border_color",
+"label": "Button Border Color",
+"default": "#5f6f64"
+},
+
+{
+"type": "color",
+"id": "btn_hover_bg",
+"label": "Button Hover Background",
+"default": "#4f5f52"
+},
+
+{
+"type": "color",
+"id": "btn_hover_text",
+"label": "Button Hover Text",
+"default": "#ffffff"
+},
+
+{
+"type": "color",
+"id": "btn_hover_border",
+"label": "Button Hover Border",
+"default": "#4f5f52"
+}
+
+],
+"presets":[
+{
+"name":"Story Hero Section"
+}
+]
+}
+{% endschema %}

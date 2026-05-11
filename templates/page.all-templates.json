@@ -1,0 +1,782 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "content_direction": "column",
+        "gap": 32,
+        "color_scheme": "",
+        "padding-block-start": 40,
+        "padding-block-end": 80
+      }
+    },
+    "bespoke_section_WyWDtY": {
+      "type": "bespoke-section",
+      "blocks": {
+        "feature_card_TB6pfg": {
+          "type": "feature_card",
+          "settings": {
+            "card_title": "",
+            "card_background": "#fbefdb",
+            "feature_1": "Rock mosaic tile under and behind heater (+$1,500)",
+            "feature_2": "Shower on the porch (+$750)",
+            "feature_3": "HUUM WiFi control panel (+$500)",
+            "feature_4": "",
+            "feature_5": ""
+          }
+        },
+        "feature_card_Rqx3Bt": {
+          "type": "feature_card",
+          "settings": {
+            "card_title": "",
+            "card_background": "#fbefdb",
+            "feature_1": "120 outlet for cold tub on porch (+$300)",
+            "feature_2": "Bench face upgrade (+$300)",
+            "feature_3": "Custom exterior paint color (+$500)",
+            "feature_4": "",
+            "feature_5": ""
+          }
+        }
+      },
+      "block_order": [
+        "feature_card_TB6pfg",
+        "feature_card_Rqx3Bt"
+      ],
+      "name": "Bespoke Upgrades",
+      "settings": {
+        "main_heading": "Bespoke Upgrades",
+        "description_1": "Little touches make a big difference. Add the details that fit your routine and turn the sauna into your own retreat.",
+        "sub_heading": "Make Your Silver Star Truly Yours",
+        "description_2": "Your sauna can be way more than a space to sit and sweat. It can be a retreat tailored to your lifestyle. Choose from upgrades that add comfort, function, and a touch of luxury:",
+        "button_text": "Customize My Sauna",
+        "button_url": "",
+        "button_alignment": "flex-end",
+        "button_bg_color": "#546659",
+        "button_text_color": "#ffffff",
+        "button_hover_bg": "#ffffff",
+        "button_hover_text": "#546659",
+        "main_heading_size": 40,
+        "heading_color": "#ffffff",
+        "subheading_size": 24,
+        "subheading_color": "#ffffff",
+        "text_size": 18,
+        "text_color": "#ffffff",
+        "button_text_size": 18,
+        "card_heading_color": "#252220",
+        "feature_text_color": "#252220",
+        "feature_border_color": "#f6e8d1",
+        "icon_bg_color": "#5c6f63",
+        "icon_color": "#ffffff",
+        "card_border_radius": 20,
+        "feature_gap": 30,
+        "content_bottom_margin": 30,
+        "padding_top": 130,
+        "padding_bottom": 0,
+        "padding_horizontal": 50,
+        "card_padding_vertical": 75,
+        "card_padding_horizontal": 40,
+        "button_padding_vertical": 10,
+        "button_padding_horizontal": 30,
+        "mobile_padding_horizontal": 20,
+        "mobile_padding_vertical": 80,
+        "mobile_card_padding": 25,
+        "accent_color": "#546659"
+      }
+    },
+    "customize_section_BeLWYq": {
+      "type": "customize-section",
+      "name": "Customize Section",
+      "settings": {
+        "section_title": "Customize Your Silver Star Sauna",
+        "section_description": "Whether you already have a vision in mind or you're just beginning to explore, we're here to help shape the project. Contact us to discuss your ideas, request pricing, or plan a consultation.",
+        "phone_number": "(360) 360-6968",
+        "email_address": "info@nwimmersion.com",
+        "button_text": "Send Me My Silver Star Quote",
+        "button_link": "",
+        "accent_color": "#546659",
+        "section_padding_top": 130,
+        "section_padding_bottom": 0
+      }
+    },
+    "faq_section_rCjknb": {
+      "type": "faq-section",
+      "blocks": {
+        "faq_item_78UAqX": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How much does a custom sauna cost?",
+            "answer": "Custom saunas vary based on size, features, and upgrades. The Silver Star starts at $39,990, with options like mosaic tile, WiFi controls, and showers available to personalize your build."
+          }
+        },
+        "faq_item_9zybMz": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I see a sauna before ordering?",
+            "answer": "Yes. We welcome visitors to our Vancouver, WA showroom to step inside a finished Silver Star, see the craftsmanship up close, and talk through options in person."
+          }
+        },
+        "faq_item_K4TeAC": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Is it cheaper to build a sauna or buy one?",
+            "answer": "It depends on what you value. A DIY sauna kit can sometimes save on labor, but a handcrafted sauna like the Silver Star is built for decades of use with materials and finishes that last. Many customers find the long-term investment pays off in durability and experience."
+          }
+        },
+        "faq_item_iWGG4M": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do saunas cost a lot of electricity?",
+            "answer": "Not as much as you'd think. A typical electric heater runs for short sessions and is designed for efficiency. Wood-burning heaters are also available if you prefer a more traditional option."
+          }
+        },
+        "faq_item_yYBLkd": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What is the average lifespan of a sauna?",
+            "answer": "A well-built sauna can last 20–30 years or more. With the Silver Star's cedar construction and careful finishing, many customers pass theirs down as part of the home."
+          }
+        },
+        "faq_item_9UCR6B": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do you help with delivery and installation?",
+            "answer": "Yes. For local customers, we help coordinate delivery, electrical hookup, and site preparation with trusted subcontractors so the setup is smooth and straightforward."
+          }
+        },
+        "faq_item_gKfNMt": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How long is the wait for a new sauna build?",
+            "answer": "We're currently booking into mid 2026. Each sauna is handcrafted, so we schedule builds carefully to make sure every project gets the time and attention it deserves."
+          }
+        },
+        "faq_item_fQWmRR": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do saunas need plumbing?",
+            "answer": "No plumbing is required for a sauna itself. However, you can add upgrades like a cold tub outlet or a shower on the porch if you'd like water features nearby."
+          }
+        },
+        "faq_item_XarKMg": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How do I order a pre-built sauna from you?",
+            "answer": "Ordering your sauna is quick and easy! Just click Reserve Now or reach out to us via phone: 360-360-6968 or email: info@nwimmersion.com and we will schedule a discovery consultation to walk through all details. Once that is all set up then we will send your contract to reserve your build spot with 25% nonrefundable deposit."
+          }
+        }
+      },
+      "block_order": [
+        "faq_item_78UAqX",
+        "faq_item_9zybMz",
+        "faq_item_K4TeAC",
+        "faq_item_iWGG4M",
+        "faq_item_yYBLkd",
+        "faq_item_9UCR6B",
+        "faq_item_gKfNMt",
+        "faq_item_fQWmRR",
+        "faq_item_XarKMg"
+      ],
+      "name": "FAQ Section",
+      "settings": {
+        "main_heading": "Frequently Asked Questions (FAQs)",
+        "single_open": true,
+        "max_width": 1670,
+        "padding_top": 130,
+        "padding_bottom": 0,
+        "padding_horizontal": 50,
+        "columns_gap": 20,
+        "items_gap": 20,
+        "heading_margin_bottom": 40,
+        "heading_size": 36,
+        "heading_weight": 700,
+        "question_font_size": 18,
+        "question_font_weight": 700,
+        "answer_font_size": 18,
+        "background_color": "#FCF9F4",
+        "heading_color": "#222222",
+        "text_color": "#252220",
+        "question_background_color": "#fbefdb",
+        "question_text_color": "#252220",
+        "answer_background_color": "#fbefdb",
+        "answer_text_color": "#252220",
+        "item_border_color": "#e5e5e5",
+        "icon_background_color": "#546659",
+        "icon_text_color": "#ffffff",
+        "item_border_radius": 8,
+        "question_padding_vertical": 16,
+        "question_padding_horizontal": 20
+      }
+    },
+    "hero_banner_RiJyiE": {
+      "type": "hero-banner",
+      "blocks": {
+        "feature_RXhPdC": {
+          "type": "feature",
+          "settings": {
+            "feature_text": "12+ Years Of Craftsmanship"
+          }
+        },
+        "feature_whWyMm": {
+          "type": "feature",
+          "settings": {
+            "feature_text": "Continental US Shipping"
+          }
+        },
+        "feature_p6YPc8": {
+          "type": "feature",
+          "settings": {
+            "feature_text": "Same-Day Parts Shipping"
+          }
+        }
+      },
+      "block_order": [
+        "feature_RXhPdC",
+        "feature_whWyMm",
+        "feature_p6YPc8"
+      ],
+      "name": "Hero Banner",
+      "settings": {
+        "bg_color": "#f3f1ee",
+        "overlay_color": "#000000",
+        "overlay_opacity": 45,
+        "min_height": 380,
+        "padding_top": 100,
+        "padding_bottom": 150,
+        "text_alignment": "center",
+        "title": "Loowit Sauna Model Compact, Versatile, And Handcrafted",
+        "title_color": "#ffffff",
+        "title_font_size": 40,
+        "description": "Built by hand here in Vancouver, Washington, the Loowit sauna model takes a smaller footprint and transforms it into a sanctuary that feels bigger than it looks. With cedar walls, a sliding bench for stretching or yoga, and toxin-free finishes, it's proof that compact design doesn't mean compromise.",
+        "text_color": "#ffffff",
+        "text_font_size": 18,
+        "feature_color": "#ffffff",
+        "feature_font_size": 20,
+        "divider_color": "rgba(255, 255, 255, 0.55)",
+        "show_button": true,
+        "button_text": "Shop Now",
+        "button_url": "",
+        "button_style": "filled",
+        "button_alignment": "center",
+        "button_bg_color": "#ffffff",
+        "button_text_color": "#000000",
+        "button_border_color": "#ffffff",
+        "button_hover_bg_color": "#f0f0f0",
+        "button_hover_text_color": "#000000",
+        "button_font_size": 16,
+        "button_padding_horizontal": 32,
+        "button_padding_vertical": 16,
+        "button_border_radius": 4
+      }
+    },
+    "hero_section_KQaD9p": {
+      "type": "hero-section",
+      "blocks": {
+        "feature_card_9BtjiE": {
+          "type": "feature_card",
+          "settings": {
+            "card_heading": "Durability Meets Design",
+            "card_description": "A standing seam metal roof and pressure-treated foundation give the Loowit its backbone. Foam insulation beneath the sauna, combined with rockwool insulation in the walls and ceiling, keeps the interior warm and efficient.",
+            "card_button_text": "Learn More",
+            "card_button_url": ""
+          }
+        },
+        "feature_card_AzPHxG": {
+          "type": "feature_card",
+          "settings": {
+            "card_heading": "Signature Exterior Features",
+            "card_description": "A wide front window and glass door invite natural light while keeping the structure private and stylish. Exterior LED lighting makes nighttime sessions inviting, while the Behr Carbon Black paint provides a clean, modern finish.",
+            "card_button_text": "View The Exterior In Person",
+            "card_button_url": "#"
+          }
+        }
+      },
+      "block_order": [
+        "feature_card_9BtjiE",
+        "feature_card_AzPHxG"
+      ],
+      "name": "Hero Section",
+      "settings": {
+        "hero_heading": "Loowit Sauna Exterior: Strong Lines, Lasting Strength",
+        "hero_description": "Built with the Pacific Northwest climate in mind, the Loowit's exterior is compact, resilient, and modern. With a sleek black finish, cedar deck, and metal roof, it's made to hold its character through rain, snow, and heat.",
+        "background_color": "#fef9f5",
+        "overlay_opacity": 45,
+        "text_color": "#ffffff",
+        "heading_font_size": 44,
+        "description_font_size": 18,
+        "card_background": "#e7dcc8",
+        "card_text_color": "#333333",
+        "card_heading_font_size": 24,
+        "card_text_font_size": 18,
+        "button_color": "#4A5A4A",
+        "button_hover_color": "#ffffff",
+        "button_hover_text_color": "#4A5A4A",
+        "button_font_size": 16,
+        "min_height": 500,
+        "border_radius": 20,
+        "section_padding_top": 140,
+        "section_padding_bottom": 140,
+        "padding_top": 100,
+        "padding_bottom": 100
+      }
+    },
+    "lowitsuana_sec6_FWrCWT": {
+      "type": "lowitsuana-sec6",
+      "blocks": {
+        "step_GXMM7j": {
+          "type": "step",
+          "settings": {
+            "step_number": "01",
+            "step_label": "STEP",
+            "title": "Choose Your Loowit Online",
+            "description": "Select the Loowit model and upgrades you'd like. Everything is ready to order online, so your sauna journey can start right away.",
+            "is_tall_card": false,
+            "button_text": "",
+            "button_link": ""
+          }
+        },
+        "step_pgLxK7": {
+          "type": "step",
+          "settings": {
+            "step_number": "02",
+            "step_label": "STEP",
+            "title": "Decide On Your Package Options",
+            "description": "Want a little extra help? We offer virtual and in-person consultations to walk through the options and ensure you're confident about your choice.",
+            "is_tall_card": false,
+            "button_text": "",
+            "button_link": ""
+          }
+        },
+        "step_zNKK6E": {
+          "type": "step",
+          "settings": {
+            "step_number": "03",
+            "step_label": "STEP",
+            "title": "Secure Your Build With A Deposit",
+            "description": "A 25% deposit locks in your place on our build calendar. From here, your sauna begins to move into production.",
+            "is_tall_card": false,
+            "button_text": "",
+            "button_link": ""
+          }
+        },
+        "step_9Fqpqk": {
+          "type": "step",
+          "settings": {
+            "step_number": "04",
+            "step_label": "STEP",
+            "title": "Watch Your Sauna Take Shape 50% Payment",
+            "description": "As we build, we'll keep you informed at every stage. Cedar is cut, details are added, and your Loowit begins to look more like the retreat you've imagined.",
+            "is_tall_card": false,
+            "button_text": "",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "step_GXMM7j",
+        "step_pgLxK7",
+        "step_zNKK6E",
+        "step_9Fqpqk"
+      ],
+      "name": "Journey Steps",
+      "settings": {
+        "section_bg_color": "#f3f1ee",
+        "container_width": 1670,
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "title": "Your Journey Into Heat And Stillness",
+        "description": "Bringing a sauna home shouldn't feel complicated. We walk with you through each step so you always know what comes next.",
+        "text_alignment": "center",
+        "title_color": "#252220",
+        "title_font_size": 40,
+        "title_margin_bottom": 18,
+        "description_color": "#2b1c14",
+        "description_font_size": 18,
+        "header_margin_bottom": 50,
+        "card_bg_color": "#efe5d1",
+        "card_border_radius": 12,
+        "grid_gap": 20,
+        "card_padding_vertical": 60,
+        "card_padding_horizontal": 40,
+        "tall_card_padding_top": 180,
+        "tall_card_padding_bottom": 80,
+        "step_number_color": "#546659",
+        "step_number_font_size": 60,
+        "step_label_color": "#546659",
+        "step_label_font_size": 13,
+        "step_title_color": "#252220",
+        "step_title_font_size": 19,
+        "step_title_margin_bottom": 12,
+        "step_desc_color": "#1f1f1f",
+        "step_desc_font_size": 18,
+        "step_desc_line_height": 1.4,
+        "logo_width": 100,
+        "button_bg_color": "#556659",
+        "button_text_color": "#ffffff",
+        "button_min_width": 220,
+        "button_height": 44,
+        "button_padding_horizontal": 32,
+        "button_font_size": 12,
+        "button_border_radius": 25,
+        "button_margin_top": 28
+      }
+    },
+    "loowit_interior_section_7FyhHN": {
+      "type": "loowit-interior-section",
+      "blocks": {
+        "feature_YpCycw": {
+          "type": "feature",
+          "settings": {
+            "feature_text": "Two 6'2\" clear western red cedar benches, seating up to six"
+          }
+        },
+        "feature_LcNDbD": {
+          "type": "feature",
+          "settings": {
+            "feature_text": "Sliding bottom bench for stretching or yoga practice"
+          }
+        },
+        "feature_DntMVi": {
+          "type": "feature",
+          "settings": {
+            "feature_text": "Subtle warm LED lighting inside"
+          }
+        },
+        "feature_XTPWBK": {
+          "type": "feature",
+          "settings": {
+            "feature_text": "HUUM heater, electric or wood-burning"
+          }
+        },
+        "feature_kYE6Nn": {
+          "type": "feature",
+          "settings": {
+            "feature_text": "Interior and front finished in clear western red cedar"
+          }
+        },
+        "feature_cKdKHU": {
+          "type": "feature",
+          "settings": {
+            "feature_text": "All natural Livos oil finish, no toxins or adhesives"
+          }
+        },
+        "feature_jxGgCC": {
+          "type": "feature",
+          "settings": {
+            "feature_text": "Full insulation for efficient heat retention"
+          }
+        }
+      },
+      "block_order": [
+        "feature_YpCycw",
+        "feature_LcNDbD",
+        "feature_DntMVi",
+        "feature_XTPWBK",
+        "feature_kYE6Nn",
+        "feature_cKdKHU",
+        "feature_jxGgCC"
+      ],
+      "name": "Loowit Interior Features",
+      "settings": {
+        "main_heading": "Inside The Loowit: Space That Adapts To You",
+        "main_description": "Step inside the Loowit and you'll notice how well it balances comfort with efficiency. Two cedar benches stretch nearly the full length, yet the interior feels open thanks to a sliding lower bench that creates room for stretching or yoga. Every board is cedar, treated naturally, with no glues or toxins, only clean, breathable wood for a healthier sanctuary.",
+        "secondary_heading": "A Sanctuary In Every Detail",
+        "secondary_description": "From the warm LED glow to the scent of locally sourced cedar, the Loowit model is designed to calm you the moment you close the door. Full insulation in the walls, ceiling, and floor keeps heat steady, while drainable cedar decking adds durability and easy care.",
+        "features_heading": "Key Interior Features",
+        "pricing_text": "Starting at $24,990 — now accepting HSA/FSA payments for savings of 30–40%.",
+        "button_text": "See The Loowit Interior At Our Showroom",
+        "button_url": "",
+        "layout_direction": "content_left",
+        "column_gap": 70,
+        "padding_top": 130,
+        "padding_bottom": 0,
+        "padding_horizontal": 50,
+        "main_heading_size": 40,
+        "subheading_size": 24,
+        "text_size": 18,
+        "background_color": "#FCF9F4",
+        "heading_color": "#252220",
+        "text_color": "#252220",
+        "icon_background_color": "#5c6f63",
+        "divider_color": "#F6E8D1",
+        "button_background_color": "#5C6F61",
+        "button_hover_background": "#4a5a52",
+        "button_text_color": "#ffffff",
+        "button_hover_text_color": "#ffffff",
+        "button_font_size": 14,
+        "button_font_weight": "700",
+        "button_font_family": "Roboto, sans-serif",
+        "button_padding_vertical": 12,
+        "button_padding_horizontal": 32,
+        "button_border_radius": 20,
+        "button_border_width": 0,
+        "button_border_color": "#5C6F61",
+        "button_hover_border_color": "#4a5a52",
+        "video_border_radius": 18,
+        "video_max_height": 770
+      }
+    },
+    "loowit_way_features_43F47w": {
+      "type": "loowit-way-features",
+      "blocks": {
+        "feature_qHdNPT": {
+          "type": "feature",
+          "settings": {
+            "feature_title": "Compact Footprint, Spacious Feel",
+            "feature_description": "The Loowit makes the most of its size. With benches that seat six and thoughtful design, it feels bigger inside than its footprint suggests."
+          }
+        },
+        "feature_yApabn": {
+          "type": "feature",
+          "settings": {
+            "feature_title": "Sliding Bench Versatility For Yoga & Stretching",
+            "feature_description": "The movable lower bench turns your sauna into a space for stretching or yoga, giving you more ways to use your retreat."
+          }
+        },
+        "feature_DBhNyC": {
+          "type": "feature",
+          "settings": {
+            "feature_title": "Crafted From Local Cedar",
+            "feature_description": "Clear western red cedar, sourced locally, provides the durability, warmth, and scent that define the sauna experience."
+          }
+        },
+        "feature_bQqLDL": {
+          "type": "feature",
+          "settings": {
+            "feature_title": "Toxin-Free Wellness Sanctuary",
+            "feature_description": "Every finish is natural, free of adhesives and synthetics, so you can breathe deeply knowing your space is clean and safe."
+          }
+        },
+        "feature_tt3rBw": {
+          "type": "feature",
+          "settings": {
+            "feature_title": "Accessible Price Point, Built To Last",
+            "feature_description": "Starting under $25,000, the Loowit offers lasting craftsmanship and wellness at a price point that makes owning a handcrafted sauna possible for more families."
+          }
+        }
+      },
+      "block_order": [
+        "feature_qHdNPT",
+        "feature_yApabn",
+        "feature_DBhNyC",
+        "feature_bQqLDL",
+        "feature_tt3rBw"
+      ],
+      "name": "Loowit Way Features",
+      "settings": {
+        "main_heading": "The Loowit Way: Crafted For Living Well",
+        "main_description": "Our Loowit sauna model is compact but spacious, simple but flexible, and affordable without compromise. For homeowners across the country, it's become a favorite model for daily wellness.",
+        "button_text": "See Who's Behind The Craft",
+        "button_url": "",
+        "image_alt_text": "Loowit Sauna",
+        "image_position": "right",
+        "max_width": 1670,
+        "column_gap": 70,
+        "padding_top": 130,
+        "padding_bottom": 0,
+        "padding_horizontal": 50,
+        "feature_spacing": 0,
+        "main_heading_size": 40,
+        "feature_title_size": 24,
+        "text_size": 18,
+        "background_color": "#FCF9F4",
+        "heading_color": "#252220",
+        "text_color": "#252220",
+        "button_background_color": "#546659",
+        "button_text_color": "#ffffff",
+        "button_hover_background": "#ffffff",
+        "button_hover_text_color": "#546659",
+        "button_text_size": 18,
+        "button_padding_vertical": 6,
+        "button_padding_horizontal": 30,
+        "button_margin_top": 0,
+        "button_border_radius": 20,
+        "image_border_radius": 18,
+        "image_max_height": 600
+      }
+    },
+    "warranty_showroom_TdnnQj": {
+      "type": "warranty-showroom",
+      "blocks": {
+        "column_6dNzHW": {
+          "type": "column",
+          "settings": {
+            "heading": "Warranty That Gives You Peace of Mind",
+            "text": "Every Loowit sauna includes a 12-month limited warranty covering structural components and workmanship. Handbuilt in the USA and licensed in Washington State, it's backed by local accountability and care.",
+            "button_text": "Learn About Our Warranty",
+            "button_link": "#warranty-details"
+          }
+        },
+        "column_QPmqww": {
+          "type": "column",
+          "settings": {
+            "heading": "Visit Our Vancouver WA Showroom",
+            "text": "Nothing compares to stepping inside a sauna before it's yours. Visit our Vancouver showroom to experience the Loowit firsthand, see the sliding bench in action, and feel the cedar that makes this model so unique.",
+            "button_text": "Email Us For Full Details",
+            "button_link": "mailto:info@loowitsauna.com"
+          }
+        }
+      },
+      "block_order": [
+        "column_6dNzHW",
+        "column_QPmqww"
+      ],
+      "name": "Warranty & Showroom",
+      "settings": {
+        "background_color": "#fcf9f4",
+        "max_width": 1670,
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "columns_gap": 50,
+        "heading_color": "#252220",
+        "heading_font_size": 40,
+        "heading_font_weight": "600",
+        "heading_font_family": "articulatcf-bold, sans-serif",
+        "heading_margin_bottom": 20,
+        "text_color": "#252220",
+        "text_font_size": 18,
+        "text_font_weight": "400",
+        "text_font_family": "Quando",
+        "text_margin_bottom": 28,
+        "button_background": "#5C6F61",
+        "button_hover_background": "#5B3023",
+        "button_text_color": "#ffffff",
+        "button_text_color_hover": "#ffffff",
+        "button_font_size": 18,
+        "button_font_weight": "700",
+        "button_font_family": "articulatcf-bold, sans-serif",
+        "button_padding_top": 12,
+        "button_padding_sides": 20,
+        "button_border_radius": 20,
+        "button_border_width": 0,
+        "button_border_color": "#5C6F61",
+        "button_border_color_hover": "#5B3023"
+      }
+    },
+    "warranty_showroom_bg_wF3DDi": {
+      "type": "warranty-showroom-bg",
+      "blocks": {
+        "column_4tLQhW": {
+          "type": "column",
+          "settings": {
+            "heading": "Warranty That Gives",
+            "description": "Your Bespoke  is built to last, and our 12-month limited warranty covers structural components and workmanship. For full details, we're always here to share exactly what's included.",
+            "button_text": "Learn About Our Warranty",
+            "button_link": "#warranty-details"
+          }
+        },
+        "column_zw9XFz": {
+          "type": "column",
+          "settings": {
+            "heading": "Visit Our Vancouver Showroom",
+            "description": "Before you commit, come and see what's possible. Step into a sauna, test the materials, and start imagining your own Bespoke retreat.",
+            "button_text": "Visit Today!",
+            "button_link": "#showroom-visit"
+          }
+        }
+      },
+      "block_order": [
+        "column_4tLQhW",
+        "column_zw9XFz"
+      ],
+      "name": "Warranty & Showroom",
+      "settings": {
+        "section_label": "Sauna Warranty and Showroom",
+        "background_color": "#f0f0f0",
+        "background_image_alt": "Background image",
+        "max_width": 1670,
+        "min_height": 400,
+        "border_radius": 15,
+        "font_family": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif",
+        "padding_top": 250,
+        "padding_bottom": 250,
+        "padding_left": 50,
+        "padding_right": 50,
+        "margin_top": 50,
+        "margin_bottom": 50,
+        "margin_left": 0,
+        "margin_right": 0,
+        "show_overlay": true,
+        "overlay_color": "#000000",
+        "overlay_opacity": 40,
+        "columns_gap": 0,
+        "column_padding": 32,
+        "heading_color": "#ffffff",
+        "heading_font_size": 32,
+        "heading_font_weight": "600",
+        "heading_line_height": 115,
+        "heading_margin_bottom": 18,
+        "text_color": "#ffffff",
+        "text_font_size": 18,
+        "text_font_weight": "500",
+        "text_line_height": 150,
+        "text_margin_bottom": 28,
+        "button_background": "#5B6D5B",
+        "button_hover_background": "#ffffff",
+        "button_text_color": "#ffffff",
+        "button_hover_text_color": "#5B6D5B",
+        "button_font_size": 16,
+        "button_font_weight": "700",
+        "button_padding_vertical": 12,
+        "button_padding_horizontal": 26,
+        "button_border_radius": 26,
+        "button_box_shadow": "0 2px 8px rgba(91,109,91,0.15)",
+        "button_hover_box_shadow": "0 2px 8px rgba(91,109,91,0.15)",
+        "mobile_max_width": 340,
+        "mobile_margin_vertical": 0,
+        "mobile_padding_vertical": 32,
+        "mobile_padding_horizontal": 16,
+        "mobile_border_radius": 20,
+        "mobile_box_shadow": "0 2px 16px rgba(0,0,0,0.18)",
+        "mobile_overlay_opacity": 35,
+        "mobile_column_spacing": 32
+      }
+    },
+    "lowitsasuana_sec2_rx8WPY": {
+      "type": "lowitsasuana-sec2",
+      "name": "Video With Text",
+      "settings": {
+        "heading": "The Loowit Saunas Are Selling Out Quick!",
+        "text": "Each project is handcrafted in limited numbers, so a 25% deposit secures your spot. Order your Loowit Sauna today!",
+        "upload_image": "shopify://shop_images/silver-star-suana_-hero-bg.webp",
+        "button_label": "Order Now",
+        "button_link": "",
+        "heading_size": 32,
+        "text_size": 18,
+        "heading_color": "#111111",
+        "text_color": "#333333",
+        "button_color": "#4A5A4A",
+        "button_text_color": "#ffffff",
+        "button_border_color": "transparent",
+        "button_border_hover": "#000000",
+        "button_hover": "#ffffff",
+        "button_hover_text": "#000000",
+        "padding_top": 120,
+        "padding_bottom": 120
+      }
+    }
+  },
+  "order": [
+    "main",
+    "bespoke_section_WyWDtY",
+    "customize_section_BeLWYq",
+    "faq_section_rCjknb",
+    "hero_banner_RiJyiE",
+    "hero_section_KQaD9p",
+    "lowitsuana_sec6_FWrCWT",
+    "loowit_interior_section_7FyhHN",
+    "loowit_way_features_43F47w",
+    "warranty_showroom_TdnnQj",
+    "warranty_showroom_bg_wF3DDi",
+    "lowitsasuana_sec2_rx8WPY"
+  ]
+}

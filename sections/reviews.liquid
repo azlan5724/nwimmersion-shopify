@@ -1,0 +1,442 @@
+{% comment %}
+  Reviews Slider Section
+  - Dynamic, fully customizable, and Theme Editor compatible
+  - All content, images, and styles are editable via settings and blocks
+  - Responsive and production-ready
+{% endcomment %}
+
+<section class="reviews-section" style="background: {{ section.settings.background_color }};">
+  <!-- Decorative Quote Background Image -->
+  {% if section.settings.bg_quote_image != blank %}
+    <img src="{{ section.settings.bg_quote_image | img_url: 'master' }}" alt="Quote Background" class="quote-bg-image" />
+  {% endif %}
+
+  <!-- Header -->
+  <div class="reviews-header">
+    <h2 class="reviews-title">{{ section.settings.heading }}</h2>
+    <p class="reviews-subtitle">{{ section.settings.subheading }}</p>
+    <!-- Navigation Arrows -->
+    <div class="slider-navigation">
+      <button class="nav-button prev-btn" type="button" id="prevBtn-{{ section.id }}">
+        <span>&#8249;</span>
+      </button>
+      <button class="nav-button next-btn" type="button" id="nextBtn-{{ section.id }}">
+        <span>&#8250;</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Slider Container -->
+  <div class="reviews-slider-container">
+    <div class="reviews-slider-wrapper" id="reviewsSlider-{{ section.id }}">
+      {% for block in section.blocks %}
+        <div class="review-card" {{ block.shopify_attributes }}>
+          <div class="quote-icon">
+            <img src="{{ 'Vector434.png' | asset_url }}" alt="Quote" width="60" height="60" />
+          </div>
+          <p class="review-text">{{ block.settings.review_text }}</p>
+          <div class="reviewer-info">
+            <div class="reviewer-avatar">
+              {% if block.settings.profile_image != blank %}
+                <img src="{{ block.settings.profile_image | img_url: '100x100' }}" alt="{{ block.settings.reviewer_name }}">
+              {% endif %}
+            </div>
+            <div class="reviewer-details">
+              <h4>{{ block.settings.reviewer_name }}</h4>
+              <p>{{ block.settings.reviewer_title }}</p>
+              <div class="rating">
+                {% for i in (1..block.settings.stars) %}
+                  <span class="star">★</span>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+  /* --- Reviews Section Styles (scoped) --- */
+  .reviews-section {
+    max-width: 1670px;
+    margin: 0 auto;
+    padding: {{ section.settings.section_padding | default: '80px 50px' }};
+    position: relative;
+  }
+  .reviews-header {
+    text-align: left;
+    margin-bottom: 50px;
+    position: relative;
+  }
+  .reviews-title {
+    font-family: var(--font-h1--family);
+    font-size: 40px;
+    font-weight: 700;
+    color: #252220;
+    margin-bottom: 20px;
+    line-height: 1.25;
+  }
+  .reviews-subtitle {
+    font-family: var(--font-paragraph--family);
+    font-size: 18px;
+    color: #666;
+    line-height: 1.56;
+    max-width: 600px;
+  }
+  .reviews-slider-container {
+    position: relative;
+    overflow: hidden;
+  }
+  .reviews-slider-wrapper {
+    display: flex;
+    transition: transform 0.4s ease-in-out;
+  }
+  .slider-navigation {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+  }
+  .nav-button {
+    width: 44px;
+    height: 44px;
+    background: #fff;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 20px;
+    color: #666;
+    box-shadow: 0 2px 8px rgba(44, 62, 80, 0.10), 0 1.5px 4px rgba(44, 62, 80, 0.08);
+  }
+  .nav-button:hover {
+    border-color: #5c6f63;
+    color: #5c6f63;
+    transform: translateY(-2px);
+  }
+  .nav-button.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+  .review-card {
+    flex: 0 0 calc(33.333% - 20px);
+    margin: 0 10px;
+    background: #F6E8D1;
+    border-radius: 12px;
+    padding: 40px 30px;
+    position: relative;
+    transition: transform 0.3s ease;
+    min-height: 400px;
+  }
+  .review-card:hover {
+    transform: translateY(-5px);
+  }
+  .quote-icon {
+    font-size: 60px;
+    color: #5c6f63;
+    line-height: 1;
+    margin-bottom: 25px;
+    font-family: serif;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+  }
+  .quote-icon img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+  }
+  .review-text {
+    font-family: var(--font-paragraph--family);
+    font-size: 16px;
+    line-height: 1.6;
+    color: #333;
+    margin-bottom: 30px;
+  }
+  .reviewer-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+  .reviewer-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .reviewer-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .reviewer-details h4 {
+    font-family: var(--font-h4--family);
+    font-size: 16px;
+    font-weight: 600;
+    color: #252220;
+    margin-bottom: 4px;
+  }
+  .reviewer-details p {
+    font-family: var(--font-paragraph--family);
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 8px;
+  }
+  .rating {
+    display: flex;
+    gap: 3px;
+  }
+  .rating .star {
+    color: #FFB800;
+    font-size: 16px;
+  }
+  .quote-bg-image {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    width: 180px;
+    height: auto;
+    opacity: 0.22;
+    filter: brightness(0.3);
+    z-index: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+  @media (max-width: 1200px) {
+    .reviews-section {
+      padding: 60px 40px;
+    }
+    .review-card {
+      flex: 0 0 calc(33.333% - 16px);
+      margin: 0 8px;
+    }
+  }
+  @media (max-width: 992px) {
+    .review-card {
+      flex: 0 0 calc(50% - 16px);
+    }
+    .reviews-title {
+      font-size: 34px;
+    }
+    .slider-navigation {
+      position: relative;
+      top: 0;
+      right: 0;
+      justify-content: center;
+      margin-top: 30px;
+    }
+  }
+  @media (max-width: 768px) {
+    .reviews-section {
+      padding: 40px 20px;
+    }
+    .review-card {
+      flex: 0 0 calc(100% - 16px);
+      margin: 0 8px;
+    }
+    .reviews-title {
+      font-size: 28px;
+    }
+    .reviews-subtitle {
+      font-size: 16px;
+    }
+    .quote-bg-image {
+      width: 100px;
+      top: 10px;
+      right: 10px;
+    }
+  }
+  @media (max-width: 576px) {
+    .review-card {
+      padding: 30px 20px;
+      min-height: 350px;
+    }
+    .quote-icon {
+      font-size: 50px;
+      margin-bottom: 20px;
+    }
+    .quote-icon img {
+      width: 50px;
+      height: 50px;
+    }
+    .review-text {
+      font-size: 15px;
+    }
+    .reviewer-info {
+      gap: 12px;
+    }
+    .reviewer-avatar {
+      width: 45px;
+      height: 45px;
+    }
+  }
+</style>
+
+<script>
+  // Reviews Slider Functionality (vanilla JS, works with dynamic blocks)
+  document.addEventListener('DOMContentLoaded', function() {
+    var slider = document.getElementById('reviewsSlider-{{ section.id }}');
+    var prevBtn = document.getElementById('prevBtn-{{ section.id }}');
+    var nextBtn = document.getElementById('nextBtn-{{ section.id }}');
+    var cards = slider ? slider.querySelectorAll('.review-card') : [];
+    var currentIndex = 0;
+
+    function getCardsToShow() {
+      var width = window.innerWidth;
+      if (width <= 768) return 1;
+      if (width <= 992) return 2;
+      return 3;
+    }
+
+    var cardsToShow = getCardsToShow();
+    var maxIndex = Math.max(0, cards.length - cardsToShow);
+
+    function updateSlider() {
+      var cardWidth = 100 / cardsToShow;
+      var translateX = -(currentIndex * cardWidth);
+      if (slider) slider.style.transform = 'translateX(' + translateX + '%)';
+    }
+
+    function updateButtons() {
+      if (!prevBtn || !nextBtn) return;
+      prevBtn.classList.toggle('disabled', currentIndex <= 0);
+      nextBtn.classList.toggle('disabled', currentIndex >= maxIndex);
+    }
+
+    function nextSlide() {
+      if (currentIndex < maxIndex) {
+        currentIndex++;
+        updateSlider();
+        updateButtons();
+      }
+    }
+
+    function prevSlide() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        updateSlider();
+        updateButtons();
+      }
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', prevSlide);
+    if (nextBtn) nextBtn.addEventListener('click', nextSlide);
+
+    window.addEventListener('resize', function() {
+      cardsToShow = getCardsToShow();
+      maxIndex = Math.max(0, cards.length - cardsToShow);
+      if (currentIndex > maxIndex) {
+        currentIndex = maxIndex;
+      }
+      updateSlider();
+      updateButtons();
+    });
+
+    // Initial setup
+    updateSlider();
+    updateButtons();
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Reviews Slider",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Stories From The Steam"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Our greatest pride comes from the people who use our saunas every day."
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_quote_image",
+      "label": "Background Quote Image"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#FFFCF6"
+    },
+    {
+      "type": "text",
+      "id": "section_padding",
+      "label": "Section Padding (CSS)",
+      "default": "80px 50px"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        // ...existing code...
+        {
+          "type": "textarea",
+          "id": "review_text",
+          "label": "Review Text"
+        },
+        {
+          "type": "image_picker",
+          "id": "profile_image",
+          "label": "Reviewer Profile Image"
+        },
+        {
+          "type": "text",
+          "id": "reviewer_name",
+          "label": "Reviewer Name"
+        },
+        {
+          "type": "text",
+          "id": "reviewer_title",
+          "label": "Reviewer Title"
+        },
+        {
+          "type": "range",
+          "id": "stars",
+          "label": "Stars",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Reviews Slider",
+      "category": "Testimonials",
+      "blocks": [
+        {
+          "type": "review"
+        },
+        {
+          "type": "review"
+        },
+        {
+          "type": "review"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

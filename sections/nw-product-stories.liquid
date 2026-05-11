@@ -1,0 +1,253 @@
+{%- comment -%}
+  NW Product Videos Section
+  ─────────────────────────
+  Renders a video gallery + manuals dropdown below the hero.
+  Data sources (priority order):
+    1. Product metafields (nw.video_items, nw.manual_items)
+    2. Section blocks (theme editor fallback)
+  Hides automatically when no videos or manuals are present.
+{%- endcomment -%}
+
+{%- liquid
+  assign video_items  = product.metafields.nwp.video_items.value
+  assign manual_items = product.metafields.nwp.manual_items.value
+  assign show_section = product.metafields.nwp.show_video_section.value
+  assign section_heading = product.metafields.nwp.video_section_heading.value | default: section.settings.heading
+
+  assign has_metafield_videos  = false
+  assign has_metafield_manuals = false
+  assign has_block_videos      = false
+  assign has_block_manuals     = false
+
+  if video_items != blank and video_items.size > 0
+    assign has_metafield_videos = true
+  endif
+  if manual_items != blank and manual_items.size > 0
+    assign has_metafield_manuals = true
+  endif
+
+  for block in section.blocks
+    if block.type == 'video_item'
+      assign has_block_videos = true
+    endif
+    if block.type == 'manual_item'
+      assign has_block_manuals = true
+    endif
+  endfor
+
+  assign has_videos  = has_metafield_videos  | default: has_block_videos
+  assign has_manuals = has_metafield_manuals | default: has_block_manuals
+
+  if show_section == false
+    assign has_videos  = false
+    assign has_manuals = false
+  endif
+-%}
+
+{%- if has_videos or has_manuals -%}
+<section class="nw-pdp-section nw-pdp-videos" id="nw-product-videos-{{ section.id }}">
+  <div class="nw-pdp-videos__inner">
+
+    {%- if section_heading != blank -%}
+    <h2 class="nw-pdp-videos__heading nw-fade-up">{{ section_heading }}</h2>
+    {%- endif -%}
+
+    <!-- ── VIDEO GALLERY ── -->
+    {%- if has_videos -%}
+    <div class="nw-pdp-videos__gallery" data-video-gallery>
+
+      {%- if has_metafield_videos -%}
+        {%- for video in video_items -%}
+          {%- liquid
+            assign v_title = video.title.value | default: 'Video'
+            assign v_type  = video.video_type.value | default: 'external'
+            assign v_url   = video.external_url.value
+            assign v_poster = video.poster_image.value
+          -%}
+
+          <div class="nw-pdp-video-tile nw-fade-up" data-video-url="{{ v_url | escape }}" data-video-type="{{ v_type | escape }}">
+            <div class="nw-pdp-video-tile__poster">
+              {%- if v_poster != blank -%}
+                <img src="{{ v_poster | image_url: width: 640 }}" alt="{{ v_title | escape }}" width="640" height="360" loading="lazy">
+              {%- else -%}
+                <div class="nw-pdp-video-tile__placeholder">
+                  <svg viewBox="0 0 640 360" fill="none"><rect width="640" height="360" fill="#f0f0f0"/></svg>
+                </div>
+              {%- endif -%}
+
+              <!-- Play button -->
+              <button class="nw-pdp-video-tile__play" type="button" aria-label="Play {{ v_title | escape }}">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <circle cx="32" cy="32" r="30" fill="rgba(0,0,0,0.55)" stroke="#fff" stroke-width="2"/>
+                  <polygon points="26,20 26,44 46,32" fill="#fff"/>
+                </svg>
+              </button>
+            </div>
+
+            <p class="nw-pdp-video-tile__title">{{ v_title }}</p>
+          </div>
+        {%- endfor -%}
+
+      {%- else -%}
+        {%- comment -%} Fall back to blocks {%- endcomment -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'video_item' -%}
+            {%- liquid
+              assign b_title  = block.settings.title | default: 'Video'
+              assign b_url    = block.settings.video_url
+              assign b_poster = block.settings.poster
+            -%}
+            <div class="nw-pdp-video-tile nw-fade-up" data-video-url="{{ b_url | escape }}" data-video-type="external" {{ block.shopify_attributes }}>
+              <div class="nw-pdp-video-tile__poster">
+                {%- if b_poster != blank -%}
+                  <img src="{{ b_poster | image_url: width: 640 }}" alt="{{ b_title | escape }}" width="640" height="360" loading="lazy">
+                {%- else -%}
+                  <div class="nw-pdp-video-tile__placeholder">
+                    <svg viewBox="0 0 640 360" fill="none"><rect width="640" height="360" fill="#f0f0f0"/></svg>
+                  </div>
+                {%- endif -%}
+
+                <button class="nw-pdp-video-tile__play" type="button" aria-label="Play {{ b_title | escape }}">
+                  <svg viewBox="0 0 64 64" fill="none">
+                    <circle cx="32" cy="32" r="30" fill="rgba(0,0,0,0.55)" stroke="#fff" stroke-width="2"/>
+                    <polygon points="26,20 26,44 46,32" fill="#fff"/>
+                  </svg>
+                </button>
+              </div>
+
+              <p class="nw-pdp-video-tile__title">{{ b_title }}</p>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+
+    </div><!-- /video gallery -->
+    {%- endif -%}
+
+    <!-- ── MANUALS DROPDOWN ── -->
+    {%- if has_manuals -%}
+      {%- assign manual_label = product.metafields.nwp.manual_dropdown_label.value | default: section.settings.manual_label | default: 'Manuals' -%}
+
+      <div class="nw-pdp-manuals nw-fade-up">
+        <button class="nw-pdp-manuals__btn" type="button" aria-expanded="false" aria-controls="nw-manuals-dd-{{ section.id }}">
+          {{ manual_label }}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+
+        <div class="nw-pdp-manuals__dd" id="nw-manuals-dd-{{ section.id }}" hidden>
+          <p class="nw-pdp-manuals__dd-hint">Click to read it</p>
+
+          {%- if has_metafield_manuals -%}
+            {%- for manual in manual_items -%}
+              {%- liquid
+                assign m_label = manual.label.value | default: 'Document'
+                assign m_url   = manual.url.value
+                assign m_file  = manual.file.value
+                if m_url == blank and m_file != blank
+                  assign m_url = m_file.url
+                endif
+              -%}
+              {%- if m_url != blank -%}
+              <a class="nw-pdp-manuals__link" href="{{ m_url }}" target="_blank" rel="noopener">{{ m_label }}</a>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- else -%}
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'manual_item' and block.settings.url != blank -%}
+              <a class="nw-pdp-manuals__link" href="{{ block.settings.url }}" target="_blank" rel="noopener" {{ block.shopify_attributes }}>
+                {{ block.settings.title | default: 'Document' }}
+              </a>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+  </div><!-- /inner -->
+</section>
+
+<!-- ── VIDEO MODAL ── -->
+<div class="nw-pdp-video-modal" aria-hidden="true" data-video-modal>
+  <div class="nw-pdp-video-modal__backdrop" data-video-modal-close></div>
+  <div class="nw-pdp-video-modal__box">
+    <button class="nw-pdp-video-modal__close" type="button" aria-label="Close video" data-video-modal-close>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+    <div class="nw-pdp-video-modal__holder" data-video-modal-holder></div>
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "NW Product Videos",
+  "tag": "div",
+  "class": "nw-pdp-section-wrapper",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section heading",
+      "default": "Product Videos"
+    },
+    {
+      "type": "text",
+      "id": "manual_label",
+      "label": "Manuals dropdown label",
+      "default": "Manuals"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "video_item",
+      "name": "Video",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Video title",
+          "default": "Product Video"
+        },
+        {
+          "type": "url",
+          "id": "video_url",
+          "label": "Video URL (YouTube, Vimeo, or MP4)"
+        },
+        {
+          "type": "image_picker",
+          "id": "poster",
+          "label": "Poster / thumbnail image"
+        }
+      ]
+    },
+    {
+      "type": "manual_item",
+      "name": "Manual / Resource",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Document title",
+          "default": "Installation Guide"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Document URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "NW Product Videos",
+      "blocks": []
+    }
+  ]
+}
+{% endschema %}

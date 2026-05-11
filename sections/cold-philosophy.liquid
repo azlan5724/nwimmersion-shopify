@@ -1,0 +1,783 @@
+<section class="cold-section"
+style="
+--section-bg:{{ section.settings.bg_color }};
+--text-color:{{ section.settings.text_color }};
+--btn-bg:{{ section.settings.btn_bg }};
+--btn-text:{{ section.settings.btn_text }};
+--btn-hover-bg:{{ section.settings.btn_hover_bg }};
+--btn-hover-text:{{ section.settings.btn_hover_text }};
+--btn-border-radius:{{ section.settings.btn_border_radius }}px;
+--btn-hover-border-color:{{ section.settings.btn_hover_border_color }};
+--card-bg:{{ section.settings.card_bg }};
+--check-bg:{{ section.settings.check_bg }};
+{% comment %} --max-width:{{ section.settings.max_width }}px; {% endcomment %}
+--pad-top:{{ section.settings.padding_top }}px;
+--pad-bottom:{{ section.settings.padding_bottom }}px;
+">
+
+<div class="container"
+
+ 
+
+
+>
+
+<div class="main-text">
+
+<h2>{{ section.settings.heading }}</h2>
+
+<p class="intro">
+{{ section.settings.intro }}
+</p>
+
+</div>
+
+
+<div class="top-grid">
+
+<div class="text-content">
+
+<h3>{{ section.settings.sub_heading1 }}</h3>
+
+<p>{{ section.settings.text1 }}</p>
+
+
+<h3>{{ section.settings.sub_heading2 }}</h3>
+
+<p>{{ section.settings.text2 }}</p>
+
+
+<ul class="benefits">
+
+{% for block in section.blocks %}
+{% if block.type == "benefit" %}
+
+<li>{{ block.settings.benefit_text }}</li>
+
+{% endif %}
+{% endfor %}
+
+</ul>
+
+
+<p class="closing">
+{{ section.settings.closing_text }}
+</p>
+
+
+{% if section.settings.show_button %}
+<a href="{{ section.settings.btn_link }}" class="btn">
+{{ section.settings.btn_text_label }}
+</a>
+{% endif %}
+
+</div>
+
+
+<div class="video-section">
+
+  {% if section.settings.video != blank %}
+    
+    {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, controls: false }}
+
+  {% elsif section.settings.image != blank %}
+
+    <img
+      src="{{ section.settings.image | image_url: width: 2000 }}"
+      alt="Section image"
+      loading="lazy"
+      width="{{ section.settings.image.width }}"
+      height="{{ section.settings.image.height }}"
+    >
+
+  {% endif %}
+
+</div>
+
+
+</div>
+
+
+<div class="bottom-grid{% if section.settings.enable_three_column_cards %} bottom-grid--three{% endif %}">
+
+{% for block in section.blocks %}
+{% if block.type == "card" %}
+
+<div class="info-card">
+
+<h4>{{ block.settings.card_title }}</h4>
+
+<p>{{ block.settings.card_text }}</p>
+
+</div>
+
+{% endif %}
+{% endfor %}
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<style>
+
+.cold-section{
+  background:var(--section-bg);
+  color:var(--text-color);
+  padding-top:var(--pad-top);
+  padding-bottom:var(--pad-bottom);
+  {% comment %} padding: 50px; {% endcomment %}
+    box-sizing:border-box;
+  {% comment %} width:100%; {% endcomment %}
+}
+
+.container{
+  {% comment %} max-width:var(--max-width); {% endcomment %}
+  {% comment %} margin:auto; {% endcomment %}
+  {% comment %} width:100%; {% endcomment %}padding: 50px;
+    margin-top:{{ section.settings.margin_top }}px;
+    margin-right:{{ section.settings.margin_right }}px;
+    margin-bottom:{{ section.settings.margin_bottom }}px;
+    margin-left:{{ section.settings.margin_left }}px;
+}
+
+/* TOP GRID */
+
+.top-grid{
+  display:grid;
+  grid-template-columns:1.1fr 1fr;
+  gap:60px;
+  margin-top:50px;
+  align-items:stretch;
+}
+
+.video-section{
+  display:flex;
+  align-items:stretch;
+}
+
+.video-section video,
+.video-section img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* TEXT */
+
+p{
+  {% comment %} font-size:20px; {% endcomment %}
+  line-height:1.6;
+}
+
+li{
+  {% comment %} font-size:20px; {% endcomment %}
+}
+
+.text-content h2{
+  margin-bottom:20px;
+}
+
+.text-content h3{
+  margin-top:28px;
+}
+
+.text-content p{
+  color:#555;
+  font-size:18px;
+   font-family: var(--font-paragraph--family);
+
+}
+
+.intro{
+  margin-bottom:25px;
+  font-size:18px;
+   font-family: var(--font-paragraph--family);
+}
+
+/* BENEFITS */
+
+.benefits{
+  list-style:none;
+  padding-left:30px;
+  margin-top:15px;
+}
+
+.benefits li{
+  margin-bottom:20px;
+  padding-left:40px;
+  padding-bottom:20px;
+  position:relative;
+  border-bottom:1px solid #FBEFDB;
+   font-family: var(--font-paragraph--family);
+    font-size:18px;
+}
+
+.benefits li:before{
+  content:"✔";
+  position:absolute;
+  left:0;
+  top:0;
+  width:25px;
+  height:25px;
+  background:var(--check-bg);
+  color:white;
+  font-weight:bold;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* BUTTON */
+
+.btn{
+  margin-top:20px;
+  padding:12px 30px;
+  background:var(--btn-bg);
+  color:var(--btn-text);
+  text-decoration:none;
+  border-radius:var(--btn-border-radius);
+  border:2px solid transparent;
+  display:inline-block;
+  transition:.3s;
+   font-family: var(--font-paragraph--family);
+  font-weight: 700;
+  font-size:18px;
+}
+
+.btn:hover{
+  background:var(--btn-hover-bg);
+  color:var(--btn-hover-text);
+  border-color:var(--btn-hover-border-color);
+}
+
+/* VIDEO */
+
+.video-section video{
+  width:100%;
+  height:auto;
+  max-height:840px;
+  object-fit:cover;
+  border-radius:8px;
+}
+
+   /*Image*/
+
+   .video-section img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* BOTTOM GRID */
+
+.bottom-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+  margin-top:60px;
+}
+
+.bottom-grid.bottom-grid--three{
+  grid-template-columns:1fr 1fr 1fr;
+}
+
+.info-card p{
+     font-size:18px;
+     font-family: var(--font-paragraph--family);
+}
+
+ {% comment %} css of three bottom cards only {% endcomment %}
+
+@media (max-width:1200px){
+  .bottom-grid.bottom-grid--three{
+    {% comment %} grid-template-columns:1fr 1fr; {% endcomment %}
+     display:block;
+         
+  }
+
+  .info-card{
+     margin-bottom:50px;
+  }
+
+  .
+}
+
+@media (max-width:1440px){
+  .bottom-grid.bottom-grid--three{
+    {% comment %} grid-template-columns:1fr 1fr; {% endcomment %}
+     display:block;
+         
+  }
+
+  .info-card{
+     margin-bottom:50px;
+  }
+
+  .
+}
+
+@media (max-width:768px){
+  .bottom-grid.bottom-grid--three{
+    grid-template-columns:1fr;
+  }
+}
+
+.info-card{
+  background:var(--card-bg);
+  padding:28px;
+  border-radius:10px;
+}
+
+.info-card h4{
+  margin-bottom:12px;
+}
+
+.info-card p{
+  line-height:1.6;
+}
+
+/* -------- LAPTOP -------- */
+
+
+@media (max-width:1440px){
+        
+     .container{
+
+    max-width: 1720px;
+    {% comment %} margin-left: 0px; {% endcomment %}
+
+  }
+
+  .bottom-grid{
+     
+    grid-template-columns: none;
+  }
+
+}
+
+@media (max-width:1200px){
+
+
+  .container{
+
+    {% comment %} margin: 0px; {% endcomment %}
+
+  }
+
+  .bottom-grid{
+     
+    grid-template-columns: none;
+  }
+
+p{
+  font-size:20px;
+}
+
+li{
+  font-size:18px;
+}
+
+.top-grid{
+  gap:40px;
+  grid-template-columns: none;
+}
+
+}
+
+/* -------- TABLET -------- */
+
+@media (max-width:990px){
+
+.top-grid{
+  grid-template-columns:1fr;
+}
+
+.video-section{
+  order:-1;
+}
+
+.bottom-grid{
+  grid-template-columns: none;
+  gap:25px;
+}
+
+p{
+  font-size:18px;
+}
+
+li{
+  font-size:17px;
+}
+
+}
+
+
+/* -------- MOBILE -------- */
+
+@media (max-width:600px){
+
+.cold-section{
+  padding-left:15px;
+  padding-right:15px;
+}
+
+p{
+  font-size:16px;
+}
+
+li{
+  font-size:16px;
+}
+
+.text-content h2{
+  font-size:26px;
+}
+
+.text-content h3{
+  font-size:20px;
+}
+
+.btn{
+  padding:10px 22px;
+  font-size:14px;
+}
+
+.bottom-grid{
+  grid-template-columns:1fr;
+}
+
+.video-section video{
+  max-height:400px;
+}
+
+.benefits{
+  padding-left:20px;
+}
+
+.benefits li{
+  padding-left:35px;
+}
+
+}
+
+@media (max-width:425px){
+
+      .container{
+          padding:0px !important;
+          margin:0px !important;
+      }
+}
+
+
+/* -------- SMALL MOBILE -------- */
+
+@media (max-width:400px){
+
+p{
+  font-size:15px;
+}
+
+li{
+  font-size:15px;
+}
+
+.text-content h2{
+  font-size:22px;
+}
+
+.text-content h3{
+  font-size:18px;
+}
+
+.btn{
+  width:100%;
+  text-align:center;
+}
+
+}
+
+</style>
+
+
+
+{% schema %}
+
+{
+"name": "Cold Philosophy Section",
+"settings":[
+
+{
+"type":"text",
+"id":"heading",
+"label":"Heading",
+"default":"The Philosophy Behind The Cold"
+},
+
+{
+"type":"textarea",
+"id":"intro",
+"label":"Intro Text"
+},
+
+{
+"type":"text",
+"id":"sub_heading1",
+"label":"Sub Heading 1",
+"default":"Why We Turn To The Cold"
+},
+
+{
+"type":"textarea",
+"id":"text1",
+"label":"Text 1"
+},
+
+{
+"type":"text",
+"id":"sub_heading2",
+"label":"Sub Heading 2",
+"default":"How Contrast Therapy Restores Balance"
+},
+
+{
+"type":"textarea",
+"id":"text2",
+"label":"Text 2"
+},
+
+{
+"type":"textarea",
+"id":"closing_text",
+"label":"Closing Text"
+},
+
+{
+"type":"video",
+"id":"video",
+"label":" Upload Video"
+},
+
+{
+  "type": "image_picker",
+  "id": "image",
+  "label": "Upload Image (If no video)"
+},
+
+{
+"type":"checkbox",
+"id":"enable_three_column_cards",
+"label":"Enable 3-Column Bottom Cards (Desktop)",
+"default":false
+},
+
+{
+"type":"checkbox",
+"id":"show_button",
+"label":"Show Button",
+"default":true
+},
+{
+"type":"text",
+"id":"btn_text_label",
+"label":"Button Text",
+"default":"Order Now"
+},
+
+{
+"type":"url",
+"id":"btn_link",
+"label":"Button Link"
+},
+
+{
+"type":"color",
+"id":"btn_bg",
+"label":"Button Background",
+"default":"#546659"
+},
+
+{
+"type":"color",
+"id":"btn_text",
+"label":"Button Text Color",
+"default":"#ffffff"
+},
+
+{
+"type":"color",
+"id":"btn_hover_bg",
+"label":"Button Hover Background",
+"default":"#ffffff"
+},
+
+{
+"type":"color",
+"id":"btn_hover_text",
+"label":"Button Hover Text",
+"default":"#546659"
+},
+
+{
+"type":"range",
+"id":"btn_border_radius",
+"label":"Button Border Radius",
+"min":0,
+"max":50,
+"step":1,
+"default":25
+},
+
+
+
+{
+"type":"color",
+"id":"btn_hover_border_color",
+"label":"Button Hover Border Color",
+"default":"#546659"
+},
+
+{
+"type":"color",
+"id":"bg_color",
+"label":"Section Background",
+"default":"#FCF9F4"
+},
+
+{
+"type":"color",
+"id":"card_bg",
+"label":"Card Background",
+"default":"#e8d8c2"
+},
+
+{
+"type":"color",
+"id":"check_bg",
+"label":"Check Icon Background",
+"default":"#546659"
+},
+
+{
+"type":"range",
+"id":"padding_top",
+"label":"Padding Top",
+"min":0,
+"max":200,
+"step":10,
+"default":80
+},
+
+{
+"type":"range",
+"id":"padding_bottom",
+"label":"Padding Bottom",
+"min":0,
+"max":200,
+"step":10,
+"default":80
+},
+
+
+{
+  "type": "range",
+  "id": "margin_top",
+  "label": "Margin Top",
+  "min": 0,
+  "max": 100,
+  "step": 1,
+  "default": 0
+},
+{
+  "type": "range",
+  "id": "margin_right",
+  "label": "Margin Right",
+  "min": 0,
+  "max": 100,
+  "step": 1,
+  "default": 0
+},
+{
+  "type": "range",
+  "id": "margin_bottom",
+  "label": "Margin Bottom",
+  "min": 0,
+  "max": 100,
+  "step": 1,
+  "default": 0
+},
+{
+  "type": "range",
+  "id": "margin_left",
+  "label": "Margin Left",
+  "min": 0,
+  "max": 100,
+  "step": 1,
+  "default": 0
+},
+
+],
+
+"blocks":[
+
+{
+"type":"benefit",
+"name":"Benefit Item",
+"settings":[
+{
+"type":"text",
+"id":"benefit_text",
+"label":"Benefit Text"
+}
+]
+},
+
+{
+"type":"card",
+"name":"Bottom Card",
+"settings":[
+{
+"type":"text",
+"id":"card_title",
+"label":"Card Title"
+},
+{
+"type":"textarea",
+"id":"card_text",
+"label":"Card Text"
+}
+]
+}
+
+],
+
+"presets":[
+{
+"name":"Cold Philosophy Section",
+"blocks":[
+{
+"type":"benefit"
+},
+{
+"type":"benefit"
+},
+{
+"type":"benefit"
+},
+{
+"type":"card"
+},
+{
+"type":"card"
+}
+]
+}
+]
+
+}
+
+{% endschema %}

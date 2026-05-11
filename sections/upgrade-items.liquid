@@ -1,0 +1,519 @@
+{% style %}
+  .cold-creek-upgrades-{{ section.id }} {
+    padding: 0 50px;
+    box-sizing: border-box;
+  }
+
+  .cold-creek-upgrades-{{ section.id }} .elevate-retreat {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  .cold-creek-upgrades-{{ section.id }} .right-column {
+    width: 60%;
+    border-radius: 30px;
+    margin: 40px 40px;
+  }
+
+  .cold-creek-upgrades-{{ section.id }} .left-column,
+  .cold-creek-upgrades-{{ section.id }} .right-column {
+    background-color: {{ section.settings.panel_bg }};
+  }
+
+  .cold-creek-upgrades-{{ section.id }} .upgrades-section {
+    max-width: 1200px;
+    padding: 30px 20px;
+    background-color: {{ section.settings.section_bg }};
+  }
+
+  .cold-creek-upgrades-{{ section.id }} .section-title {
+    font-size: {{ section.settings.title_size }}px;
+    font-family: 'articulate', sans-serif;
+    color: {{ section.settings.text_color }};
+    margin: 0;
+  }
+
+  .cold-creek-upgrades-{{ section.id }} .section-description {
+    text-align: center;
+    font-size: {{ section.settings.body_size }}px;
+    margin: 0 0 30px;
+    color: {{ section.settings.text_color }};
+  }
+
+  .cold-creek-upgrades-{{ section.id }} .upgrade-title {
+    font-size: {{ section.settings.item_title_size }}px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    font-family: var(--font-heading--family);
+    color: {{ section.settings.text_color }};
+  }
+
+  .cold-creek-upgrades-{{ section.id }} .upgrade-item {
+    background-color: {{ section.settings.panel_bg }};
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 20px;
+    font-family: var(--font-paragraph--family);
+    font-size: {{ section.settings.item_title_size }}px;
+    color: {{ section.settings.text_color }};
+  }
+
+  .cold-creek-upgrades-{{ section.id }} .right-column h3 {
+    font-size: {{ section.settings.right_title_size }}px;
+    font-weight: bold;
+    margin: 0 0 10px 30px;
+    font-family: var(--font-h3--family);
+    color: {{ section.settings.text_color }};
+  }
+
+  .cold-creek-upgrades-{{ section.id }} .upgrade-description {
+    font-size: {{ section.settings.body_size }}px;
+    color: {{ section.settings.text_color }};
+    border-radius: 30px;
+    font-family: var(--font-paragraph--family);
+    margin: 0;
+  }
+
+  .cold-creek-upgrades-{{ section.id }} .custom-options {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .cold-creek-upgrades-{{ section.id }} .custom-options li {
+    margin-bottom: 15px;
+    font-size: {{ section.settings.body_size }}px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid {{ section.settings.border_color }};
+    color: {{ section.settings.text_color }};
+  }
+
+  .cold-creek-upgrades-{{ section.id }} .check-mark {
+    display: inline-flex;
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    border-radius: 50%;
+    background-color: {{ section.settings.check_bg }};
+    color: {{ section.settings.check_color }};
+    justify-content: center;
+    align-items: center;
+    line-height: 1;
+  }
+
+  .cold-creek-upgrades-{{ section.id }} .customize-btn {
+    background-color: {{ section.settings.button_bg }};
+    color: {{ section.settings.button_text }};
+    padding: 10px 30px;
+    font-size: {{ section.settings.button_size }}px;
+    font-weight: 700;
+    border-radius: 50px;
+    border: 1px solid {{ section.settings.button_bg }};
+    font-family: var(--button-font-family-primary);
+    cursor: pointer;
+    transition: 0.3s ease;
+    margin: 40px 30px 0 40px;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .cold-creek-upgrades-{{ section.id }} .customize-btn:hover {
+    background-color: #fff;
+    color: {{ section.settings.button_bg }};
+  }
+
+  .cold-creek-upgrades-{{ section.id }} .right-column {
+    font-family: var(--font-paragraph--family);
+    font-size: {{ section.settings.body_size }}px;
+    padding: 50px 30px;
+  }
+
+  .cold-creek-upgrades-{{ section.id }} p {
+    font-family: var(--font-paragraph--family);
+  }
+
+  @media screen and (max-width: 989px) {
+    .cold-creek-upgrades-{{ section.id }} {
+      padding: 0 24px;
+    }
+
+    .cold-creek-upgrades-{{ section.id }} .elevate-retreat {
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .cold-creek-upgrades-{{ section.id }} .right-column,
+    .cold-creek-upgrades-{{ section.id }} .upgrades-section {
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+    }
+
+    .cold-creek-upgrades-{{ section.id }} .right-column {
+      padding: 30px 20px;
+    }
+
+    .cold-creek-upgrades-{{ section.id }} .section-title {
+      font-size: calc({{ section.settings.title_size }}px * 0.8);
+      text-align: center;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .cold-creek-upgrades-{{ section.id }} {
+      padding: 0 16px;
+    }
+
+    .cold-creek-upgrades-{{ section.id }} .section-title {
+      font-size: calc({{ section.settings.title_size }}px * 0.65);
+    }
+
+    .cold-creek-upgrades-{{ section.id }} .upgrade-title,
+    .cold-creek-upgrades-{{ section.id }} .right-column h3 {
+      font-size: calc({{ section.settings.item_title_size }}px * 0.9);
+    }
+
+    .cold-creek-upgrades-{{ section.id }} .section-description,
+    .cold-creek-upgrades-{{ section.id }} .upgrade-description,
+    .cold-creek-upgrades-{{ section.id }} .custom-options li {
+      font-size: calc({{ section.settings.body_size }}px * 0.95);
+    }
+
+    .cold-creek-upgrades-{{ section.id }} .customize-btn {
+      margin: 28px 0 0;
+      width: 100%;
+      text-align: center;
+    }
+
+    .cold-creek-upgrades-{{ section.id }} .right-column h3 {
+      margin-left: 0;
+    }
+  }
+{% endstyle %}
+
+<div class="cold-creek-upgrades-{{ section.id }}">
+  <div class="elevate-retreat">
+    <div class="upgrades-section">
+      {% if section.settings.section_title != blank %}
+        <h2 class="section-title">{{ section.settings.section_title }}</h2>
+      {% endif %}
+
+      {% if section.settings.section_description != blank %}
+        <p class="section-description">{{ section.settings.section_description }}</p>
+      {% endif %}
+
+      {% for block in section.blocks %}
+        {% if block.type == 'upgrade_item' %}
+          <div class="upgrade-item" {{ block.shopify_attributes }}>
+            <div class="upgrade-title">
+              {{ block.settings.title }}
+              {% if block.settings.price != blank %}
+                <span>{{ block.settings.price }}</span>
+              {% endif %}
+            </div>
+            {% if block.settings.description != blank %}
+              <p class="upgrade-description">{{ block.settings.description }}</p>
+            {% endif %}
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <div class="right-column">
+      {% if section.settings.right_title != blank %}
+        <h3>{{ section.settings.right_title }}</h3>
+      {% endif %}
+
+      <ul class="custom-options">
+        {% for block in section.blocks %}
+          {% if block.type == 'custom_option' %}
+            <li {{ block.shopify_attributes }}>
+              <span class="check-mark">✓</span>
+              <span>{{ block.settings.text }}</span>
+            </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+
+      {% if section.settings.button_label != blank %}
+        {% if section.settings.button_link != blank %}
+          <a class="customize-btn" href="{{ section.settings.button_link }}">
+            {{ section.settings.button_label }}
+          </a>
+        {% else %}
+          <span class="customize-btn">{{ section.settings.button_label }}</span>
+        {% endif %}
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Cold Creek upgrades",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section title",
+      "default": "Elevate Your Retreat With Accessories And Upgrades"
+    },
+    {
+      "type": "textarea",
+      "id": "section_description",
+      "label": "Section description",
+      "default": "A sauna should feel personal, and the Cold Creek can be tailored to fit your lifestyle. Add luxury or function with details that bring comfort to every session."
+    },
+    {
+      "type": "text",
+      "id": "right_title",
+      "label": "Right column title",
+      "default": "Make Your Cold Creek Truly Yours"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Customize My Cold Creek Sauna"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "label": "Section title size",
+      "min": 24,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "right_title_size",
+      "label": "Right title size",
+      "min": 18,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "item_title_size",
+      "label": "Item title size",
+      "min": 18,
+      "max": 36,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "body_size",
+      "label": "Body text size",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "button_size",
+      "label": "Button text size",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Left section background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "panel_bg",
+      "label": "Card and right column background",
+      "default": "#fbefdf"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#252220"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "List divider color",
+      "default": "#dddddd"
+    },
+    {
+      "type": "color",
+      "id": "check_bg",
+      "label": "Check icon background",
+      "default": "#5c6f61"
+    },
+    {
+      "type": "color",
+      "id": "check_color",
+      "label": "Check icon color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_bg",
+      "label": "Button background",
+      "default": "#556659"
+    },
+    {
+      "type": "color",
+      "id": "button_text",
+      "label": "Button text color",
+      "default": "#ffffff"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "upgrade_item",
+      "name": "Upgrade item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Clear Western Red Cedar:"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Price",
+          "default": "$1,250"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Upgrade from knotty to Clear Western Red Cedar in Changing Room"
+        }
+      ]
+    },
+    {
+      "type": "custom_option",
+      "name": "Custom option",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Option text",
+          "default": "Heated changing room (+$600)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Cold Creek upgrades",
+      "blocks": [
+        {
+          "type": "upgrade_item",
+          "settings": {
+            "title": "Clear Western Red Cedar:",
+            "price": "$1,250",
+            "description": "Upgrade from knotty to Clear Western Red Cedar in Changing Room"
+          }
+        },
+        {
+          "type": "upgrade_item",
+          "settings": {
+            "title": "120 Outlet:",
+            "price": "$300 Ea",
+            "description": "120 outlet for cold tub option in private changing room or exterior"
+          }
+        },
+        {
+          "type": "upgrade_item",
+          "settings": {
+            "title": "Bench Face:",
+            "price": "$300",
+            "description": "Bench face"
+          }
+        },
+        {
+          "type": "upgrade_item",
+          "settings": {
+            "title": "Custom Exterior Paint:",
+            "price": "$500",
+            "description": "Custom exterior paint color/paint match"
+          }
+        },
+        {
+          "type": "custom_option",
+          "settings": {
+            "text": "Heated changing room (+$600)"
+          }
+        },
+        {
+          "type": "custom_option",
+          "settings": {
+            "text": "Insulated changing room (+$600)"
+          }
+        },
+        {
+          "type": "custom_option",
+          "settings": {
+            "text": "Upgrade: Clear cedar in changing room (+$1,250)"
+          }
+        },
+        {
+          "type": "custom_option",
+          "settings": {
+            "text": "Custom exterior paint color (+$500)"
+          }
+        },
+        {
+          "type": "custom_option",
+          "settings": {
+            "text": "HUUM WiFi control panel (+$500)"
+          }
+        },
+        {
+          "type": "custom_option",
+          "settings": {
+            "text": "120 outlet for cold tub in changing room (+$300)"
+          }
+        },
+        {
+          "type": "custom_option",
+          "settings": {
+            "text": "Shower (+$750)"
+          }
+        },
+        {
+          "type": "custom_option",
+          "settings": {
+            "text": "Rock mosaic tile under and behind heater (+$1,500)"
+          }
+        },
+        {
+          "type": "custom_option",
+          "settings": {
+            "text": "Bench face upgrade (+$300)"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
